@@ -1,5 +1,13 @@
 # Changelog
 
+## Original Field Atlas identity
+
+- Replaced the drill-bit marketing hero with a petroleum-field cutaway and four selectable lifecycle stages.
+- Introduced a layered-earth brand mark, ivory/forest/copper editorial styling and simplified homepage navigation.
+- Kept existing workspace links and calculator code. Reservoir and production tools remain explicitly planned.
+- The field illustration is conceptual, not a simulation or to-scale model. Added stage interaction and navigation tests.
+
+
 ## Petroleum engineering scope expansion
 
 - Broadened the public homepage and project mission to the petroleum engineering lifecycle.
