@@ -1,6 +1,6 @@
-# OpenDrill — Drilling Engineering Toolkit
+# OpenDrill — Open Petroleum Engineering Education
 
-An educational, dependency-free Python toolkit for petroleum engineering students and early-career engineers. This toolkit focuses on transparent formulas, explicit oilfield units and reproducible examples.
+An open-source educational petroleum engineering platform for students, graduates and early-career engineers. The existing dependency-free Python toolkit and browser workspaces focus on drilling engineering, with transparent formulas, explicit oilfield units and reproducible examples. The project's long-term scope now spans the full petroleum engineering lifecycle. Other disciplines will be added incrementally; see [ROADMAP.md](ROADMAP.md) for the boundary between available and planned content. The existing OpenDrill name, package and repository URLs are retained during this transition.
 
 **Status:** 1.0.0-rc.4 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 

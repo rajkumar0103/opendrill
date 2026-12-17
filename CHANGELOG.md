@@ -1,5 +1,13 @@
 # Changelog
 
+## Petroleum engineering scope expansion
+
+- Broadened the public homepage and project mission to the petroleum engineering lifecycle.
+- Added a discipline directory distinguishing existing foundational material and drilling tools from planned modules.
+- Kept existing repository URLs, package, logo, calculator controls, academy and 3D explorers intact.
+- Added a structured petroleum engineering roadmap; no new calculation engines or operational validation are claimed.
+
+
 ## 3D wellbore explorer (phase 2)
 
 - Added a 3D wellbore page driven by the directional survey model: minimum-curvature arc interpolation at any measured depth, depth slider with bit marker and position readout, optional dogleg-severity colouring, editable fictional casing strings and fictional formation layers.

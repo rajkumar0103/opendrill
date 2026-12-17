@@ -1,0 +1,39 @@
+# Petroleum engineering platform roadmap
+
+The project scope is petroleum engineering, not drilling alone. OpenDrill is the existing project name; no repository or package rename is implied. This is an educational roadmap, not a claim of completed tools, accredited training or operational approval.
+
+## Disciplines
+
+| Discipline | Current state | Planned learning and tools |
+|---|---|---|
+| Petroleum geoscience | Foundations available | Petroleum systems, source rocks, reservoirs, traps, porosity, permeability and formation evaluation. Expand into petrophysics and interpretation. |
+| Reservoir engineering | Planned | Fluid properties, PVT, material balance, Darcy flow, drive mechanisms, recovery and reservoir simulation fundamentals. |
+| Drilling engineering | Available · educational prototype | Rig systems, 22 calculators, BHA, hydraulics, directional surveys and two 3D explorers. |
+| Well completions & intervention | Foundations available | Completion architecture, well testing, stimulation, sand control, slickline, wireline and coiled tubing concepts. |
+| Production engineering | Planned | Inflow and outflow performance, nodal analysis, artificial lift, multiphase flow and production optimization. |
+| Surface facilities & processing | Planned | Separation, dehydration, gas treatment, compression, flow assurance and gathering systems. |
+| Petroleum economics & field development | Foundations available | Well planning and economics, field development, uncertainty, cash flow, NPV and project evaluation. |
+| HSE, integrity & sustainability | Foundations available | Safety fundamentals, well barriers, lifecycle integrity, environmental impacts, methane and decommissioning. |
+| Digital petroleum engineering | Foundations available | Engineering data literacy, DDR, analytics, automation, reproducible computation and introductory modeling. |
+
+## Development sequence (maintainer proposal)
+
+1. Petroleum geoscience and petrophysics: build on existing geology chapter; add rock/fluid properties, porosity and saturation exercises, fictional logs and interpretation limitations.
+2. Reservoir engineering: PVT terminology and simple, independently checkable single-phase Darcy flow and volumetric examples; later material balance and recovery methods.
+3. Production engineering: conceptual inflow/outflow, artificial lift and production data exercises; use synthetic inputs only.
+4. Completions and intervention: build on existing well lifecycle content and generic tool models.
+5. Facilities, economics, integrity, sustainability and digital engineering: expand with transparent assumptions and appropriately scoped fictional case studies.
+6. Continue improving the existing drilling curriculum, calculators and 3D explorers in parallel.
+
+## Standard for a new module
+
+- Beginner explanation, engineering theory, worked fictional case, glossary, self-check and learning references.
+- Explicit units, assumptions, validity range and source or derivation for every formula.
+- Independent reference cases and normal, boundary and invalid-input regression tests for new computations.
+- Original 3D models where they improve understanding, clear conceptual/not-to-scale labels and accessible non-WebGL alternatives.
+- No proprietary field data, copyrighted manuals or unlicensed media republished. No manufacturer or operational endorsement implied.
+- Independent qualified review remains open; see [REVIEW.md](REVIEW.md). Contributions must address real technical or educational needs.
+
+## Existing software
+
+The current drilling calculators, BHA builder, DDR/NPT analysis, directional survey workspace, academy and 3D rig/wellbore remain available. New discipline cards are explicit about what is planned; they do not advertise nonexistent calculation or simulation capabilities.
