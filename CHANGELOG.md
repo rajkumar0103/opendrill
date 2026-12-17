@@ -1,5 +1,11 @@
 # Changelog
 
+## Petroleum engineering interview centre
+
+- Added 48 original technical and professional practice questions across 16 topics, revealable model answers, search and filters, and locally saved practice progress.
+- Linked from the homepage and academy; no login, external AI service or actual employer question claims.
+
+
 ## Original Field Atlas identity
 
 - Replaced the drill-bit marketing hero with a petroleum-field cutaway and four selectable lifecycle stages.

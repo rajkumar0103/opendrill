@@ -12,6 +12,10 @@ An open-source educational petroleum engineering platform for students, graduate
 
 For local use, clone the repository, enter the project directory and run `python -m pip install .` (Python 3.10+). For the browser interface run `python -m http.server 8000 --directory docs`. Run both `python -m unittest discover -s tests -v` and `node --test tests/*.test.mjs` (Node 22+ and Python on PATH). The parity test invokes Python using the `PYTHON` environment variable if set. No package registry publication or formal engineering approval is claimed.
 
+## Interview preparation
+
+[Petroleum engineering interview centre](https://rajkumar0103.github.io/opendrill/interview.html) contains 48 original practice questions across 16 topic groups, with revealable model answers, search, discipline and type filters, and browser-local practice tracking. These are educational examples, not actual employer questions or independently reviewed technical answers.
+
 ## 3D virtual rig
 
 [Open the 3D rig](https://rajkumar0103.github.io/opendrill/rig3d.html): orbit a generic, simplified land rig and select equipment to see its role, the matching academy chapter and related calculator. Requires WebGL and loads Three.js from a CDN; it is not to scale and not an equipment or rig-layout reference.
