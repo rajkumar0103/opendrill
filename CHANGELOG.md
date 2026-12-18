@@ -1,5 +1,11 @@
 # Changelog
 
+## Brand alignment
+
+- Inner pages adopt the Field Atlas palette (warm paper, deep green, clay accent) and serif page titles; sidebar, buttons, hero panels and focus rings follow the same tokens.
+- Added reduced-motion support and a clean print stylesheet (navigation hidden).
+- Homepage accessibility fixes: labelled sidebar landmark and higher-contrast brand subtitle. All eight pages pass an automated axe WCAG 2.1 AA audit.
+
 ## Site quality
 
 - Canonical URLs, Open Graph/Twitter metadata, theme colour and a 1200x630 social preview image on every generated page; generated `sitemap.xml` and `robots.txt`; a custom 404 page.
