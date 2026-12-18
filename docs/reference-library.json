@@ -648,5 +648,355 @@
     "publisher": "The Open Group",
     "url": "https://osdu.projects.opengroup.org/subcommittees/business-model-outreach/projects/app-dev-training/work-products/supporting-docs/overview/OSDU%20Data%20Platform%20Overview.pdf",
     "description": "Overview of the open subsurface data platform; check current documentation."
+  },
+  {
+    "id": "ref-066",
+    "category": "Offshore drilling books & manuals",
+    "type": "Textbook",
+    "access": "Publisher listing",
+    "title": "Deepwater Drilling: Well Planning, Design, Engineering, Operations, and Technology Application",
+    "publisher": "Elsevier",
+    "url": "https://shop.elsevier.com/books/deepwater-drilling/aird/978-0-08-102282-5",
+    "description": "Offshore drilling engineering textbook by Peter Aird; the publisher offers authorized purchase options."
+  },
+  {
+    "id": "ref-067",
+    "category": "Offshore drilling books & manuals",
+    "type": "Guide",
+    "access": "Publisher listing",
+    "title": "IADC Deepwater Well Control Guidelines, 2nd edition",
+    "publisher": "IADC",
+    "url": "https://store.iadc.org/product/iadc-deepwater-well-control-guidelines-2nd-ed",
+    "description": "Official industry reference listing. Check revision and applicability; not a substitute for accredited well control training."
+  },
+  {
+    "id": "ref-068",
+    "category": "Offshore drilling books & manuals",
+    "type": "Handbook",
+    "access": "Publisher listing",
+    "title": "Subsea Engineering Handbook, 2nd edition",
+    "publisher": "Elsevier",
+    "url": "https://shop.elsevier.com/books/subsea-engineering-handbook/bai/978-0-12-812622-6",
+    "description": "Subsea infrastructure, components and engineering reference."
+  },
+  {
+    "id": "ref-069",
+    "category": "Offshore drilling books & manuals",
+    "type": "Textbook",
+    "access": "Publisher listing",
+    "title": "Offshore Structures, 2nd edition",
+    "publisher": "Elsevier",
+    "url": "https://shop.elsevier.com/books/offshore-structures/el-reedy/978-0-12-816191-3",
+    "description": "Engineering reference for offshore structures and their lifecycle; not a current design code."
+  },
+  {
+    "id": "ref-070",
+    "category": "Offshore drilling books & manuals",
+    "type": "Textbook",
+    "access": "Publisher listing",
+    "title": "Offshore Operation Facilities",
+    "publisher": "Elsevier",
+    "url": "https://shop.elsevier.com/books/offshore-operation-facilities/fang/978-0-12-396977-4",
+    "description": "Offshore and subsea facilities engineering concepts, including operations."
+  },
+  {
+    "id": "ref-071",
+    "category": "Offshore drilling books & manuals",
+    "type": "Textbook",
+    "access": "Publisher listing",
+    "title": "Deepwater Petroleum Exploration & Production: A Nontechnical Guide, 2nd edition",
+    "publisher": "PennWell",
+    "url": "https://pennwellbooks.com/products/deepwater-petroleum-exploration-production-nontechnical-guide-2nd-edition-ebook",
+    "description": "Introductory book covering the offshore field lifecycle."
+  },
+  {
+    "id": "ref-072",
+    "category": "Offshore drilling books & manuals",
+    "type": "Manual chapter",
+    "access": "Publisher listing",
+    "title": "Types of Drilling Rigs (IADC Drilling Manual, 12th edition)",
+    "publisher": "IADC",
+    "url": "https://store.iadc.org/product/types-of-drilling-rigs-rt-stand-alone-chapter-of-the-iadc-drilling-manual-12th-edition",
+    "description": "Authorized older-edition chapter listing, covering land and offshore rig types."
+  },
+  {
+    "id": "ref-073",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Offshore Drilling Industry and Rig Construction Market in the Gulf of Mexico",
+    "publisher": "BOEM",
+    "url": "https://espis.boem.gov/Final%20Reports/5245.pdf",
+    "description": "Historical report on mobile rigs, rig construction and industry context."
+  },
+  {
+    "id": "ref-074",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Subsea Drilling, Well Operations and Completions",
+    "publisher": "U.S. DOE-hosted",
+    "url": "https://www.energy.gov/sites/default/files/2022-10/2-11_Subsea_Drilling-Well_Ops-Completions_Paper.pdf",
+    "description": "Technical overview of deepwater drilling, subsea operations and completion technology."
+  },
+  {
+    "id": "ref-075",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "What is a Mobile Offshore Drilling Unit?",
+    "publisher": "U.S. Coast Guard",
+    "url": "https://www.dco.uscg.mil/Portals/9/OCSNCOE/Drill-Downs/DD003-What-is-a-MODU.pdf",
+    "description": "Short illustrated orientation to MODU types and terminology."
+  },
+  {
+    "id": "ref-076",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Code",
+    "access": "Public PDF",
+    "title": "2009 MODU Code – IMO Resolution A.1023(26)",
+    "publisher": "International Maritime Organization",
+    "url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/AssemblyDocuments/A.1023%2826%29.pdf",
+    "description": "Original resolution text on mobile offshore drilling units; consult later amendments and applicable flag-state rules."
+  },
+  {
+    "id": "ref-077",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "A guide to the well aspects of the Offshore Installations and Wells Regulations (L84)",
+    "publisher": "UK HSE",
+    "url": "https://www.hse.gov.uk/pubns/priced/l84.pdf",
+    "description": "UK well design and construction regulatory guidance; confirm current legal requirements and jurisdiction."
+  },
+  {
+    "id": "ref-078",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "Understanding offshore oil and gas wells notifications",
+    "publisher": "UK HSE",
+    "url": "https://www.hse.gov.uk/Offshore/assets/docs/understanding-offshore-oil-and-gas-wells-notifications.pdf",
+    "description": "An introduction to UK offshore well notification requirements."
+  },
+  {
+    "id": "ref-079",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "Offshore Safety Directive Regulations guidance (L154)",
+    "publisher": "UK HSE",
+    "url": "https://www.hse.gov.uk/pubns/priced/l154.pdf",
+    "description": "UK offshore safety case guidance; not universally applicable."
+  },
+  {
+    "id": "ref-080",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "Offshore Well Integrity inspection guidance",
+    "publisher": "UK HSE",
+    "url": "https://www.hse.gov.uk/offshore/assets/docs/ed-well-integrity.pdf",
+    "description": "Inspection guidance relating to offshore well integrity management."
+  },
+  {
+    "id": "ref-081",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "Recommended Guidelines for Well Integrity, 117 (revision 6)",
+    "publisher": "Offshore Norge",
+    "url": "https://www.offshorenorge.no/contentassets/e8f7a98e933b43feb76f823097e2e7b8/117-offshore-norge-recommended-guidelines-well-integrity---rev-6.pdf",
+    "description": "Published Norwegian industry guidance on well integrity. Check current edition and scope."
+  },
+  {
+    "id": "ref-082",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "Recommended Guidelines for Classification and Categorization of Well Control Incidents, 135",
+    "publisher": "Offshore Norge",
+    "url": "https://www.offshorenorge.no/contentassets/ee44492c386941f88486093bdd7778e3/135--guideline-rev.-6---24-february-2021.pdf",
+    "description": "Reference to incident classification and terminology; check the applicable revision."
+  },
+  {
+    "id": "ref-083",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Effects of Water Depth on Offshore Equipment and Operations",
+    "publisher": "BSEE",
+    "url": "https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program/684aa.pdf",
+    "description": "A historical technical assessment of challenges associated with water depth."
+  },
+  {
+    "id": "ref-084",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Blowout Preventer Control System Reliability",
+    "publisher": "BSEE",
+    "url": "https://www.bsee.gov/sites/bsee.gov/files/research-reports/5018aa.pdf",
+    "description": "Research on subsea well-control equipment reliability; not an operating procedure."
+  },
+  {
+    "id": "ref-085",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "CFD Simulation of Riser Vortex-Induced Vibration",
+    "publisher": "BSEE",
+    "url": "https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program/481ab.pdf",
+    "description": "Technical research concerning offshore riser vibration and ocean currents."
+  },
+  {
+    "id": "ref-086",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Long-Term Integrity of Deepwater Cement Systems Under Stress and Compaction",
+    "publisher": "BSEE / MMS",
+    "url": "https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program/426ae.pdf",
+    "description": "Historical research on deepwater cement integrity."
+  },
+  {
+    "id": "ref-087",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Effects of Tripping and Swabbing in Drilling and Completion Operations",
+    "publisher": "BSEE",
+    "url": "https://www.bsee.gov/sites/bsee.gov/files/2024-05/810AA.pdf",
+    "description": "Historical technical assessment of drilling and completion phenomena; not field instructions."
+  },
+  {
+    "id": "ref-088",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Evaluation of Securing Procedures for Mobile Offshore Drilling Units When Threatened by Hurricanes",
+    "publisher": "BSEE",
+    "url": "https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program/200ag.pdf",
+    "description": "Historical research on mobile offshore drilling unit weather resilience."
+  },
+  {
+    "id": "ref-089",
+    "category": "Offshore drilling technical PDFs",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Offshore Oil and Gas Supply",
+    "publisher": "U.S. DOE-hosted",
+    "url": "https://www.energy.gov/sites/default/files/2022-10/1-3_Offshore_Oil_and_Gas_Supply_Paper.pdf",
+    "description": "Overview of offshore resources, reservoir challenges and development context."
+  },
+  {
+    "id": "ref-090",
+    "category": "Geology & geophysics",
+    "type": "Manual chapter",
+    "access": "Public PDF",
+    "title": "Engineering Geology Field Manual, Vol. 1 – Classification of Rocks",
+    "publisher": "U.S. Bureau of Reclamation",
+    "url": "https://www.usbr.gov/tsc/techreferences/mands/geologyfieldmanual-vol1/chap04.pdf",
+    "description": "Government field manual chapter covering rock identification and physical properties."
+  },
+  {
+    "id": "ref-091",
+    "category": "Geology & geophysics",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "The Petroleum System: A Classification Scheme for Research, Exploration, and Resource Assessment",
+    "publisher": "USGS",
+    "url": "https://pubs.usgs.gov/bul/1870/report.pdf",
+    "description": "A foundational historical publication about petroleum system classification."
+  },
+  {
+    "id": "ref-092",
+    "category": "Reservoir engineering",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Onshore Conventional Oil, Including Enhanced Oil Recovery",
+    "publisher": "U.S. DOE-hosted",
+    "url": "https://www.energy.gov/sites/default/files/2022-10/1-5_Onshore_Conventional_Oil_Incl_EOR_Paper.pdf",
+    "description": "Technical background on conventional onshore reservoirs, recovery and characterization."
+  },
+  {
+    "id": "ref-093",
+    "category": "Recovery & carbon storage",
+    "type": "Manual",
+    "access": "Public PDF",
+    "title": "Monitoring, Verification and Accounting for Geologic Storage Projects",
+    "publisher": "NETL",
+    "url": "https://netl.doe.gov/sites/default/files/netl-file/BPM-MVA-2012.pdf",
+    "description": "Older published best-practices manual on storage monitoring; check the latest revision."
+  },
+  {
+    "id": "ref-094",
+    "category": "Recovery & carbon storage",
+    "type": "Manual",
+    "access": "Public PDF",
+    "title": "Risk Management and Simulation for Geologic Storage Projects",
+    "publisher": "NETL",
+    "url": "https://www.netl.doe.gov/sites/default/files/2018-10/BPM_RiskAnalysisSimulation.pdf",
+    "description": "Published best-practice manual about geologic storage risk and modelling."
+  },
+  {
+    "id": "ref-095",
+    "category": "Drilling & well construction",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Life Cycle of Onshore Operations",
+    "publisher": "U.S. DOE-hosted",
+    "url": "https://www.energy.gov/sites/default/files/2022-10/2-26_Life_Cycle_of_Onshore_Operations_Paper.pdf",
+    "description": "Background on well construction, surface infrastructure and onshore oilfield development."
+  },
+  {
+    "id": "ref-096",
+    "category": "Completion & intervention",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Well Plugging and Abandonment",
+    "publisher": "U.S. DOE-hosted",
+    "url": "https://www.energy.gov/sites/default/files/2022-10/2-25_Well_Plugging_and_Abandonment_Paper.pdf",
+    "description": "Overview of well abandonment concepts and impacts, not an execution programme."
+  },
+  {
+    "id": "ref-097",
+    "category": "Completion & intervention",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Hydraulic Fracturing Technology",
+    "publisher": "U.S. DOE-hosted",
+    "url": "https://www.energy.gov/sites/default/files/2022-10/2-29_Hydro_Frack_Technology_Paper.pdf",
+    "description": "Background on stimulation technology and associated technical considerations."
+  },
+  {
+    "id": "ref-098",
+    "category": "Gas & surface facilities",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "Natural Gas from Shale: Questions and Answers",
+    "publisher": "U.S. DOE",
+    "url": "https://www.energy.gov/sites/prod/files/2013/04/f0/how_is_shale_gas_produced.pdf",
+    "description": "Introductory shale gas development and production overview."
+  },
+  {
+    "id": "ref-099",
+    "category": "Economics & field development",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Economic Analysis Methodology for the 2024–2029 National OCS Oil and Gas Leasing Program",
+    "publisher": "BOEM",
+    "url": "https://www.boem.gov/sites/default/files/documents/oil-gas-energy/leasing/Final_Economic_Analysis_Methodology_2024-2029Program_Sept2023.pdf",
+    "description": "Government methodology for offshore leasing economics; geographic and program-specific."
+  },
+  {
+    "id": "ref-100",
+    "category": "HSE, integrity & environment",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Methane Emissions Reduction Opportunities during Natural Gas Production",
+    "publisher": "U.S. EPA",
+    "url": "https://www.epa.gov/sites/default/files/2016-04/documents/methane_emission_reduction_opportunities.pdf",
+    "description": "Historical reference on sources of methane and reduction opportunities."
   }
 ]

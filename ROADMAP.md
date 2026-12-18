@@ -36,7 +36,7 @@ The project scope is petroleum engineering, not drilling alone. OpenDrill is the
 
 ## Reference library
 
-The reference library indexes 65 official-source manuals, handbooks, learning and standards resources across 13 disciplines. Expand through provenance-checked links and licence review; do not rehost unauthorized or confidential PDFs.
+The reference library indexes 100 official-source manuals, handbooks, learning and standards resources across 15 topic groups, including a dedicated offshore collection and 41 public PDF links. Expand through provenance-checked links and licence review; do not rehost unauthorized or confidential PDFs.
 
 ## Career preparation
 

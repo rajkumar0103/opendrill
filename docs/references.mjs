@@ -36,5 +36,10 @@ for(const card of cards){
  });
 }
 for(const id of ['ref-search','ref-category','ref-type','ref-access','ref-saved'])$(id).addEventListener(id==='ref-search'?'input':'change',filter);
-$('ref-clear').addEventListener('click',()=>{for(const id of ['ref-search','ref-category','ref-type','ref-access'])$(id).value='';$('ref-saved').checked=false;filter();$('ref-search').focus();});
+$('ref-clear').addEventListener('click',()=>{for(const id of ['ref-search','ref-category','ref-type','ref-access'])$(id).value='';$('ref-saved').checked=false;try{history.replaceState(null,'',window.location.pathname);}catch{}filter();$('ref-search').focus();});
+const params=new URLSearchParams(window.location.search);
+const view=params.get('view');
+if(view==='offshore-books')$('ref-category').value='Offshore drilling books & manuals';
+else if(view==='offshore-pdfs')$('ref-category').value='Offshore drilling technical PDFs';
+if(params.get('pdf')==='1'||view==='offshore-pdfs')$('ref-access').value='Public PDF';
 filter();

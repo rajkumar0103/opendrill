@@ -14,7 +14,7 @@ For local use, clone the repository, enter the project directory and run `python
 
 ## Manuals and technical references
 
-[Petroleum engineering reference library](https://rajkumar0103.github.io/opendrill/references.html) indexes 65 resources across 13 disciplines, with official source links, type and access filters, and locally saved bookmarks. It includes free-to-read material, publisher listings and standards portals; no third-party PDFs are rehosted. See [REFERENCE_LIBRARY.md](REFERENCE_LIBRARY.md) for contributions and licensing.
+[Petroleum engineering reference library](https://rajkumar0103.github.io/opendrill/references.html) indexes 100 resources across 15 topic groups, with official source links, type and access filters, and locally saved bookmarks. Includes 41 public PDF links and separate sections for 7 offshore drilling books/manuals and 17 offshore technical PDFs. PDF links open the official file for browser reading or download; no third-party PDFs are rehosted. See [REFERENCE_LIBRARY.md](REFERENCE_LIBRARY.md) for contributions and licensing.
 
 ## Interview preparation
 

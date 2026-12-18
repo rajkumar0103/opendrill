@@ -1,5 +1,11 @@
 # Changelog
 
+## Offshore books and public PDF downloads
+
+- Expanded the reference library from 65 to 100 entries, including 24 offshore-specific resources in dedicated books and technical PDF collections.
+- Added 41 direct official-source PDF links (including existing resources), clear download actions, and quick links to PDF-only and offshore views.
+- Kept paid publisher listings separate and preserved saved-reference IDs; no third-party copyrighted PDFs rehosted.
+
 ## Petroleum engineering reference library
 
 - Added 65 curated publisher and institution links covering 13 disciplines, with resource types, access labels, and original descriptions.
