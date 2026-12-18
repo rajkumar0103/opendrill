@@ -1,5 +1,11 @@
 # Changelog
 
+## Immersive petroleum field workspace
+
+- Added original procedural Three.js coastal field with layered terrain, land and offshore rigs, surface facilities, selectable conceptual markers, moving water and illustrative flow, orbit/zoom/reset controls and full-screen mode. Preserved the animated artwork fallback.
+- Added six-stage conceptual well lifecycle and interactive nine-discipline learning roadmap with browser-local review tracking and explicit planned/available status.
+- Redesigned the homepage in a dark, responsive engineering visual language; existing calculators and linked workspaces remain intact. Added regression coverage for field geometry and roadmap data. Added a clearly labeled fictional drilling/production telemetry demo with pause and scenario selection. WebXR, AI services, physical simulation and live data remain future work.
+
 ## Living coastal field illustration
 
 - Added layered canvas animation for wave textures, aircraft, satellite and survey vessel movement, subtle rig lights and traveling illustrative seismic and well-path pulses.

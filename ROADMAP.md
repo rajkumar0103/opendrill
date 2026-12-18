@@ -45,3 +45,11 @@ The interview centre now offers 96 original practice questions across 16 topic g
 ## Existing software
 
 The current drilling calculators, BHA builder, DDR/NPT analysis, directional survey workspace, academy and 3D rig/wellbore remain available. New discipline cards are explicit about what is planned; they do not advertise nonexistent calculation or simulation capabilities.
+
+
+## Immersive engineering workspace milestones
+
+- **Phase 1 — foundation (implemented on homepage):** original dark navy/teal visual language, procedural WebGL coastal field, keyboard-operable view controls, fallback illustration, discipline navigator with suggested prerequisites and optional local review tracking.
+- **Phase 2 — in progress:** a six-stage illustrative well-lifecycle slider is available. Geological-time depiction, macro-to-pore exploration, visual reservoir and drilling calculators, and more detailed modeling remain planned.
+- **Phase 3 — planned:** AI-assisted mock interviews, retrieval-based public-reference search with document/page citations and contextual tutoring. Requires a secure backend, rights/provenance review, answer evaluation and an explicit distinction between generated guidance and verified technical sources.
+- **Phase 4 — initial synthetic telemetry demo available:** expanded scenario dashboards, simplified digital twins, optional sound and WebXR. Performance measurement on supported devices, accessibility audit, methodology/source documentation and verified contributor profiles are ongoing goals. No live feed or VR support is claimed.

@@ -16,6 +16,10 @@ For local use, clone the repository, enter the project directory and run `python
 
 The homepage features an original AI-generated conceptual land-to-offshore cutaway, including geological layers, well paths, an onshore rig, offshore unit, seismic survey vessel and remote sensing. Five interactive stages link to learning materials and offshore references. A lightweight canvas animation moves the original ocean texture, aircraft, satellite and vessel, with illustrative seismic and well-path pulses. Users can pause motion; reduced-motion preferences and offscreen visibility are respected. Artwork is illustrative, not a validated geologic model or equipment drawing.
 
+## Immersive field workspace
+
+The homepage now offers an original procedural **WebGL coastal field model** using Three.js (pinned CDN dependency), with orbit, zoom, reset, full-screen, selectable hotspots, animated water and a six-stage illustrative well lifecycle. The animated 2D cutaway remains the immediate-loading fallback for reduced motion, data saver, mobile and unavailable WebGL. Animation suspends in hidden tabs and offscreen. The interactive nine-discipline roadmap links existing material, identifies planned workspaces and records locally reviewed topics (not competence or accreditation). The dark redesign is homepage-scoped; existing engineering tools and content remain intact. A small synthetic telemetry panel illustrates relative drilling and production trends with a scenario selector and pause control; it is not a live data feed. No operational digital twin, VR or AI services are implied.
+
 ## Manuals and technical references
 
 [Petroleum engineering reference library](https://rajkumar0103.github.io/opendrill/references.html) indexes 100 resources across 15 topic groups, with official source links, type and access filters, and locally saved bookmarks. Includes 41 public PDF links and separate sections for 7 offshore drilling books/manuals and 17 offshore technical PDFs. PDF links open the official file for browser reading or download; no third-party PDFs are rehosted. See [REFERENCE_LIBRARY.md](REFERENCE_LIBRARY.md) for contributions and licensing.
