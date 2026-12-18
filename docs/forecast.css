@@ -1,0 +1,26 @@
+main.fc{max-width:1150px;line-height:1.65}
+.fc [hidden]{display:none!important}
+.fc nav,.fc-bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.fc nav a,.fc button,.fc-next{display:block;flex:1 1 170px;padding:12px;border-radius:8px;border:1px solid #40637a;color:#dcf4f6;font-weight:650}
+.fc nav a.active,.fc button,.fc-next{background:#104850;border-color:#49beb9;color:white}
+.fc-bar{justify-content:space-between;color:var(--muted)}
+.fc article{padding:22px 0;border-top:1px solid var(--line)}
+.fc-text,.fc article section{max-width:80ch}
+.fc small{font:600 .85rem/1.6 var(--mono);color:var(--gold)}
+.fc h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;margin:.6rem 0}
+.fc-panel{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2fr);gap:24px;padding:clamp(14px,3vw,32px);border:1px solid var(--line);border-radius:16px;background:var(--surface);margin:22px 0}
+.fc-controls[hidden]+.fc-view{grid-column:1/-1}
+.fc label{color:var(--ink);font-size:.95rem;display:block;margin:16px 0}
+.fc label strong{float:right;color:var(--ice);font-family:var(--mono)}
+.fc input[type=range]{width:100%;accent-color:#6adaCE;cursor:pointer;padding:0;min-height:36px}
+.fc input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#6adace}
+.fc figure{margin:14px 0}.fc svg{width:100%;display:block}.fc text{fill:#d0e1ed;font:15px system-ui}
+.fc output{display:block;color:var(--ice);font:600 clamp(1.5rem,4vw,2.15rem)/1.4 var(--mono);padding:0;background:none;border:0}
+.fc output.invalid{font-size:1rem;color:#ffd781}
+.fc figcaption,.fc-sub{color:#c3d5e4;font-size:.9rem}.fc figcaption span{color:#67e4d4;margin-right:12px}.fc figcaption span+span{color:#ffc574}
+.fc ol{font: .91rem/1.75 var(--mono);padding-left:22px;overflow-wrap:anywhere}
+.fc .fc-try{padding:16px;background:#103542;border-left:3px solid var(--ice)}
+.fc details{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:14px 0;color:var(--ink)}
+.fc summary{color:var(--ink);font-weight:650;cursor:pointer}.fc summary small{margin-right:10px}
+.fc-next{max-width:360px;margin-top:20px}
+@media(max-width:740px){.fc-panel{grid-template-columns:1fr}.fc nav a{flex-basis:135px;font-size:.9rem}.fc text{font-size:18px}.fc-view{min-width:0}.fc-controls label{margin:6px 0}}

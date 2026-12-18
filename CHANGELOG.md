@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Reservoir and production lab
+
+- Added four interactive lessons with plotted examples, model limits, and 52 interview pairs.
+- Rebuild the lesson page and its search entries with `node tools/build-forecast.mjs`.
+
+
 ## Contrast and roadmap fixes
 
 - Fixed the homepage skill roadmap crashing on load (the Facilities discipline had no roadmap group); added a regression test.
