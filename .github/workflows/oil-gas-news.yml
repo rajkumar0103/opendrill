@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/news.py', '.github/workflows/oil-gas-news.yml']
+    paths: ['tools/news.py', 'tests/test_news.py', 'docs/news.mjs', '.github/workflows/oil-gas-news.yml']
 permissions:
   contents: write
 concurrency:
@@ -20,6 +20,9 @@ jobs:
         with:
           sparse-checkout: |
             tools
+            tests
+      - name: Test feed parsing before publishing
+        run: python3 -m unittest discover -s tests -p test_news.py
       - name: Read publisher feeds and update only the news branch
         shell: bash
         run: |
