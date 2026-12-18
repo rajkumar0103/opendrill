@@ -14,7 +14,7 @@ For local use, clone the repository, enter the project directory and run `python
 
 ## Interview preparation
 
-[Petroleum engineering interview centre](https://rajkumar0103.github.io/opendrill/interview.html) contains 48 original practice questions across 16 topic groups, with revealable model answers, search, discipline and type filters, and browser-local practice tracking. These are educational examples, not actual employer questions or independently reviewed technical answers.
+[Petroleum engineering interview centre](https://rajkumar0103.github.io/opendrill/interview.html) contains 96 original practice questions across 16 topic groups, with revealable model answers, search, discipline, type and practice-status filters, random question selection, and browser-local practice tracking. These are educational examples, not actual employer questions or independently reviewed technical answers.
 
 ## 3D virtual rig
 

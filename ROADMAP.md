@@ -34,6 +34,10 @@ The project scope is petroleum engineering, not drilling alone. OpenDrill is the
 - No proprietary field data, copyrighted manuals or unlicensed media republished. No manufacturer or operational endorsement implied.
 - Independent qualified review remains open; see [REVIEW.md](REVIEW.md). Contributions must address real technical or educational needs.
 
+## Career preparation
+
+The interview centre now offers 96 original practice questions across 16 topic groups, spanning the full petroleum engineering lifecycle and professional scenarios. Future expansion will prioritize worked examples, role-specific practice and independent technical review rather than question count alone.
+
 ## Existing software
 
 The current drilling calculators, BHA builder, DDR/NPT analysis, directional survey workspace, academy and 3D rig/wellbore remain available. New discipline cards are explicit about what is planned; they do not advertise nonexistent calculation or simulation capabilities.

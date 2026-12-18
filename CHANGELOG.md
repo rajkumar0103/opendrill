@@ -1,5 +1,11 @@
 # Changelog
 
+## Interview practice expansion
+
+- Expanded the original question bank from 48 to 96 across all 16 disciplines; retained existing question identifiers and locally saved progress.
+- Added practice-status filtering, random question selection within active filters, labelled progress and clear empty-state feedback.
+- Added additional reading references; answers remain educational and independently unreviewed.
+
 ## Brand alignment
 
 - Inner pages adopt the Field Atlas palette (warm paper, deep green, clay accent) and serif page titles; sidebar, buttons, hero panels and focus rings follow the same tokens.
