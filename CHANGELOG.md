@@ -1,5 +1,10 @@
 # Changelog
 
+## Contrast and roadmap fixes
+
+- Fixed the homepage skill roadmap crashing on load (the Facilities discipline had no roadmap group); added a regression test.
+- Fixed low-contrast text on the dark theme (footer links, eyebrows, report buttons, stat tiles, definition terms, diagram captions). All pages pass an automated axe WCAG 2.1 AA audit.
+
 ## 2026-12-18 — Field explorer and calculator workspace
 
 - Added layered surface materials, an offshore riser, spatial lighting, reservoir-following paths, instanced vegetation and equipment, a desktop scroll descent and local Three.js assets.
