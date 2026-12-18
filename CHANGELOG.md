@@ -1,5 +1,11 @@
 # Changelog
 
+## Living coastal field illustration
+
+- Added layered canvas animation for wave textures, aircraft, satellite and survey vessel movement, subtle rig lights and traveling illustrative seismic and well-path pulses.
+- Preserved the static artwork and all five interactive learning markers. Added a pause/play control, reduced-motion support and offscreen/hidden-tab animation suspension.
+- Animation is conceptual, not a physical seismic or production simulation; no external video or rendering dependency.
+
 ## Coastal petroleum field homepage
 
 - Replaced the simplified vector field schematic with an original, AI-generated, detailed land-to-offshore cutaway, optimized as a local WebP image.

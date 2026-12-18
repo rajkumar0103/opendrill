@@ -5,7 +5,7 @@ test('stage controls update inspector and accessible selection state',()=>{const
 test('coastal field artwork is a local responsive WebP with offshore learning controls',()=>{
  const s=read('index.html');
  assert.match(s,/<img class="field-atlas-art" src="\.\/field-atlas-coast\.webp" width="1536" height="1024"/);
- assert.match(s,/Conceptual AI-generated illustration/);
+ assert.match(s,/Animated conceptual illustration/);
  assert.equal((s.match(/data-stage="offshore"/g)||[]).length,2);
  assert.equal(stages.offshore.link,'./references.html?view=offshore-pdfs#offshore-pdfs');
  const image=readFileSync(new URL('../docs/field-atlas-coast.webp',import.meta.url));

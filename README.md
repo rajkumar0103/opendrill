@@ -14,7 +14,7 @@ For local use, clone the repository, enter the project directory and run `python
 
 ## Interactive coastal field atlas
 
-The homepage features an original AI-generated conceptual land-to-offshore cutaway, including geological layers, well paths, an onshore rig, offshore unit, seismic survey vessel and remote sensing. Five interactive stages link to the learning materials and offshore references. Artwork is illustrative, not a validated geologic model or equipment drawing.
+The homepage features an original AI-generated conceptual land-to-offshore cutaway, including geological layers, well paths, an onshore rig, offshore unit, seismic survey vessel and remote sensing. Five interactive stages link to learning materials and offshore references. A lightweight canvas animation moves the original ocean texture, aircraft, satellite and vessel, with illustrative seismic and well-path pulses. Users can pause motion; reduced-motion preferences and offscreen visibility are respected. Artwork is illustrative, not a validated geologic model or equipment drawing.
 
 ## Manuals and technical references
 
