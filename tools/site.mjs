@@ -22,6 +22,7 @@ const I={
 };
 export const pages=[
  {file:'glossary.html',href:'./glossary.html',group:'learn',nav:'Glossary',title:'Petroleum engineering glossary | OpenDrill',description:'Search petroleum engineering terms, abbreviations and definitions across the well lifecycle.'},
+ {file:'subsurface.html',href:'./subsurface.html',group:'calculate',nav:'Subsurface tools',css:['./subsurface.css'],title:'Subsurface and production calculators | OpenDrill',description:'Work through 13 calculations from log interpretation to production and practise 52 technical interview question pairs.'},
  {file:'case.html',href:'./case.html',group:'learn',nav:'Sable well study',title:'From log to first flow | OpenDrill',description:'Use five worked examples to connect water saturation, oil volume, pressure buildup and well productivity.'},
  {file:'index.html',href:'./',group:'start',nav:'Home',icon:'home',custom:true,title:'OpenDrill | Explore petroleum engineering',description:'Open-source petroleum engineering education, starting with drilling engineering, petroleum geoscience and interactive engineering workspaces.'},
  {file:'learn.html',href:'./learn.html',group:'learn',nav:'OpenDrill Academy',icon:'learn',title:'OpenDrill Academy | Drilling engineering',description:'Introductory drilling and petroleum engineering chapters with worked examples, self-checks and interactive visuals.'},

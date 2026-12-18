@@ -1,0 +1,29 @@
+main.sb{max-width:1140px;line-height:1.65}
+.sb [hidden]{display:none!important}
+.sb-nav,.sb-grid{display:grid;gap:1rem;align-items:start}
+.sb-nav{grid-template-columns:minmax(220px,1fr) auto auto;align-items:end;background:var(--canvas);border-bottom:1px solid var(--line);padding:12px 0 16px}
+.sb-nav button,.sb form button{background:#126970;color:#fff;min-height:44px;padding:.65rem 1rem;border-radius:8px}
+.sb-nav span,.sb small,.sb code{font: .88rem/1.6 var(--mono);color:var(--gold)}
+.sb-nav span{grid-column:span 2;text-align:right}
+.sb label{color:var(--ink);font-size:.92rem;display:block;margin:0}
+.sb input[type=number],.sb select{background:#091824;color:var(--ink);width:100%;padding:10px;font:1rem var(--mono);border:1px solid #496778;border-radius:7px;display:block;margin-top:5px}
+.sb input[type=number]{margin-bottom:16px}
+.sb-lead{max-width:75ch;padding:1.4rem 0 .5rem}
+.sb-lead h2{font-size:clamp(1.55rem,4vw,2.25rem);margin:.2em 0}
+.sb h3{margin:.25rem 0 .8rem;font-size:1.13rem}
+.sb-grid{grid-template-columns:2fr 3fr}
+.sb form,.sb .math,.sb .practice{background:var(--surface);border:1px solid var(--line);padding:clamp(16px,3vw,28px);border-radius:14px;min-width:0}
+.sb .math{border-top:3px solid var(--ice)}
+.sb output{display:block;background:none;padding:0;border:0;color:var(--ice);font:600 clamp(1.35rem,3vw,2rem)/1.6 var(--mono);margin:4px 0 18px;overflow-wrap:anywhere}
+.sb output.bad{font-size:1rem;color:#ffd494}
+.sb ol{padding-left:1.35rem}.sb li{padding:.4rem 0}
+.sb code{display:block;overflow-wrap:anywhere;color:var(--ice)}
+.sb .readings{margin:18px 0 32px}
+.sb details{background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);padding:14px 0;margin:0}
+.sb summary{cursor:pointer;color:var(--ink);font-weight:650}
+.sb summary small{margin-right:.85rem}
+.sb details p{max-width:75ch;color:#d0e1eb}
+.sb details input{width:18px;height:18px;vertical-align:middle;accent-color:var(--ice)}
+.sb details label{color:var(--ice)}
+.sb :is(article,.practice,details){scroll-margin-top:12px}
+@media(max-width:760px){.sb-nav{grid-template-columns:1fr 1fr;align-items:stretch}.sb-nav label,.sb-nav span,.sb-nav a{grid-column:1/-1;text-align:left}.sb-grid{grid-template-columns:1fr}.sb-nav button{font-size:.88rem}.sb select{font-size:.9rem}}
