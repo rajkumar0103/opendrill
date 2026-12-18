@@ -1,5 +1,11 @@
 # Changelog
 
+## Site structure and landing page
+
+- New landing page (hero, platform overview, specialist workspaces, how it fits together, trust and limits); calculators moved to `calculators.html`.
+- Navigation grouped into Learn, Calculate and Explore in 3D with breadcrumbs and a full footer sitemap.
+- Shared head metadata, navigation, top bar and footer are generated from `tools/site.mjs` and verified by tests, so pages can no longer drift apart. Titles and descriptions are unique per page.
+
 ## 3D wellbore explorer (phase 2)
 
 - Added a 3D wellbore page driven by the directional survey model: minimum-curvature arc interpolation at any measured depth, depth slider with bit marker and position readout, optional dogleg-severity colouring, editable fictional casing strings and fictional formation layers.

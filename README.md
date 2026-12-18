@@ -6,7 +6,7 @@ An educational, dependency-free Python toolkit for petroleum engineering student
 
 ## Get started
 
-- [Open the browser toolkit](https://rajkumar0103.github.io/opendrill/) — no installation needed.
+- [Open the website](https://rajkumar0103.github.io/opendrill/) — no installation needed — or go straight to the [calculators](https://rajkumar0103.github.io/opendrill/calculators.html).
 - [Engineering review checklist](REVIEW.md) — independent review is open.
 - [Changelog](CHANGELOG.md) and [contribution guide](CONTRIBUTING.md).
 
@@ -20,13 +20,17 @@ For local use, clone the repository, enter the project directory and run `python
 
 [Open the 3D wellbore](https://rajkumar0103.github.io/opendrill/wellbore3d.html): paste a survey in the standard `md_ft,inc_deg,azi_deg` format to view the trajectory in 3D with a depth slider, dogleg-severity colouring, fictional casing strings and formation layers. Radii are exaggerated for visibility; no uncertainty or grid/magnetic correction; not a well plan or casing design.
 
+## Site structure
+
+The site is static HTML in `docs/`. Shared page chrome (head metadata, grouped navigation, top bar and footer) is generated from `tools/site.mjs`: edit it, then run `node tools/sync-site.mjs` to update every page (`--check` verifies; CI runs this through the tests). To add a page, add it to the registry in `tools/site.mjs`, give it the four `chrome` marker regions and run the sync.
+
 ## Learning workspace
 
 The responsive interface includes shared navigation, a local SVG brand mark, categorized calculators and an introductory [learning centre](https://rajkumar0103.github.io/opendrill/learn.html) covering six foundational topics. It is not a complete curriculum or operational training course. Existing model implementations and report exports are retained. Browser rendering and independent engineering review remain open.
 
 ## Browser calculators
 
-A static interactive interface is available in [docs/](docs/). Run locally using `python -m http.server 8000 --directory docs` and open `http://localhost:8000`. GitHub Pages can publish the `main` branch's `/docs` folder. The browser formulas mirror the Python prototype; both need independent engineering review.
+A static interactive interface is available in [docs/](docs/); the calculators live on `calculators.html`. Run locally using `python -m http.server 8000 --directory docs` and open `http://localhost:8000`. GitHub Pages can publish the `main` branch's `/docs` folder. The browser formulas mirror the Python prototype; both need independent engineering review.
 
 ## BHA geometry builder (v0.3.0)
 
