@@ -1,6 +1,7 @@
 // Single source of truth for site-wide page chrome (head metadata, sidebar, top bar, footer).
 // Pages keep only their own <main>; run `node tools/sync-site.mjs` after editing this file.
 export const REPO='https://github.com/rajkumar0103/opendrill';
+export const SITE='https://rajkumar0103.github.io/opendrill/';
 export const groups=[
  {id:'start',label:null},
  {id:'learn',label:'Learn'},
@@ -26,15 +27,16 @@ export const pages=[
  {file:'ddr.html',href:'./ddr.html',group:'calculate',nav:'DDR & NPT',icon:'ddr',title:'OpenDrill | DDR and NPT dashboard',description:'Analyse daily drilling report activity, weighted ROP and non-productive time.'},
  {file:'survey.html',href:'./survey.html',group:'calculate',nav:'Directional surveys',icon:'survey',title:'OpenDrill | Directional survey explorer',description:'Minimum-curvature survey coordinates, dogleg severity and trajectory plots.'},
  {file:'interview.html',href:'./interview.html',group:'learn',nav:'Interview centre',icon:'interview',css:['./interview.css'],title:'OpenDrill | Petroleum engineering interview centre',description:'Practise petroleum engineering interview questions across disciplines, with worked answers and self-checks.'},
- {file:'rig3d.html',href:'./rig3d.html',group:'explore',nav:'3D virtual rig',icon:'rig',title:'OpenDrill | 3D virtual rig',description:'Explore an interactive, physically shaded 3D drilling rig and link each system to calculators and academy chapters.'},
- {file:'wellbore3d.html',href:'./wellbore3d.html',group:'explore',nav:'3D wellbore',icon:'well',title:'OpenDrill | 3D wellbore',description:'Visualise a directional survey as a 3D wellbore with casing, formations and dogleg severity colouring.'}
+ {file:'rig3d.html',preconnect:true,href:'./rig3d.html',group:'explore',nav:'3D virtual rig',icon:'rig',title:'OpenDrill | 3D virtual rig',description:'Explore an interactive, physically shaded 3D drilling rig and link each system to calculators and academy chapters.'},
+ {file:'wellbore3d.html',preconnect:true,href:'./wellbore3d.html',group:'explore',nav:'3D wellbore',icon:'well',title:'OpenDrill | 3D wellbore',description:'Visualise a directional survey as a 3D wellbore with casing, formations and dogleg severity colouring.'}
 ];
 export const byFile=f=>pages.find(p=>p.file===f);
 export const synced=pages.filter(p=>p.file&&!p.custom);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const icon=k=>'<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
 export function head(p){
- return '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(p.title)+'</title><meta name="description" content="'+esc(p.description)+'">';
+ const url=SITE+(p.file==='index.html'?'':p.file),t=esc(p.title),d=esc(p.description);
+ return '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t+'</title><meta name="description" content="'+d+'"><link rel="canonical" href="'+url+'"><meta name="theme-color" content="#101f32"><meta property="og:type" content="website"><meta property="og:site_name" content="OpenDrill"><meta property="og:title" content="'+t+'"><meta property="og:description" content="'+d+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+SITE+'og-image.png"><meta property="og:image:alt" content="OpenDrill: open-source petroleum engineering education"><meta name="twitter:card" content="summary_large_image">'+(p.preconnect?'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>':'');
 }
 export function links(p){return '<link rel="icon" type="image/svg+xml" href="./brand.svg"><link rel="stylesheet" href="./workspace.css">'+(p.css||[]).map(h=>'<link rel="stylesheet" href="'+h+'">').join('');}
 export function top(p){
@@ -42,7 +44,7 @@ export function top(p){
   return (g.label?'<p class="nav-label">'+g.label+'</p>':'')+'<nav aria-label="'+(g.label||'Home')+'">'+items.map(x=>'<a href="'+x.href+'"'+(x.file===p.file?' aria-current="page"':'')+'>'+icon(x.icon)+esc(x.nav)+'</a>').join('')+'</nav>';}).join('');
  const g=groups.find(x=>x.id===p.group);
  const crumb='<a href="./">Home</a> / '+(g.label?g.label+' / ':'')+'<b>'+esc(p.nav)+'</b>';
- return '<a class="skip" href="#main">Skip to content</a><aside class="app-sidebar"><a class="brand" href="./"><img src="./brand.svg" alt="" width="43" height="43"><span><strong>OpenDrill</strong><small>Petroleum field atlas</small></span></a>'+nav+'<div class="sidebar-bottom"><strong>Open source · MIT</strong>Release candidate 4<br><a href="'+REPO+'">GitHub source</a><br><a href="'+REPO+'/blob/main/REVIEW.md">Engineering review</a></div></aside><div class="app-content"><header class="app-topbar"><span class="crumb">'+crumb+'</span><span class="top-status"><i class="status-dot" aria-hidden="true"></i><a href="'+REPO+'/issues/1">Educational prototype</a></span></header>';
+ return '<a class="skip" href="#main">Skip to content</a><aside class="app-sidebar" aria-label="Site sidebar"><a class="brand" href="./"><img src="./brand.svg" alt="" width="43" height="43"><span><strong>OpenDrill</strong><small>Petroleum field atlas</small></span></a>'+nav+'<div class="sidebar-bottom"><strong>Open source · MIT</strong>Release candidate 4<br><a href="'+REPO+'">GitHub source</a><br><a href="'+REPO+'/blob/main/REVIEW.md">Engineering review</a></div></aside><div class="app-content"><header class="app-topbar"><span class="crumb">'+crumb+'</span><span class="top-status"><i class="status-dot" aria-hidden="true"></i><a href="'+REPO+'/issues/1">Educational prototype</a></span></header>';
 }
 export function foot(){
  const col=(t,items)=>'<div><h2>'+t+'</h2><ul>'+items.map(([h,l])=>'<li><a href="'+h+'">'+l+'</a></li>').join('')+'</ul></div>';
@@ -59,3 +61,5 @@ export function sync(html,p){
   if(i<0||j<i)throw Error(p.file+': missing '+a+' markers');return src.slice(0,i+a.length)+body+src.slice(j);};
  return put(put(put(put(html,'head',head(p)),'links',links(p)),'top',top(p)),'foot',foot());
 }
+export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>p.file).map(p=>' <url><loc>'+SITE+(p.file==='index.html'?'':p.file)+'</loc></url>').join('\n')+'\n</urlset>\n';}
+export const robots=()=>'User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n';

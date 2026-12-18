@@ -1,5 +1,11 @@
 # Changelog
 
+## Site quality
+
+- Canonical URLs, Open Graph/Twitter metadata, theme colour and a 1200x630 social preview image on every generated page; generated `sitemap.xml` and `robots.txt`; a custom 404 page.
+- Accessibility: labelled sidebar landmark and distinguishable breadcrumb links; every inner page passes an automated axe WCAG 2.1 AA audit.
+- 3D pages preconnect to the CDN that serves Three.js. The hand-designed homepage head is unchanged.
+
 ## Shared site chrome
 
 - Navigation grouped into Learn, Calculate and Explore in 3D, with breadcrumbs and a footer sitemap on every inner page; Interview centre added to navigation.

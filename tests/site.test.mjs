@@ -9,7 +9,7 @@ test('every page shares generated chrome (run node tools/sync-site.mjs if this f
  assert.equal(r.status,0,r.stderr);
 });
 test('page registry covers every html page and each page marks itself current exactly once',()=>{
- const files=readdirSync(new URL('../docs/',import.meta.url)).filter(f=>f.endsWith('.html')).sort();
+ const files=readdirSync(new URL('../docs/',import.meta.url)).filter(f=>f.endsWith('.html')&&f!=='404.html').sort();
  assert.deepEqual(pages.filter(p=>p.file).map(p=>p.file).sort(),files);
  for(const p of pages.filter(x=>x.file)){const s=read(p.file);assert.equal((s.match(/aria-current="page"/g)||[]).length,1,p.file);
   assert.ok(s.includes('<title>'+p.title.replace(/&/g,'&amp;')+'</title>'),p.file+' title');if(!p.custom)assert.equal((s.match(/workspace\.css/g)||[]).length,1,p.file+' css');}
@@ -24,4 +24,21 @@ test('sync fails loudly when markers are missing and nav lists every page',()=>{
 });
 test('homepage is owner-designed and excluded from generated chrome',()=>{
  assert.ok(pages.find(p=>p.file==='index.html').custom);assert.ok(!synced.some(p=>p.file==='index.html'));
+});
+test('generated pages carry canonical, social and theme metadata',()=>{
+ for(const p of synced){const s=read(p.file);
+  const url='https://rajkumar0103.github.io/opendrill/'+p.file;
+  assert.ok(s.includes('<link rel="canonical" href="'+url+'">'),p.file+' canonical');
+  for(const k of ['og:title','og:description','og:url','og:image','twitter:card','theme-color'])assert.ok(s.includes(k),p.file+' '+k);
+  assert.ok(s.includes('aria-label="Site sidebar"'),p.file+' sidebar label');}
+});
+test('sitemap, robots, 404 and social image exist and agree with the registry',()=>{
+ const sm=read('sitemap.xml');for(const p of pages.filter(x=>x.file))assert.ok(sm.includes('<loc>https://rajkumar0103.github.io/opendrill/'+(p.file==='index.html'?'':p.file)+'</loc>'),p.file);
+ assert.ok(!sm.includes('404.html'));assert.match(read('robots.txt'),/Sitemap: https:\/\/rajkumar0103\.github\.io\/opendrill\/sitemap\.xml/);
+ assert.match(read('404.html'),/noindex/);
+ const png=readFileSync(new URL('../docs/og-image.png',import.meta.url));
+ assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);assert.ok(png.length<400000,'og image size');
+});
+test('3D pages preconnect to the CDN they import from',()=>{
+ for(const f of ['rig3d.html','wellbore3d.html'])assert.ok(read(f).includes('rel="preconnect" href="https://cdn.jsdelivr.net"'),f);
 });
