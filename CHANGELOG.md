@@ -1,5 +1,11 @@
 # Changelog
 
+## Coastal petroleum field homepage
+
+- Replaced the simplified vector field schematic with an original, AI-generated, detailed land-to-offshore cutaway, optimized as a local WebP image.
+- Repositioned the interactive geology, reservoir, drilling and production markers; added an offshore drilling stage linked to the reference collection.
+- Enlarged the illustration, retained responsive stage controls and added a full-image link. Conceptual educational artwork, not to scale or engineering-validated.
+
 ## Offshore books and public PDF downloads
 
 - Expanded the reference library from 65 to 100 entries, including 24 offshore-specific resources in dedicated books and technical PDF collections.
