@@ -34,6 +34,10 @@ The project scope is petroleum engineering, not drilling alone. OpenDrill is the
 - No proprietary field data, copyrighted manuals or unlicensed media republished. No manufacturer or operational endorsement implied.
 - Independent qualified review remains open; see [REVIEW.md](REVIEW.md). Contributions must address real technical or educational needs.
 
+## Reference library
+
+The reference library indexes 65 official-source manuals, handbooks, learning and standards resources across 13 disciplines. Expand through provenance-checked links and licence review; do not rehost unauthorized or confidential PDFs.
+
 ## Career preparation
 
 The interview centre now offers 96 original practice questions across 16 topic groups, spanning the full petroleum engineering lifecycle and professional scenarios. Future expansion will prioritize worked examples, role-specific practice and independent technical review rather than question count alone.

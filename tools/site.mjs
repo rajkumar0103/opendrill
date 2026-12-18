@@ -16,6 +16,7 @@ const I={
  ddr:'<path d="M4 3v17h17M8 16v-5m5 5V6m5 10v-8"/>',
  survey:'<path d="M4 3v17h17M7 5v4c0 6 5 8 12 8"/><circle cx="7" cy="5" r="1.5"/><circle cx="19" cy="17" r="1.5"/>',
  rig:'<path d="M12 2l6 20H6zM8 14h8M9.5 9h5M5 22h14"/>',
+ library:'<path d="M4 3h14v18H4zM8 7h6M8 11h6M8 15h4M18 6h3v15h-3"/>',
  interview:'<path d="M4 4h16v11H9l-5 4zM8 8h8M8 11h5"/>',
  well:'<path d="M8 2v8c0 6 4 6 8 12M11 2v8c0 4 2 5 5 9"/>'
 };
@@ -27,6 +28,7 @@ export const pages=[
  {file:'ddr.html',href:'./ddr.html',group:'calculate',nav:'DDR & NPT',icon:'ddr',title:'OpenDrill | DDR and NPT dashboard',description:'Analyse daily drilling report activity, weighted ROP and non-productive time.'},
  {file:'survey.html',href:'./survey.html',group:'calculate',nav:'Directional surveys',icon:'survey',title:'OpenDrill | Directional survey explorer',description:'Minimum-curvature survey coordinates, dogleg severity and trajectory plots.'},
  {file:'interview.html',href:'./interview.html',group:'learn',nav:'Interview centre',icon:'interview',css:['./interview.css'],title:'OpenDrill | Petroleum engineering interview centre',description:'Practise petroleum engineering interview questions across disciplines, with worked answers and self-checks.'},
+ {file:'references.html',href:'./references.html',group:'learn',nav:'Manuals & references',icon:'library',css:['./references.css'],title:'OpenDrill | Petroleum engineering reference library',description:'Search curated petroleum engineering manuals, textbooks, official training syllabi, technical reports and standards by discipline and access type.'},
  {file:'rig3d.html',preconnect:true,href:'./rig3d.html',group:'explore',nav:'3D virtual rig',icon:'rig',title:'OpenDrill | 3D virtual rig',description:'Explore an interactive, physically shaded 3D drilling rig and link each system to calculators and academy chapters.'},
  {file:'wellbore3d.html',preconnect:true,href:'./wellbore3d.html',group:'explore',nav:'3D wellbore',icon:'well',title:'OpenDrill | 3D wellbore',description:'Visualise a directional survey as a 3D wellbore with casing, formations and dogleg severity colouring.'}
 ];

@@ -1,0 +1,652 @@
+[
+  {
+    "id": "ref-001",
+    "category": "General references",
+    "type": "Open textbook",
+    "access": "Public reading",
+    "title": "Introduction to Drilling Engineering",
+    "publisher": "Roman Shor",
+    "url": "https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/intro.html",
+    "description": "An open textbook with drilling theory, engineering examples and well construction topics."
+  },
+  {
+    "id": "ref-002",
+    "category": "General references",
+    "type": "Handbook",
+    "access": "Publisher listing",
+    "title": "Petroleum Engineering Handbook (seven-volume set)",
+    "publisher": "SPE / PennWell",
+    "url": "https://pennwellbooks.com/collections/spe-petroleum-engineering-handbook",
+    "description": "Comprehensive handbook set covering petroleum engineering disciplines; use the authorized publisher or a library."
+  },
+  {
+    "id": "ref-003",
+    "category": "General references",
+    "type": "Reading guide",
+    "access": "Public reading",
+    "title": "The Petroleum Engineer’s Library",
+    "publisher": "SPE / The Way Ahead",
+    "url": "https://jpt.spe.org/twa/petroleum-engineers-library-books-worth-having-or-referencing",
+    "description": "Professional reading recommendations by topic; listed books may require purchase."
+  },
+  {
+    "id": "ref-004",
+    "category": "General references",
+    "type": "Glossary",
+    "access": "Public reading",
+    "title": "Energy Glossary",
+    "publisher": "SLB",
+    "url": "https://glossary.slb.com/en",
+    "description": "Terminology across exploration, drilling, reservoir, production and other disciplines."
+  },
+  {
+    "id": "ref-005",
+    "category": "General references",
+    "type": "Reference portal",
+    "access": "Access varies",
+    "title": "PetroWiki and OnePetro",
+    "publisher": "SPE",
+    "url": "https://jpt.spe.org/petrowiki-joins-onepetro-all-your-spe-resources-in-one-place",
+    "description": "Official announcement and route to the petroleum technical reference collection and research literature."
+  },
+  {
+    "id": "ref-006",
+    "category": "Geology & geophysics",
+    "type": "Open textbook",
+    "access": "Public reading",
+    "title": "Physical Geology",
+    "publisher": "BCcampus",
+    "url": "https://opentextbc.ca/geology/",
+    "description": "Foundation text for geological processes, rocks, sedimentation and structural geology."
+  },
+  {
+    "id": "ref-007",
+    "category": "Geology & geophysics",
+    "type": "Manual",
+    "access": "Public PDF",
+    "title": "Engineering Geology Field Manual, Vol. 1 – Chapter 1",
+    "publisher": "U.S. Bureau of Reclamation",
+    "url": "https://www.usbr.gov/tsc/techreferences/mands/geologyfieldmanual-vol1/chap01.pdf",
+    "description": "Introductory part of a government field geology reference."
+  },
+  {
+    "id": "ref-008",
+    "category": "Geology & geophysics",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Petroleum system",
+    "publisher": "AAPG Wiki",
+    "url": "https://wiki.aapg.org/Petroleum_system",
+    "description": "Source, migration, reservoir, seal and trap concepts."
+  },
+  {
+    "id": "ref-009",
+    "category": "Geology & geophysics",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Seismic interpretation",
+    "publisher": "AAPG Wiki",
+    "url": "https://wiki.aapg.org/Seismic_interpretation",
+    "description": "Geological interpretation of seismic data."
+  },
+  {
+    "id": "ref-010",
+    "category": "Geology & geophysics",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Defining Seismic Surveying",
+    "publisher": "SLB Oilfield Review",
+    "url": "https://www.slb.com/resource-library/oilfield-review/defining-series/defining-seismic-surveying",
+    "description": "Introductory seismic acquisition and interpretation context."
+  },
+  {
+    "id": "ref-011",
+    "category": "Geology & geophysics",
+    "type": "Standards portal",
+    "access": "Access varies",
+    "title": "SEG Technical Standards",
+    "publisher": "Society of Exploration Geophysicists",
+    "url": "https://seg.org/publications/seg-technical-standards/",
+    "description": "Geophysical standards and data-format information."
+  },
+  {
+    "id": "ref-012",
+    "category": "Geology & geophysics",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Procedures for Petroleum Resource Assessment",
+    "publisher": "USGS",
+    "url": "https://pubs.usgs.gov/of/1983/0402/report.pdf",
+    "description": "Historical statistical and probabilistic assessment methodology; not current reporting rules."
+  },
+  {
+    "id": "ref-013",
+    "category": "Petrophysics & logging",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Pore system fundamentals",
+    "publisher": "AAPG Wiki",
+    "url": "https://wiki.aapg.org/Pore_system_fundamentals",
+    "description": "Pore structure and its relation to reservoir and seal quality."
+  },
+  {
+    "id": "ref-014",
+    "category": "Petrophysics & logging",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Density-neutron log porosity",
+    "publisher": "AAPG Wiki",
+    "url": "https://wiki.aapg.org/Density-neutron_log_porosity",
+    "description": "Approach to estimating porosity from complementary logging measurements."
+  },
+  {
+    "id": "ref-015",
+    "category": "Petrophysics & logging",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Defining Logging",
+    "publisher": "SLB Oilfield Review",
+    "url": "https://www.slb.com/resource-library/oilfield-review/defining-series/defining-logging",
+    "description": "Introduction to formation measurements and well logs."
+  },
+  {
+    "id": "ref-016",
+    "category": "Reservoir engineering",
+    "type": "Textbook",
+    "access": "Access varies",
+    "title": "Rock Properties and Reservoir Engineering: A Practical View",
+    "publisher": "Springer Nature",
+    "url": "https://link.springer.com/book/10.1007/978-3-030-87462-9",
+    "description": "Publisher page for a reservoir engineering textbook; check chapter access."
+  },
+  {
+    "id": "ref-017",
+    "category": "Reservoir engineering",
+    "type": "Course material",
+    "access": "Public reading",
+    "title": "Phase Relations in Reservoir Engineering (PNG 520)",
+    "publisher": "Penn State / MERLOT",
+    "url": "https://www.merlot.org/merlot/viewMaterial.htm?id=773410771",
+    "description": "Course listing for phase behavior and petroleum fluid properties."
+  },
+  {
+    "id": "ref-018",
+    "category": "Reservoir engineering",
+    "type": "Course material",
+    "access": "Public reading",
+    "title": "Well Testing (PNG 425)",
+    "publisher": "Penn State",
+    "url": "https://courseware.e-education.psu.edu/courses/png425/content/lesson00/L00_01.html",
+    "description": "Course overview covering interpretation of well pressure behavior."
+  },
+  {
+    "id": "ref-019",
+    "category": "Reservoir engineering",
+    "type": "Technical reference",
+    "access": "Access varies",
+    "title": "Reservoir simulation applications",
+    "publisher": "SPE PetroWiki / OnePetro",
+    "url": "https://onepetro.org/spe/general-information/2073/Reservoir-simulation-applications",
+    "description": "Background on reservoir simulation uses and limitations."
+  },
+  {
+    "id": "ref-020",
+    "category": "Reservoir engineering",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Reserves estimation",
+    "publisher": "AAPG Wiki",
+    "url": "https://wiki.aapg.org/index.php?mobileaction=toggle_view_mobile&title=Reserves_estimation",
+    "description": "Methods including volumetrics and material balance."
+  },
+  {
+    "id": "ref-021",
+    "category": "Drilling & well construction",
+    "type": "Manual",
+    "access": "Publisher listing",
+    "title": "IADC Drilling Manual, 13th edition",
+    "publisher": "IADC",
+    "url": "https://store.iadc.org/product/iadc-drilling-manual-13th-ed",
+    "description": "Official two-volume drilling manual listing for rigs, tools, fluids, cementing, hydraulics and more."
+  },
+  {
+    "id": "ref-022",
+    "category": "Drilling & well construction",
+    "type": "Manual chapter",
+    "access": "Publisher listing",
+    "title": "Directional Drilling (12th-edition chapter)",
+    "publisher": "IADC",
+    "url": "https://store.iadc.org/product/directional-drilling-dd-stand-alone-chapter-of-the-iadc-drilling-manual-12th-edition",
+    "description": "Official older-edition chapter listing; check edition and applicability."
+  },
+  {
+    "id": "ref-023",
+    "category": "Drilling & well construction",
+    "type": "Manual chapter",
+    "access": "Publisher listing",
+    "title": "Cementing (12th-edition chapter)",
+    "publisher": "IADC",
+    "url": "https://store.iadc.org/product/cementing-ce-stand-alone-chapter-of-the-iadc-drilling-manual-12th-edition",
+    "description": "Official chapter reference for cementing; purchase may be required."
+  },
+  {
+    "id": "ref-024",
+    "category": "Drilling & well construction",
+    "type": "Handbook",
+    "access": "Public PDF",
+    "title": "Handbook of Best Practices for Geothermal Drilling",
+    "publisher": "Sandia / U.S. DOE",
+    "url": "https://www.energy.gov/sites/default/files/2014/02/f7/drillinghandbook.pdf",
+    "description": "Geothermal-focused drilling handbook with transferable concepts; not a petroleum design standard."
+  },
+  {
+    "id": "ref-025",
+    "category": "Drilling & well construction",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Well Cementing",
+    "publisher": "Halliburton",
+    "url": "https://www.halliburton.com/en/well-construction/well-cementing",
+    "description": "Manufacturer information including its RedBook cementing reference history."
+  },
+  {
+    "id": "ref-026",
+    "category": "Well control & training",
+    "type": "Syllabus",
+    "access": "Public reading",
+    "title": "Drilling Well Control Programme",
+    "publisher": "IWCF",
+    "url": "https://www.iwcf.org/programmes/drilling-well-control-programme/",
+    "description": "Official programme overview with syllabus downloads; not a replacement for training."
+  },
+  {
+    "id": "ref-027",
+    "category": "Well control & training",
+    "type": "Course material",
+    "access": "Registration may be required",
+    "title": "Level 1 Well Control Awareness Course",
+    "publisher": "IWCF",
+    "url": "https://www.iwcf.org/programmes/level-1-well-control-awareness-course/",
+    "description": "Official introductory awareness programme and enrollment information."
+  },
+  {
+    "id": "ref-028",
+    "category": "Well control & training",
+    "type": "Syllabus",
+    "access": "Public PDF",
+    "title": "Drilling Well Control Syllabus – Level 2",
+    "publisher": "IWCF",
+    "url": "https://www.iwcf.org/wp-content/uploads/2025/12/TF-0019-IWCF-Drilling-Well-Control-Syllabus-Level-2.pdf",
+    "description": "Published learning objectives; confirm the applicable revision with IWCF."
+  },
+  {
+    "id": "ref-029",
+    "category": "Well control & training",
+    "type": "Training handbook",
+    "access": "Public PDF",
+    "title": "WellSharp Training & Assessment Handbook",
+    "publisher": "IADC",
+    "url": "https://iadc.org/wp-content/uploads/2023/12/WSP-01_Handbook-SecondEd_rev8.pdf",
+    "description": "Programme handbook, not a competency authorization; confirm the current revision."
+  },
+  {
+    "id": "ref-030",
+    "category": "Well control & training",
+    "type": "Reference portal",
+    "access": "Public reading",
+    "title": "Well control",
+    "publisher": "IOGP",
+    "url": "https://www.iogp.org/workstreams/safety/well-control/",
+    "description": "Industry learning resources and well-control workstream."
+  },
+  {
+    "id": "ref-031",
+    "category": "Completion & intervention",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Defining Completion",
+    "publisher": "SLB Oilfield Review",
+    "url": "https://www.slb.com/resource-library/oilfield-review/defining-series/defining-completion",
+    "description": "Overview of well completion objectives and concepts."
+  },
+  {
+    "id": "ref-032",
+    "category": "Completion & intervention",
+    "type": "Syllabus",
+    "access": "Public reading",
+    "title": "Well Intervention Pressure Control Programme",
+    "publisher": "IWCF",
+    "url": "https://www.iwcf.org/programmes/well-intervention-pressure-control-programme/",
+    "description": "Official programme information and syllabus resources."
+  },
+  {
+    "id": "ref-033",
+    "category": "Completion & intervention",
+    "type": "Technical reference",
+    "access": "Access varies",
+    "title": "Sand control in intelligent wells",
+    "publisher": "SPE PetroWiki / OnePetro",
+    "url": "https://onepetro.org/spe/general-information/2113/Sand-control-in-intelligent-wells",
+    "description": "Reference article on sand control and smart completions."
+  },
+  {
+    "id": "ref-034",
+    "category": "Completion & intervention",
+    "type": "Safety guide",
+    "access": "Public reading",
+    "title": "Oil and Gas Well Servicing",
+    "publisher": "OSHA",
+    "url": "https://www.osha.gov/etools/oil-and-gas/servicing",
+    "description": "Educational overview of well servicing hazards and safety planning."
+  },
+  {
+    "id": "ref-035",
+    "category": "Completion & intervention",
+    "type": "Safety guide",
+    "access": "Public reading",
+    "title": "Well Completion eTool",
+    "publisher": "OSHA",
+    "url": "https://www.osha.gov/etools/oil-and-gas/well-completion",
+    "description": "Completion-stage occupational safety reference."
+  },
+  {
+    "id": "ref-036",
+    "category": "Production & artificial lift",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Defining Artificial Lift",
+    "publisher": "SLB Oilfield Review",
+    "url": "https://www.slb.com/resource-library/oilfield-review/defining-series/defining-artificial-lift",
+    "description": "Introduction to common production lift mechanisms."
+  },
+  {
+    "id": "ref-037",
+    "category": "Production & artificial lift",
+    "type": "Technical reference",
+    "access": "Access varies",
+    "title": "Gas lift system design",
+    "publisher": "SPE PetroWiki / OnePetro",
+    "url": "https://onepetro.org/spe/general-information/1639/Gas-lift-system-design",
+    "description": "Background reference on gas-lift systems; not design approval."
+  },
+  {
+    "id": "ref-038",
+    "category": "Production & artificial lift",
+    "type": "Technical reference",
+    "access": "Access varies",
+    "title": "Progressing cavity pump (PCP) systems",
+    "publisher": "SPE PetroWiki / OnePetro",
+    "url": "https://onepetro.org/spe/general-information/2015/Progressing-cavity-pump-PCP-systems",
+    "description": "Overview of progressing cavity pump systems."
+  },
+  {
+    "id": "ref-039",
+    "category": "Production & artificial lift",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Oil Production Technology Paper",
+    "publisher": "U.S. DOE-hosted",
+    "url": "https://www.energy.gov/sites/default/files/2022-10/2-18_Oil_Production_Techn_Paper.pdf",
+    "description": "Technical overview of oil production, recovery and field processing."
+  },
+  {
+    "id": "ref-040",
+    "category": "Recovery & carbon storage",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Enhanced Oil Recovery",
+    "publisher": "U.S. DOE",
+    "url": "https://www.energy.gov/hgeo/enhanced-oil-recovery",
+    "description": "Overview of thermal, gas and chemical recovery technologies."
+  },
+  {
+    "id": "ref-041",
+    "category": "Recovery & carbon storage",
+    "type": "Manual collection",
+    "access": "Public reading",
+    "title": "Best Practice Manuals for Geologic Carbon Storage",
+    "publisher": "NETL / U.S. DOE",
+    "url": "https://netl.doe.gov/node/2370",
+    "description": "Official overview of the published best-practice manual series."
+  },
+  {
+    "id": "ref-042",
+    "category": "Recovery & carbon storage",
+    "type": "Manual",
+    "access": "Public PDF",
+    "title": "Site Screening, Site Selection and Site Characterization",
+    "publisher": "NETL / U.S. DOE",
+    "url": "https://www.netl.doe.gov/sites/default/files/2018-10/BPM-SiteScreening.pdf",
+    "description": "Geologic carbon storage site-assessment manual."
+  },
+  {
+    "id": "ref-043",
+    "category": "Recovery & carbon storage",
+    "type": "Manual",
+    "access": "Public PDF",
+    "title": "Operations for Geologic Storage",
+    "publisher": "NETL / U.S. DOE",
+    "url": "https://www.netl.doe.gov/sites/default/files/2019-02/BPM_Operations_GeologicStorageClassification.pdf",
+    "description": "Historical best-practice reference on storage project operations."
+  },
+  {
+    "id": "ref-044",
+    "category": "Recovery & carbon storage",
+    "type": "Technical reference",
+    "access": "Access varies",
+    "title": "Well abandonment and integrity evaluation for CO₂ storage",
+    "publisher": "IOGP",
+    "url": "https://www.iogp.org/bookstore/product/well-abandonment-and-integrity-evaluation-for-co2-storage/",
+    "description": "Publication listing about well integrity around storage projects."
+  },
+  {
+    "id": "ref-045",
+    "category": "Gas & surface facilities",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Natural Gas Explained",
+    "publisher": "U.S. EIA",
+    "url": "https://www.eia.gov/energyexplained/natural-gas/",
+    "description": "Natural gas basics from production through processing and use."
+  },
+  {
+    "id": "ref-046",
+    "category": "Gas & surface facilities",
+    "type": "Technical reference",
+    "access": "Access varies",
+    "title": "Oil and gas processing",
+    "publisher": "SPE PetroWiki / OnePetro",
+    "url": "https://onepetro.org/spe/general-information/1865/Oil-and-gas-processing",
+    "description": "Surface processing reference, including gas dehydration and treatment."
+  },
+  {
+    "id": "ref-047",
+    "category": "Gas & surface facilities",
+    "type": "Technical reference",
+    "access": "Access varies",
+    "title": "Separator types",
+    "publisher": "SPE PetroWiki / OnePetro",
+    "url": "https://onepetro.org/spe/general-information/2141/Separator-types?searchresult=1",
+    "description": "Facility separation equipment overview."
+  },
+  {
+    "id": "ref-048",
+    "category": "Gas & surface facilities",
+    "type": "Standards portal",
+    "access": "Publisher listing",
+    "title": "B31.3 Process Piping",
+    "publisher": "ASME",
+    "url": "https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping",
+    "description": "Official process piping standard catalogue page; full edition may require purchase."
+  },
+  {
+    "id": "ref-049",
+    "category": "Gas & surface facilities",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Oil and petroleum products explained",
+    "publisher": "U.S. EIA",
+    "url": "https://www.eia.gov/energyexplained//oil-and-petroleum-products/",
+    "description": "Context on crude oil, refined products and the broader petroleum chain."
+  },
+  {
+    "id": "ref-050",
+    "category": "Economics & field development",
+    "type": "Technical reference",
+    "access": "Public reading",
+    "title": "Classification and Methodology for Reserves Calculations",
+    "publisher": "BOEM",
+    "url": "https://www.boem.gov/oil-gas-energy/resource-evaluation/classification-and-methodology-reserves-calculations",
+    "description": "Explanation of reserves categories and resource evaluation methodology."
+  },
+  {
+    "id": "ref-051",
+    "category": "Economics & field development",
+    "type": "Reference portal",
+    "access": "Public reading",
+    "title": "Updated PRMS Application Guidelines",
+    "publisher": "SPE / JPT",
+    "url": "https://jpt.spe.org/guidelines-updated-for-application-of-the-prms",
+    "description": "Official professional publication about resource management guidelines."
+  },
+  {
+    "id": "ref-052",
+    "category": "Economics & field development",
+    "type": "Data portal",
+    "access": "Public reading",
+    "title": "Petroleum Supply Monthly",
+    "publisher": "U.S. EIA",
+    "url": "https://www.eia.gov/petroleum/supply/monthly/",
+    "description": "Published oil and petroleum product supply data for analytical exercises."
+  },
+  {
+    "id": "ref-053",
+    "category": "HSE, integrity & environment",
+    "type": "Standards portal",
+    "access": "Read-only portal",
+    "title": "API Incorporated by Reference Reading Room",
+    "publisher": "API",
+    "url": "https://www.api.org/products-and-services/standards/ibr-reading-room",
+    "description": "Official access to selected incorporated standards; terms and read-only restrictions apply."
+  },
+  {
+    "id": "ref-054",
+    "category": "HSE, integrity & environment",
+    "type": "Standards portal",
+    "access": "Access varies",
+    "title": "AMPP Standards Committee Roles",
+    "publisher": "AMPP",
+    "url": "https://www.ampp.org/standards/ampp-standards/standards-committee-roles",
+    "description": "Corrosion and materials standards development information."
+  },
+  {
+    "id": "ref-055",
+    "category": "HSE, integrity & environment",
+    "type": "Safety guide",
+    "access": "Public reading",
+    "title": "Safety and Health Program for Oil and Gas",
+    "publisher": "OSHA",
+    "url": "https://www.osha.gov/etools/oil-and-gas/general-safety/safety-and-health",
+    "description": "Safety planning, worker involvement and task risk assessment concepts."
+  },
+  {
+    "id": "ref-056",
+    "category": "HSE, integrity & environment",
+    "type": "Safety guide",
+    "access": "Public PDF",
+    "title": "Life-Saving Rules Pocket Cards",
+    "publisher": "IOGP",
+    "url": "https://www.iogp.org/wp-content/uploads/2025/10/IOGP-Life-Saving-Rules-Pocket-Cards.pdf",
+    "description": "Official safety awareness pocket reference; follow applicable local rules and training."
+  },
+  {
+    "id": "ref-057",
+    "category": "HSE, integrity & environment",
+    "type": "Safety guide",
+    "access": "Public reading",
+    "title": "Hydrogen Sulfide in Workplaces",
+    "publisher": "OSHA",
+    "url": "https://www.osha.gov/hydrogen-sulfide/hydrogen-sulfide-workplaces",
+    "description": "Hazard awareness resource for hydrogen sulfide exposure."
+  },
+  {
+    "id": "ref-058",
+    "category": "HSE, integrity & environment",
+    "type": "Technical report",
+    "access": "Public PDF",
+    "title": "Technical Development Document for Oil and Gas Effluent Guidelines",
+    "publisher": "U.S. EPA",
+    "url": "https://www.epa.gov/sites/default/files/2016-06/documents/uog_oil-and-gas-extraction_tdd_2016.pdf",
+    "description": "2016 background report on extraction wastewater."
+  },
+  {
+    "id": "ref-059",
+    "category": "HSE, integrity & environment",
+    "type": "Reference portal",
+    "access": "Public reading",
+    "title": "Oil and Gas Extraction Effluent Guidelines",
+    "publisher": "U.S. EPA",
+    "url": "https://www.epa.gov/eg/oil-and-gas-extraction-effluent-guidelines",
+    "description": "Official U.S. effluent guideline information; jurisdiction-specific."
+  },
+  {
+    "id": "ref-060",
+    "category": "HSE, integrity & environment",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "User’s Guide for Estimating CO₂ and Methane Emissions",
+    "publisher": "U.S. EPA",
+    "url": "https://www.epa.gov/sites/default/files/2020-10/documents/natural_gas_and_oil_users_guide.pdf",
+    "description": "Inventory-tool guidance for U.S. natural gas and oil systems."
+  },
+  {
+    "id": "ref-061",
+    "category": "HSE, integrity & environment",
+    "type": "Guide",
+    "access": "Public PDF",
+    "title": "Recommended Practices for Methane Detection and Quantification – Upstream",
+    "publisher": "OGCI / IOGP",
+    "url": "https://www.ogci.com/wp-content/uploads/2025/04/IOGP_methane_practices.pdf",
+    "description": "Published practices for emissions detection and quantification."
+  },
+  {
+    "id": "ref-062",
+    "category": "Digital engineering",
+    "type": "Technical documentation",
+    "access": "Public reading",
+    "title": "WITSML v2.0",
+    "publisher": "Energistics",
+    "url": "https://docs.energistics.org/WITSML/WITSML_TOPICS/WITSML-000-000-titlepage.html",
+    "description": "Documentation for the specified well-data exchange standard version; check the current version."
+  },
+  {
+    "id": "ref-063",
+    "category": "Digital engineering",
+    "type": "Technical documentation",
+    "access": "Public reading",
+    "title": "RESQML data standards",
+    "publisher": "Energistics",
+    "url": "https://energistics.org/resqml-data-standards",
+    "description": "Reservoir data exchange and models standards information."
+  },
+  {
+    "id": "ref-064",
+    "category": "Digital engineering",
+    "type": "Technical documentation",
+    "access": "Public reading",
+    "title": "PRODML v2.0",
+    "publisher": "Energistics",
+    "url": "https://docs.energistics.org/PRODML/PRODML_TOPICS/PRODML-000-000-titlepage.html",
+    "description": "Reference documentation for the specified production-data exchange version."
+  },
+  {
+    "id": "ref-065",
+    "category": "Digital engineering",
+    "type": "Technical documentation",
+    "access": "Public PDF",
+    "title": "OSDU Data Platform Overview",
+    "publisher": "The Open Group",
+    "url": "https://osdu.projects.opengroup.org/subcommittees/business-model-outreach/projects/app-dev-training/work-products/supporting-docs/overview/OSDU%20Data%20Platform%20Overview.pdf",
+    "description": "Overview of the open subsurface data platform; check current documentation."
+  }
+]

@@ -12,6 +12,10 @@ An open-source educational petroleum engineering platform for students, graduate
 
 For local use, clone the repository, enter the project directory and run `python -m pip install .` (Python 3.10+). For the browser interface run `python -m http.server 8000 --directory docs`. Run both `python -m unittest discover -s tests -v` and `node --test tests/*.test.mjs` (Node 22+ and Python on PATH). The parity test invokes Python using the `PYTHON` environment variable if set. No package registry publication or formal engineering approval is claimed.
 
+## Manuals and technical references
+
+[Petroleum engineering reference library](https://rajkumar0103.github.io/opendrill/references.html) indexes 65 resources across 13 disciplines, with official source links, type and access filters, and locally saved bookmarks. It includes free-to-read material, publisher listings and standards portals; no third-party PDFs are rehosted. See [REFERENCE_LIBRARY.md](REFERENCE_LIBRARY.md) for contributions and licensing.
+
 ## Interview preparation
 
 [Petroleum engineering interview centre](https://rajkumar0103.github.io/opendrill/interview.html) contains 96 original practice questions across 16 topic groups, with revealable model answers, search, discipline, type and practice-status filters, random question selection, and browser-local practice tracking. These are educational examples, not actual employer questions or independently reviewed technical answers.

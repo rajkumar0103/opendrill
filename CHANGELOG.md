@@ -1,5 +1,11 @@
 # Changelog
 
+## Petroleum engineering reference library
+
+- Added 65 curated publisher and institution links covering 13 disciplines, with resource types, access labels, and original descriptions.
+- Added search, discipline/type/access filters and browser-local bookmarks. Source links remain available without JavaScript.
+- Added catalogue synchronization, link metadata tests, and a documented contribution/licensing policy; third-party manuals are not rehosted.
+
 ## Interview practice expansion
 
 - Expanded the original question bank from 48 to 96 across all 16 disciplines; retained existing question identifiers and locally saved progress.
