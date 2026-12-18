@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Rig lesson links
+
+- Fixed the 3D Virtual Rig linking equipment to unrelated academy chapters (drill pipe, mud pumps, mud tanks and BOP now open chapters 7, 13, 10 and 19; hoisting, rotating and power equipment open chapter 4).
+- The rig view now links only to calculators that exist (drill pipe capacity, triplex pump output) and says so when there is no related calculator, instead of advertising kill mud weight, hook load or hoisting power. Added regression tests. Fixes #4.
+
 ## 2026-12-18 — Reservoir and production lab
 
 - Added four interactive lessons with plotted examples, model limits, and 52 interview pairs.
