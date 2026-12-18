@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><!--chrome:head--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenDrill | Well sections and tool packages</title><meta name="description" content="Explore six fictional well sections, edit a vertical well cross-section, and learn how drilling and fishing tool packages are organised."><link rel="canonical" href="https://rajkumar0103.github.io/opendrill/well-packages.html"><meta name="theme-color" content="#101f32"><meta property="og:type" content="website"><meta property="og:site_name" content="OpenDrill"><meta property="og:title" content="OpenDrill | Well sections and tool packages"><meta property="og:description" content="Explore six fictional well sections, edit a vertical well cross-section, and learn how drilling and fishing tool packages are organised."><meta property="og:url" content="https://rajkumar0103.github.io/opendrill/well-packages.html"><meta property="og:image" content="https://rajkumar0103.github.io/opendrill/og-image.png"><meta property="og:image:alt" content="OpenDrill: open-source petroleum engineering education"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenDrill | Well sections and tool packages","description":"Explore six fictional well sections, edit a vertical well cross-section, and learn how drilling and fishing tool packages are organised."}</script><!--/chrome:head--><!--chrome:links--><link rel="icon" type="image/svg+xml" href="./brand.svg"><link rel="stylesheet" href="./workspace.css"><link rel="stylesheet" href="./control.css"><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script><!--/chrome:links--><style>#well-builder{margin:20px 0;padding:clamp(12px,3vw,24px);border:1px solid var(--line,#bcc9d3);border-radius:12px}#well-builder :is(fieldset,figure){min-width:0;margin:10px 0;padding:12px;border:1px solid var(--line,#bcc9d3)}#well-builder .wb-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:8px}#well-builder label{display:grid;gap:4px}#well-builder input{min-width:0;width:100%;box-sizing:border-box}#well-builder svg{width:100%;height:auto;display:block;background:#111f2c;border-radius:8px}#well-builder .wb-legend{font-size:.89em}#well-builder #wb-info{padding-left:22px}</style><style>#section-tool-packages{margin:20px 0;padding:clamp(12px,3vw,24px);border:1px solid var(--line,#bcc9d3);border-radius:12px}#section-tool-packages details{padding:8px 0;border-top:1px solid var(--line,#bcc9d3)}#section-tool-packages summary{font-weight:700;cursor:pointer}#section-tool-packages dt{font-weight:700;margin-top:8px}#section-tool-packages dd{margin-inline-start:0}</style></head><body><!--chrome:top--><a class="skip" href="#main">Skip to content</a><header class="mast"><a class="od-logo" href="./"><img src="./brand.svg" width="36" height="36" alt="">OpenDrill</a><nav aria-label="Main navigation"><a href="./">Field atlas</a><a href="./calculators.html">Calculators</a><a href="./visual-lab.html">Visual lab</a><a href="./learn.html">Academy</a><a href="./references.html">Library</a><a href="./interview.html">Interviews</a><details><summary>More</summary><div aria-label="Site sidebar"><a class="mobile-link" href="./learn.html">OpenDrill Academy</a><a class="mobile-link" href="./references.html">Manuals &amp; references</a><a class="mobile-link" href="./interview.html">Interview centre</a><a href="./glossary.html">Glossary</a><a href="./subsurface.html">Subsurface tools</a><a href="./forecast.html">Reservoir lab</a><a href="./case.html">Sable well study</a><a href="./methodology.html">Methodology</a><a href="./about.html">About</a><a href="./bha.html">BHA builder</a><a href="./ddr.html">DDR &amp; NPT</a><a href="./survey.html">Directional surveys</a><a href="./rig3d.html">3D virtual rig</a><a href="./wellbore3d.html">3D wellbore</a></div></details></nav><button id="od-find" type="button" aria-label="Search OpenDrill, Control or Command K">Search <kbd>⌘ K</kbd></button></header><div class="app-content"><!--/chrome:top--><main id="main"><section class="page-intro"><p><a href="./calculators.html">Engineering calculators</a> / Well sections</p><h1>Well Sections &amp; Tool Packages</h1><p>Explore a fictional well, then see which drilling and fishing tools are worth studying for each section.</p><p><a href="#section-tool-packages">Browse the six packages</a> · <a href="#well-builder">Build a well cross-section</a> · <a href="#size-reference">Drill-string sizes</a></p></section><section id="well-builder" aria-labelledby="wb-heading">
+<h2 id="wb-heading">Build a well cross-section</h2>
+<p>Start with a fictional vertical well, then change the hole sections, casing or liner, and drill-string tally. The drawing updates as you edit.</p>
+<p><strong>For learning only.</strong> Depth is measured below the surface datum. Diameters are exaggerated for readability. This is a schematic, not a well design, clearance approval, or API certification. Layers, cement and barriers are not inferred.</p>
+<form id="wb-form">
+<fieldset><legend>Hole and casing sections, shallowest first</legend><div id="wb-rows"></div><p><button type="button" id="wb-add">Add section</button> <button type="button" id="wb-example">Load fictional example</button></p></fieldset>
+<fieldset><legend>Drill string at total depth</legend><p>Enter simplified segment lengths from the bit up. These are diagram inputs only; use the <a href="./calculators.html#drill-string-worksheet">tally worksheet</a> for weight, capacity and nominal clearance.</p>
+<div class="wb-inputs">
+<label>Drill collars (ft)<input type="number" data-string="collars" min="0" step="any"></label>
+<label>Heavyweight drill pipe (ft)<input type="number" data-string="heavy" min="0" step="any"></label>
+<label>Drill pipe (ft)<input type="number" data-string="pipe" min="0" step="any"></label>
+</div></fieldset>
+</form>
+<p id="wb-error" role="status"></p>
+<figure><svg id="wb-svg" viewBox="0 0 620 590" role="img" aria-labelledby="wb-svg-title wb-svg-desc"></svg>
+<figcaption class="wb-legend">Dashed grey: hole wall. Blue: casing or liner and shoe. Amber: drill string and bit. Surface equipment is shown only as a wellhead marker; no BOP is sized here.</figcaption></figure>
+<ul id="wb-info" aria-label="Diagram dimensions"></ul>
+<details><summary>API standards references and design limits</summary>
+<p>API 5CT covers casing and tubing; API 5DP covers drill pipe; API 7-1 covers specified rotary drill stem elements and API 7-2 covers rotary shouldered connection threading and gauging. Consult the current <a href="https://www.api.org/products-and-services/standards">API standards catalogue</a> and the component’s manufacturer data. The visualisation does not verify casing drift, burst, collapse, tension, connections, cement, well-control equipment or fitness for use.</p></details>
+<template id="wb-row"><fieldset><legend>Hole section</legend><div class="wb-inputs">
+<label>Section name<input data-well="name" maxlength="32" placeholder="e.g. Surface"></label>
+<label>Hole OD (in)<input data-well="hole" type="number" min="0" step="any"></label>
+<label>Section bottom (ft)<input data-well="bottom" type="number" min="0" step="any"></label>
+<label>Casing/liner body OD (in)<input data-well="casing" type="number" min="0" step="any"></label>
+<label>Casing/liner top (ft)<input data-well="top" type="number" min="0" step="any"></label>
+<label>Casing/liner shoe (ft)<input data-well="shoe" type="number" min="0" step="any"></label>
+</div><p><button type="button">Remove section</button></p></fieldset></template>
+</section><section id="section-tool-packages" aria-labelledby="package-heading">
+<h2 id="package-heading">Drilling and fishing packages by hole section</h2>
+<p>Choose a sample hole section, then explore what each tool does. These are fictional teaching cases, not a standard casing program, an approved assembly, a stock list, or a recommendation for a real well. Tools are optional examples, not a list to run together.</p>
+<details><summary>36-in hole / 30-in casing · Conductor</summary><p>Compare a full-gauge bit with a pilot bit and hole opener. Explore the roles of collars, stabilizers and circulation tools.</p><p><strong>Nominal geometry:</strong> 6 in diametral clearance, or 3 in per side if concentric. <a href="./calculators.html#drill-string-worksheet">Try the tally and clearance worksheet</a>.</p><p>For a fishing example in this section, <a href="#fishing-package">start with the condition and dimensions of the fish</a>, not the hole size.</p></details>
+<details><summary>26-in hole / 20-in casing · Surface section</summary><p>Compare a large-hole bit or opener, drill collars and a stabilizer or roller reamer. An expandable underreamer is a separate concept when a full-gauge tool cannot pass a restriction.</p><p><strong>Nominal geometry:</strong> 6 in diametral clearance, or 3 in per side if concentric. <a href="./calculators.html#drill-string-worksheet">Try the tally and clearance worksheet</a>.</p><p>For a fishing example in this section, <a href="#fishing-package">start with the condition and dimensions of the fish</a>, not the hole size.</p></details>
+<details><summary>17½-in hole / 13⅜-in casing · Intermediate section</summary><p>Compare a stabilizer with a roller reamer. See where drill collars, heavyweight drill pipe, crossover subs and a circulation tool might appear in an example assembly.</p><p><strong>Nominal geometry:</strong> 4⅛ in diametral clearance, or 2¹⁄₁₆ in per side if concentric. <a href="./calculators.html#drill-string-worksheet">Try the tally and clearance worksheet</a>.</p><p>For a fishing example in this section, <a href="#fishing-package">start with the condition and dimensions of the fish</a>, not the hole size.</p></details>
+<details><summary>12¼-in hole / 9⅝-in casing · Intermediate section</summary><p>Compare rotary and directional examples. Inspect a mud motor, non-magnetic collar and measurement tools as optional examples, along with jars, accelerators and shock tools.</p><p><strong>Nominal geometry:</strong> 2⅝ in diametral clearance, or 1⁵⁄₁₆ in per side if concentric. <a href="./calculators.html#drill-string-worksheet">Try the tally and clearance worksheet</a>.</p><p>For a fishing example in this section, <a href="#fishing-package">start with the condition and dimensions of the fish</a>, not the hole size.</p></details>
+<details><summary>8½-in hole / 7-in casing · Production section</summary><p>Explore a smaller-gauge bit, stabilizer and collars. Compare a fixed tool’s gauge with the running and expanded diameters of an underreamer.</p><p><strong>Nominal geometry:</strong> 1½ in diametral clearance, or ¾ in per side if concentric. <a href="./calculators.html#drill-string-worksheet">Try the tally and clearance worksheet</a>.</p><p>For a fishing example in this section, <a href="#fishing-package">start with the condition and dimensions of the fish</a>, not the hole size.</p></details>
+<details><summary>6-in hole / 4½-in liner · Optional liner example</summary><p>Explore a slim-hole example. Compare tool OD and connection OD against the smallest access ID. A nominal fit does not clear a tool to run.</p><p><strong>Nominal geometry:</strong> 1½ in diametral clearance, or ¾ in per side if concentric. <a href="./calculators.html#drill-string-worksheet">Try the tally and clearance worksheet</a>.</p><p>For a fishing example in this section, <a href="#fishing-package">start with the condition and dimensions of the fish</a>, not the hole size.</p></details>
+<p>Nominal clearance uses the assumed concentric hole and tubular body diameters. Accessories, couplings, connection OD, ovality and restrictions can change clearance. A BOP’s nominal bore is a separate dimension.</p>
+<details><summary>Drilling equipment index</summary><dl>
+<dt>Tubulars and connections</dt><dd>Drill pipe, heavyweight drill pipe, standard and spiral drill collars, short and flex collars, non-magnetic collars and crossover subs. Compare weight basis, tally, connection designation and outside diameter.</dd>
+<dt>Hole size and directional support</dt><dd>Bits, hole openers, fixed and adjustable stabilizers, roller reamers, and expandable hydraulic or mechanical underreamers. Compare running diameter, cutting gauge and function.</dd>
+<dt>Impact and vibration</dt><dd>Drilling jars deliver an impact, accelerators reinforce the jarring action, and shock tools reduce transmitted axial shock. Their application and limits are equipment-specific.</dd>
+<dt>Fluid and rotation</dt><dd>Circulating subs provide another flow path. Mud motors convert fluid power into rotation. Pressure drop and flow limits depend on the tool and system.</dd>
+<dt>Tubular running and handling</dt><dd>Elevators lift tubulars, slips or spiders suspend them, tongs turn connections and torque monitoring records make-up. Fill and circulating tools handle fluid. These are rig-floor or casing-running tools, not BHA components.</dd>
+<dt>Pressure-control equipment</dt><dd>Annular and ram preventers, control units, chokes, manifolds, spools, diverters and adaptors. Study their roles separately from casing and hole diameters; this is not a well-control procedure.</dd>
+</dl></details>
+<details id="fishing-package" open><summary>Fishing packages by recovery objective</summary><dl>
+<dt>Grip the outside</dt><dd>Overshot. Compare verified fish OD and top condition with the tool’s published catch range, plus minimum access ID.</dd>
+<dt>Grip the inside</dt><dd>Spear. Compare verified fish ID, condition and available engagement length with the manufacturer’s data.</dd>
+<dt>Recover loose debris</dt><dd>Junk basket for suitable loose debris or a fishing magnet for suitable ferrous material. Check material, size and access.</dd>
+<dt>Dress an obstruction or free a stuck tubular</dt><dd>Junk and section mills, rotary shoes, washover equipment and casing cutters illustrate different recovery objectives. A fishing jar, bumper sub, knuckle joint or safety joint may appear in a separate teaching assembly. None can be selected from nominal hole size alone.</dd>
+<dt>Special intervention concepts</dt><dd>Casing scrapers and rollers, packer retrieval tools, and whipstocks cover different objectives, from conditioning casing to recovery or sidetracking. They are not interchangeable fishing tools.</dd>
+</dl><p><strong>Not enough information:</strong> without the fish condition, catch dimensions and minimum access ID, no fit can be established. Even a geometry match is not a field selection.</p></details>
+<details><summary>Equipment standards and manufacturer data</summary><p>API 5CT relates to casing and tubing; API 5DP to drill pipe; API 7-1 to covered rotary drill-stem elements and API 7-2 to rotary shouldered connections and gauging. API 16A, 16C and 16D cover distinct pressure-control equipment families. Check current editions, scope, and manufacturer documentation for the equipment in question. None prescribes this section sequence. See the <a href="https://www.api.org/products-and-services/standards">API standards catalogue</a> and the <a href="https://glossary.slb.com/en/terms/f/fishing_tool">SLB fishing-tool glossary</a>.</p></details>
+</section><section class="od-note" aria-labelledby="size-reference"><h2 id="size-reference">Drill-string size reference</h2><p><strong>Example drill-pipe body ODs:</strong> 2⅜, 2⅞, 3½, 4, 4½, 5, 5½ and 6⅝ inches. These are size labels, not limits or approvals. Heavyweight drill pipe and drill collars have their own dimensions and connection data.</p><p>Read an example string from <strong>bit → bottom-hole assembly → heavyweight drill pipe → drill pipe</strong>. Body OD, maximum running OD (including tool joints), flow ID and connection designation are separate fields. Record expanded cutting gauge separately. If key dimensions are unknown, fit is not verified.</p></section></main><!--chrome:foot--><footer class="od-foot"><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="https://github.com/rajkumar0103/opendrill/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/rajkumar0103/opendrill">GitHub</a></footer></div><!--/chrome:foot--><script type="module">function model(rows,lengths){
+ if(!rows.length)throw Error('Add at least one hole section.');
+ let last=0;
+ for(const [i,r] of rows.entries()){
+  const bad=msg=>{throw Error('Section '+(i+1)+': '+msg);};
+  if(![r.hole,r.bottom,r.casing,r.top,r.shoe].every(Number.isFinite))bad('Fill in each dimension, or enter 0 in all casing fields for an open-hole section.');
+  if(r.hole<=0||r.bottom<=last)bad('Use a positive diameter and a bottom deeper than the preceding section.');
+  if(r.casing<0||r.top<0||r.shoe<0)bad('Casing dimensions cannot be negative.');
+  if(r.casing===0&&(r.top!==0||r.shoe!==0))bad('For open hole, set casing OD, top and shoe to zero.');
+  if(r.casing>0&&(r.casing>=r.hole||r.top>=r.shoe||r.shoe<=last||r.shoe>r.bottom))bad('For this sketch, casing OD must be below hole OD and its shoe must lie in its assigned section, below the casing top.');
+  last=r.bottom;
+ }
+ if(!lengths.every(v=>Number.isFinite(v)&&v>=0))throw Error('Use non-negative drill-string lengths.');
+ let current=last;
+ const segments=lengths.map((length,i)=>{const s={start:current-length,end:current,i};current-=length;return s;});
+ if(current < -1e-8)throw Error('The plotted drill string is longer than the well depth. Shorten the tally, or deepen the example.');
+ return {depth:last,segments,drawBit:lengths.some(v=>v>0)};
+}
+const wb=document.querySelector('#wb-form'), rows=document.querySelector('#wb-rows'), svg=document.querySelector('#wb-svg'), info=document.querySelector('#wb-info'), err=document.querySelector('#wb-error'), template=document.querySelector('#wb-row');
+const values=(node,attr,keys)=>Object.fromEntries(keys.map(k=>[k,node.querySelector('[data-'+attr+'="'+k+'"]').valueAsNumber]));
+const sample=[['Conductor',36,150,30,0,145],['Surface',26,800,20,0,795],['Intermediate 1',17.5,2400,13.375,0,2390],['Intermediate 2',12.25,4800,9.625,0,4790],['Production',8.5,7400,7,0,7390],['Optional liner',6,8800,4.5,7250,8790]];
+function add(row){
+ const el=template.content.firstElementChild.cloneNode(true);
+ for(const [i,k] of ['name','hole','bottom','casing','top','shoe'].entries())el.querySelector('[data-well="'+k+'"]').value=row?.[i]??'';
+ el.querySelector('button').addEventListener('click',()=>{el.remove();render();});rows.append(el);return el;
+}
+function render(){
+ svg.replaceChildren();info.replaceChildren();err.textContent='';
+ const el=(name,attrs={},label='')=>{const n=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(label)n.textContent=label;svg.append(n);return n;};
+ el('title',{id:'wb-svg-title'},'Editable vertical well cross-section');
+ el('desc',{id:'wb-svg-desc'},'Schematic hole walls, casing and liner shoes, with a segmented drill string. Exact values are listed beneath the diagram.');
+ const parts=[...rows.children].map((row,i)=>{row.querySelector('legend').textContent='Section '+(i+1);return {name:row.querySelector('[data-well=name]').value||'Section '+(i+1),...values(row,'well',['hole','bottom','casing','top','shoe'])};});
+ let m;
+ try{m=model(parts,Object.values(values(wb,'string',['collars','heavy','pipe'])));}
+ catch(e){err.textContent=e.message;el('text',{x:28,y:55,fill:'#fff','font-size':19},'Correct the inputs to draw the well.');return;}
+ const c=315,y=d=>55+Math.max(0,d)/m.depth*480,scale=118/Math.max(...parts.map(r=>r.hole))*2;
+ const line=(x1,y1,x2,y2,style)=>el('line',{x1,y1,x2,y2,...style});
+ const text=(x,Y,t,attrs={})=>el('text',{x,y:Y,fill:'#dceaf5','font-size':13,'font-family':'system-ui,sans-serif',...attrs},t);
+ const wall={stroke:'#9aaab9','stroke-width':1.8,'stroke-dasharray':'5 4'}, steel={stroke:'#72c7ff','stroke-width':3}, grid={stroke:'#425769','stroke-width':1};
+ for(let i=0;i<=5;i++){const d=m.depth*i/5;line(76,y(d),578,y(d),grid);text(18,y(d)+4,Math.round(d)+' ft');}
+ let start=0;
+ for(const [i,r] of parts.entries()){
+  const a=r.hole*scale/2,h=r.casing*scale/2;
+  for(const side of [-1,1]){
+   const X=c+side*a;line(X,y(start),X,y(r.bottom),wall);
+   if(i<parts.length-1)line(X,y(r.bottom),c+side*parts[i+1].hole*scale/2,y(r.bottom),wall);
+   if(r.casing){const C=c+side*h,Y=y(r.shoe);line(C,y(r.top),C,Y,steel);el('path',{d:'M '+C+' '+(Y-6)+' l '+(side*8)+' 6 l '+(-side*8)+' 0 Z',fill:'#72c7ff'});}
+  }
+  const mid=(y(start)+y(r.bottom))/2;
+  if(y(r.bottom)-y(start)>=17)text(445,mid+4,(i+1)+'. '+r.name.slice(0,18));
+  const li=document.createElement('li');li.textContent=r.name+': '+r.hole+' in hole, '+start+'–'+r.bottom+' ft'+(r.casing?'; '+r.casing+' in casing/liner, top '+r.top+' ft, shoe '+r.shoe+' ft; nominal body clearance '+Number(((r.hole-r.casing)/2).toFixed(4))+' in per side.':'; open hole.');info.append(li);
+  start=r.bottom;
+ }
+ el('rect',{x:c-22,y:43,width:44,height:12,rx:2,fill:'#72c7ff'});text(c+27,51,'Wellhead');
+ const colors=['#f3bb61','#d99438','#ffdd9a'], labels=['drill collars','heavyweight drill pipe','drill pipe'];
+ for(const q of m.segments){if(q.end===q.start)continue;line(c,y(q.start),c,y(q.end),{stroke:colors[q.i],'stroke-width':8-q.i*2});const li=document.createElement('li');li.textContent=labels[q.i]+': '+q.start+'–'+q.end+' ft below surface.';info.append(li);}
+ if(m.drawBit){el('path',{d:'M '+(c-8)+' '+(y(m.depth)-9)+' h 16 l -8 9 Z',fill:'#f3bb61'});text(c+16,y(m.depth)+15,'Bit · '+m.depth+' ft');}
+}
+wb.addEventListener('input',render);wb.addEventListener('submit',e=>{e.preventDefault();render();});
+document.querySelector('#wb-add').addEventListener('click',()=>{const e=add();render();e.querySelector('input').focus();});
+document.querySelector('#wb-example').addEventListener('click',()=>{rows.replaceChildren();sample.forEach(add);for(const [k,v] of Object.entries({collars:270,heavy:300,pipe:8230}))wb.querySelector('[data-string='+k+']').value=v;render();});
+document.querySelector('#wb-example').click();</script></body></html>
