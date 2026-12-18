@@ -1,0 +1,21 @@
+name: Virtual rig browser checks
+on:
+  pull_request:
+    paths:
+      - 'docs/rig*'
+      - 'tests/rig_browser.py'
+      - '.github/workflows/rig-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install playwright==1.51.0
+          npm install --ignore-scripts --no-save --no-package-lock three@0.160.1
+      - run: python -u tests/rig_browser.py
