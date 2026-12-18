@@ -20,6 +20,12 @@ The homepage features an original AI-generated conceptual land-to-offshore cutaw
 
 The homepage now offers an original procedural **WebGL coastal field model** using Three.js (pinned CDN dependency), with orbit, zoom, reset, full-screen, selectable hotspots, animated water and a six-stage illustrative well lifecycle. The animated 2D cutaway remains the immediate-loading fallback for reduced motion, data saver, mobile and unavailable WebGL. Animation suspends in hidden tabs and offscreen. The interactive nine-discipline roadmap links existing material, identifies planned workspaces and records locally reviewed topics (not competence or accreditation). The dark redesign is homepage-scoped; existing engineering tools and content remain intact. A small synthetic telemetry panel illustrates relative drilling and production trends with a scenario selector and pause control; it is not a live data feed. No operational digital twin, VR or AI services are implied.
 
+## Visual engineering laboratory
+
+[Open the visual lab](https://rajkumar0103.github.io/opendrill/visual-lab.html). Five interactive classroom modules span reservoir, drilling and production engineering: Darcy flow, oil in place (including bulk/pore volumes and oil saturation), hydrostatic pressure, annular flow geometry and water cut. Each has editable parameters and sliders, calculated intermediate quantities, original responsive canvas diagrams, keyboard-accessible formula explanations, worked substitution, assumptions and a linked concept reference. Darcy and annular motion can be paused, and respect reduced-motion and offscreen preferences. The original 22 drilling calculators remain unchanged; two visual labs reuse their existing calculation functions.
+
+All examples are fictional. No physical flow simulation, well-control decision support, reserve classification, or operational validation is implied. Input ranges are pedagogical, not recommendations.
+
 ## Manuals and technical references
 
 [Petroleum engineering reference library](https://rajkumar0103.github.io/opendrill/references.html) indexes 100 resources across 15 topic groups, with official source links, type and access filters, and locally saved bookmarks. Includes 41 public PDF links and separate sections for 7 offshore drilling books/manuals and 17 offshore technical PDFs. PDF links open the official file for browser reading or download; no third-party PDFs are rehosted. See [REFERENCE_LIBRARY.md](REFERENCE_LIBRARY.md) for contributions and licensing.

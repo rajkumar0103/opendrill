@@ -7,10 +7,10 @@ The project scope is petroleum engineering, not drilling alone. OpenDrill is the
 | Discipline | Current state | Planned learning and tools |
 |---|---|---|
 | Petroleum geoscience | Foundations available | Petroleum systems, source rocks, reservoirs, traps, porosity, permeability and formation evaluation. Expand into petrophysics and interpretation. |
-| Reservoir engineering | Planned | Fluid properties, PVT, material balance, Darcy flow, drive mechanisms, recovery and reservoir simulation fundamentals. |
+| Reservoir engineering | Initial Darcy-flow and oil-in-place visual labs available | Fluid properties, PVT, material balance, Darcy flow, drive mechanisms, recovery and reservoir simulation fundamentals. |
 | Drilling engineering | Available · educational prototype | Rig systems, 22 calculators, BHA, hydraulics, directional surveys and two 3D explorers. |
 | Well completions & intervention | Foundations available | Completion architecture, well testing, stimulation, sand control, slickline, wireline and coiled tubing concepts. |
-| Production engineering | Planned | Inflow and outflow performance, nodal analysis, artificial lift, multiphase flow and production optimization. |
+| Production engineering | Initial water-cut visual lab available | Inflow and outflow performance, nodal analysis, artificial lift, multiphase flow and production optimization. |
 | Surface facilities & processing | Planned | Separation, dehydration, gas treatment, compression, flow assurance and gathering systems. |
 | Petroleum economics & field development | Foundations available | Well planning and economics, field development, uncertainty, cash flow, NPV and project evaluation. |
 | HSE, integrity & sustainability | Foundations available | Safety fundamentals, well barriers, lifecycle integrity, environmental impacts, methane and decommissioning. |
@@ -50,6 +50,6 @@ The current drilling calculators, BHA builder, DDR/NPT analysis, directional sur
 ## Immersive engineering workspace milestones
 
 - **Phase 1 — foundation (implemented on homepage):** original dark navy/teal visual language, procedural WebGL coastal field, keyboard-operable view controls, fallback illustration, discipline navigator with suggested prerequisites and optional local review tracking.
-- **Phase 2 — in progress:** a six-stage illustrative well-lifecycle slider is available. Geological-time depiction, macro-to-pore exploration, visual reservoir and drilling calculators, and more detailed modeling remain planned.
+- **Phase 2 — in progress:** a six-stage illustrative well-lifecycle slider is available. Five visual calculation labs are now available across reservoir, drilling and production engineering (Darcy flow, oil in place, hydrostatic pressure, annular geometry, water cut). Geological-time depiction, macro-to-pore exploration and more complete reservoir/production models remain planned.
 - **Phase 3 — planned:** AI-assisted mock interviews, retrieval-based public-reference search with document/page citations and contextual tutoring. Requires a secure backend, rights/provenance review, answer evaluation and an explicit distinction between generated guidance and verified technical sources.
 - **Phase 4 — initial synthetic telemetry demo available:** expanded scenario dashboards, simplified digital twins, optional sound and WebXR. Performance measurement on supported devices, accessibility audit, methodology/source documentation and verified contributor profiles are ongoing goals. No live feed or VR support is claimed.

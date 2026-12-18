@@ -1,5 +1,11 @@
 # Changelog
 
+## Visual engineering laboratory
+
+- Added five interactive, source-linked classroom modules: Darcy flow, oil in place, hydrostatic contribution, annular velocity and produced-liquid water cut. Live Canvas diagrams, numeric and slider inputs, worked substitutions, formula-term explanations and calculation assumptions.
+- Linked new visual labs to the field atlas, discipline roadmap, navigation and existing calculators; updated reservoir and production availability without claiming full discipline coverage.
+- Added unit, validation, parity and integration regressions. All diagrams are conceptual and calculations remain educational, not operational guidance.
+
 ## Immersive petroleum field workspace
 
 - Added original procedural Three.js coastal field with layered terrain, land and offshore rigs, surface facilities, selectable conceptual markers, moving water and illustrative flow, orbit/zoom/reset controls and full-screen mode. Preserved the animated artwork fallback.
