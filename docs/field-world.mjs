@@ -4,7 +4,7 @@ import {bounds,terrain,layerHeight,layerFractions,normalizePhase} from './field-
 
 export function createFieldWorld(container,{onSelect=()=>{},onFailure=()=>{},reducedMotion=false}={}){
  const scene=new THREE.Scene();scene.background=new THREE.Color('#101e2c');scene.fog=new THREE.Fog('#101e2c',43,68);
- const camera=new THREE.PerspectiveCamera(37,1,.1,100);camera.position.set(24,17,27);
+ const camera=new THREE.PerspectiveCamera(37,1,.1,100);camera.position.set(17.5,11.5,19.5);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
@@ -88,7 +88,7 @@ export function createFieldWorld(container,{onSelect=()=>{},onFailure=()=>{},red
  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();onFailure('Graphics context lost.');});
  function rotate(degrees){interacted=true;const off=camera.position.clone().sub(controls.target);off.applyAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(degrees));camera.position.copy(controls.target).add(off);controls.update();draw();}
  function zoom(factor){interacted=true;const off=camera.position.clone().sub(controls.target);off.setLength(THREE.MathUtils.clamp(off.length()*factor,controls.minDistance,controls.maxDistance));camera.position.copy(controls.target).add(off);controls.update();draw();}
- function reset(){interacted=false;camera.position.set(24,17,27);controls.target.set(0,-2.45,0);controls.update();draw();}
+ function reset(){interacted=false;camera.position.set(17.5,11.5,19.5);controls.target.set(0,-2.45,0);controls.update();draw();}
  setPhase(2);setStage(selected);resize();updateMotion();
  return {setPhase,setStage,rotate,zoom,reset,resize,setActive(value){active=value;if(value){resize();draw();}updateMotion();},setMotion(value){motion=value;updateMotion();draw();},dispose(){destroyed=true;stop();resizeObserver.disconnect();visibilityObserver.disconnect();document.removeEventListener('visibilitychange',visibility);controls.dispose();const seen=new Set();scene.traverse(o=>{for(const r of [o.geometry,o.material])if(r&&!seen.has(r)){seen.add(r);r.dispose();}});renderer.dispose();renderer.domElement.remove();}};
 }

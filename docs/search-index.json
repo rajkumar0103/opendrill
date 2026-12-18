@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Introduction to drilling engineering — from zero to your first rig visit",
+   "level": "Level 1 · Start from zero",
+   "href": "./learn.html#chapter-1"
+  },
+  {
+   "n": 2,
+   "title": "Geology and petroleum reservoirs",
+   "level": "Level 1 · Start from zero",
+   "href": "./learn.html#chapter-2"
+  },
+  {
+   "n": 3,
+   "title": "Units, algebra and engineering mathematics",
+   "level": "Level 1 · Start from zero",
+   "href": "./learn.html#chapter-3"
+  },
+  {
+   "n": 4,
+   "title": "Rig types, systems and crew",
+   "level": "Level 1 · Start from zero",
+   "href": "./learn.html#chapter-4"
+  },
+  {
+   "n": 5,
+   "title": "Drilling sequence and rig operations",
+   "level": "Level 1 · Start from zero",
+   "href": "./learn.html#chapter-5"
+  },
+  {
+   "n": 6,
+   "title": "Safety, HSE and human factors",
+   "level": "Level 1 · Start from zero",
+   "href": "./learn.html#chapter-6"
+  },
+  {
+   "n": 7,
+   "title": "Drillstring, tubulars and connections",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-7"
+  },
+  {
+   "n": 8,
+   "title": "BHA components and tool selection principles",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-8"
+  },
+  {
+   "n": 9,
+   "title": "Drill bits, rock cutting and performance",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-9"
+  },
+  {
+   "n": 10,
+   "title": "Drilling fluids and circulation systems",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-10"
+  },
+  {
+   "n": 11,
+   "title": "Hydrostatic pressure, pore pressure and ECD",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-11"
+  },
+  {
+   "n": 12,
+   "title": "Fluid rheology and filtration",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-12"
+  },
+  {
+   "n": 13,
+   "title": "Flow area, velocity, volumes and pump output",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-13"
+  },
+  {
+   "n": 14,
+   "title": "Hydraulics, bit nozzles and pressure losses",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-14"
+  },
+  {
+   "n": 15,
+   "title": "Hole cleaning and cuttings transport",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-15"
+  },
+  {
+   "n": 16,
+   "title": "Directional drilling and survey geometry",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-16"
+  },
+  {
+   "n": 17,
+   "title": "Casing, liners and well architecture",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-17"
+  },
+  {
+   "n": 18,
+   "title": "Cementing and zonal isolation",
+   "level": "Level 2 · Core engineering",
+   "href": "./learn.html#chapter-18"
+  },
+  {
+   "n": 19,
+   "title": "Well control and barrier awareness",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-19"
+  },
+  {
+   "n": 20,
+   "title": "Geomechanics and wellbore stability",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-20"
+  },
+  {
+   "n": 21,
+   "title": "Torque, drag, buoyancy and drillstring mechanics",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-21"
+  },
+  {
+   "n": 22,
+   "title": "Drilling dynamics, vibration and fatigue",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-22"
+  },
+  {
+   "n": 23,
+   "title": "Stuck pipe, fishing and recovery concepts",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-23"
+  },
+  {
+   "n": 24,
+   "title": "Lost circulation, formation damage and drilling problems",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-24"
+  },
+  {
+   "n": 25,
+   "title": "Managed pressure drilling and advanced drilling methods",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-25"
+  },
+  {
+   "n": 26,
+   "title": "Offshore and subsea drilling systems",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-26"
+  },
+  {
+   "n": 27,
+   "title": "Formation evaluation, logging and data quality",
+   "level": "Level 3 · Advanced concepts",
+   "href": "./learn.html#chapter-27"
+  },
+  {
+   "n": 28,
+   "title": "Well planning, design integration and economics",
+   "level": "Level 4 · Professional application",
+   "href": "./learn.html#chapter-28"
+  },
+  {
+   "n": 29,
+   "title": "DDR, NPT, root cause and continuous improvement",
+   "level": "Level 4 · Professional application",
+   "href": "./learn.html#chapter-29"
+  },
+  {
+   "n": 30,
+   "title": "Completion, testing, intervention and abandonment",
+   "level": "Level 4 · Professional application",
+   "href": "./learn.html#chapter-30"
+  },
+  {
+   "n": 31,
+   "title": "Digital drilling, automation and graduate readiness",
+   "level": "Level 4 · Professional application",
+   "href": "./learn.html#chapter-31"
+  }
+ ]
+}
