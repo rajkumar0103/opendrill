@@ -24,6 +24,10 @@ For local use, clone the repository, enter the project directory and run `python
 
 [Open the 3D wellbore](https://rajkumar0103.github.io/opendrill/wellbore3d.html): paste a survey in the standard `md_ft,inc_deg,azi_deg` format to view the trajectory in 3D with a depth slider, dogleg-severity colouring, fictional casing strings and formation layers. Radii are exaggerated for visibility; no uncertainty or grid/magnetic correction; not a well plan or casing design.
 
+## Site structure
+
+The site is static HTML in `docs/`. Shared page chrome (head metadata, grouped navigation, top bar and footer) for every page except the hand-designed homepage is generated from `tools/site.mjs`: edit it, then run `node tools/sync-site.mjs` to update the pages (`--check` verifies; the tests run this check). To add a page, add it to the registry in `tools/site.mjs`, give it the four `chrome` marker regions and run the sync.
+
 ## Learning workspace
 
 The responsive interface includes shared navigation, a local SVG brand mark, categorized calculators and an introductory [learning centre](https://rajkumar0103.github.io/opendrill/learn.html) covering six foundational topics. It is not a complete curriculum or operational training course. Existing model implementations and report exports are retained. Browser rendering and independent engineering review remain open.
