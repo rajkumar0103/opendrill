@@ -173,6 +173,10 @@ References: [Design of oil wells using analytical friction models](https://www.s
 - Roman Shor, *Introduction to Drilling Engineering*, [Drilling Fluid Calculations](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter06_fluid_calculations.html) and [Borehole Hydraulics](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter07_borehole_hydraulics.html).
 - Annular area and volume are derived from elementary circular geometry and US customary unit definitions.
 
+## Contact
+
+For feedback or questions about OpenDrill, [contact Rajkumar Mandapalli on LinkedIn](https://www.linkedin.com/in/raj-kumar-mandapalli7/).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections, reproducible examples and independently checked test cases are welcome. Do not submit confidential operational data.
