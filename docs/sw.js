@@ -1,5 +1,5 @@
-const prefix='opendrill-tools-',version=prefix+'20261218-3';
-const files=['calculators.html','workspace.css','control.css','control.mjs','find.json','manifest.webmanifest','brand.svg','calculator-workspace.mjs','calculators.mjs','checks.mjs','units.mjs','worked.mjs','report.mjs','survey-worked.mjs','survey.mjs','visual-lab.html','visual-lab.css','visual-lab.mjs','visual-lab-model.mjs','visual-lab-draw.mjs','methodology.html'];
+const prefix='opendrill-tools-',version=prefix+'20261218-4';
+const files=['case.html','field-case.mjs','glossary.html','study.mjs','guide.mjs','calculators.html','workspace.css','control.css','control.mjs','find.json','manifest.webmanifest','brand.svg','calculator-workspace.mjs','calculators.mjs','checks.mjs','units.mjs','worked.mjs','report.mjs','survey-worked.mjs','survey.mjs','visual-lab.html','visual-lab.css','visual-lab.mjs','visual-lab-model.mjs','visual-lab-draw.mjs','methodology.html'];
 const paths=new Set(files.map(f=>new URL(f,self.registration.scope).pathname));
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

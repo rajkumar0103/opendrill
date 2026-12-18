@@ -1,3 +1,4 @@
+import {guide,explanation} from './guide.mjs';
 import {published,check} from './checks.mjs';
 import {downloadReport} from "./report.mjs";
 import {calculators} from './calculators.mjs';
@@ -18,6 +19,12 @@ calculators.forEach((original,i)=>{
  const h=document.createElement('h2');h.textContent=c.name;card.append(h);
  const status=document.createElement('a');status.href='./methodology.html#case-'+i;
  status.textContent=check(i,original.run(...original.fields.map(f=>f[1])))?(published(i)?'NIST factor checked':'Regression checked'):'Review needed';status.className='check-link';card.append(status);
+ const [problem,where,derive,checkText,mistake,prompt,answer]=guide[i];
+ const intro=document.createElement('div');intro.className='lesson-intro';
+ intro.innerHTML='<strong>'+problem+'</strong><p>'+where+'</p><details><summary>Derive the formula</summary><p>'+derive+'</p><code>'+original.formula+'</code></details>';card.append(intro);
+ const working=document.createElement('details');working.open=true;working.className='working';
+ working.innerHTML='<summary>Live solution</summary><ol></ol>';
+ const list=working.querySelector('ol');
  const form=document.createElement('form');
  const inputs=c.fields.map(([name,value],j)=>{
  const label=document.createElement('label');label.textContent=name;label.htmlFor='f-'+i+'-'+j;
@@ -28,10 +35,14 @@ calculators.forEach((original,i)=>{
  const button=document.createElement('button');button.type='submit';button.textContent='Calculate';form.append(button);
  const reportButton=document.createElement('button');reportButton.type='button';reportButton.textContent='Download step-by-step report';form.append(reportButton);
  const output=document.createElement('output');output.setAttribute('aria-live','polite');form.append(output);
- function render(){try{if(inputs.some(x=>x.value.trim()===''))throw new Error('Complete all inputs.');const result=calculateDisplayed(i,inputs.map(x=>x.valueAsNumber),metric).result;output.textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(result)+' '+c.unit;output.className='';}catch(e){output.textContent=e.message;output.className='error';}}
+ function render(){list.replaceChildren();try{if(inputs.some(x=>x.value.trim()===''))throw new Error('Complete all inputs.');const result=calculateDisplayed(i,inputs.map(x=>x.valueAsNumber),metric).result;output.textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(result)+' '+c.unit;output.className='';
+ for(const [label,expr] of explanation(i,inputs.map(x=>x.valueAsNumber),metric,unitAwareReport)){
+ const li=document.createElement('li'),code=document.createElement('code');code.textContent=expr;li.append(label,code);list.append(li);}}catch(e){output.textContent=e.message;output.className='error';}}
  reportButton.addEventListener('click',()=>{try{if(inputs.some(x=>x.value.trim()===''))throw Error('Complete all inputs.');const values=inputs.map(x=>x.valueAsNumber);downloadReport(unitAwareReport(i,values,metric),'opendrill-calculation-'+(i+1)+'.html');render();}catch(e){output.textContent=e.message;output.className='error';}});
  form.addEventListener('submit',e=>{e.preventDefault();render();});form.addEventListener('input',render);
- const note=document.createElement('small');note.textContent=(metric?'Formula (original oilfield units): ':'')+c.formula+' · '+c.note;card.append(form,note);grid.append(card);render();
+ const tips=document.createElement('div');tips.className='lesson-intro';
+ tips.innerHTML='<p><b>Quick check</b> '+checkText+'</p><p><b>Watch for</b> '+mistake+'</p><p><b>Limits</b> '+original.note+'</p><details id="practice-'+i+'"><summary>Interview • '+prompt+'</summary><p>'+answer+'</p></details><a href="./interview.html#drilling-practice">Drilling interview questions →</a>';
+ card.append(form,working,tips);grid.append(card);render();
 });applyFilter();}
 const picker=document.getElementById('unit-system');
 picker.addEventListener('change',()=>{const next=picker.value==='metric';try{const converted=selectors.map((inputs,i)=>convertInputs(i,inputs.map(x=>x.value.trim()===''?null:x.valueAsNumber),metric,next));converted.forEach((v,i)=>{saved[i]=v;});metric=next;build();}catch(e){picker.value=metric?'metric':'field';alert(e.message);}});

@@ -25,3 +25,23 @@ body .app-content main .tools{border-color:var(--line)}
 body .mast .od-logo{color:var(--ink)}
 }
 @media(min-width:900px) and (min-height:650px) and (prefers-reduced-motion:no-preference){.tour-running .field-3d-host{height:clamp(365px,57svh,790px)}}
+
+/* Learning paths and worked calculations */
+.lesson-intro,.working,.od-note{font-size:.94rem;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.lesson-intro b,.lesson-intro strong,.working summary,.lesson-intro summary,.route h3,.od-study h2{color:var(--ink)}
+.lesson-intro summary,.working summary,.od-study summary{cursor:pointer;font-weight:650;padding:.55rem 0}
+.lesson-intro p{margin:.55rem 0}.lesson-intro b{display:block;color:var(--gold)}
+.working,.lesson-intro details,.od-study details{border-top:1px solid var(--line);margin:.75rem 0}
+.working ol{padding-left:1.5rem}.working li{margin-bottom:.8rem}.working li::marker{color:var(--gold)}
+.working code,.lesson-intro code,.od-study code{font: .92rem/1.6 var(--mono);display:block;color:var(--ice);overflow-wrap:anywhere;white-space:normal}
+.route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:22px 0 36px}
+.route,.od-study{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,2.3vw,32px);line-height:1.65;min-width:0}
+.route h3,.route h2{margin:.4rem 0;font-size:1.2rem}.route a,.od-study a{text-decoration:underline;text-underline-offset:4px}
+.route small,.od-study small{font:600 .8rem var(--mono);letter-spacing:.06em;color:var(--gold)}
+.od-study{max-width:860px;margin:22px auto}.od-study input{display:block;accent-color:var(--ice);width:100%;min-height:38px}
+.od-study output{display:block;color:var(--ice);font:600 1.2rem var(--mono);margin:.5rem 0}
+.od-study :target,.route:target{outline:2px solid var(--ice)}.route[hidden]{display:none}
+.od-note{border-left:2px solid var(--ice);padding-left:1rem;margin:1rem 0}
+.mast details div{max-height:70dvh;overflow:auto}
+.route h2,.route h3,.od-study p,.od-study summary,.lesson-intro p{color:var(--ink)}
+.od-study input[type=range]{padding:0;cursor:pointer}
