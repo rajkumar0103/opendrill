@@ -1,0 +1,40 @@
+name: Oil and gas headlines
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/news.py', '.github/workflows/oil-gas-news.yml']
+permissions:
+  contents: write
+concurrency:
+  group: opendrill-headlines
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+      - name: Read publisher feeds and update only the news branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp tools/news.py "$RUNNER_TEMP/news.py"
+          if git ls-remote --exit-code --heads origin refs/heads/opendrill-news; then
+            git fetch --depth=1 origin refs/heads/opendrill-news
+            git switch -c opendrill-news FETCH_HEAD
+          else
+            git switch --orphan opendrill-news
+          fi
+          python3 "$RUNNER_TEMP/news.py" headlines.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- headlines.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh oil and gas headlines'
+          git push origin HEAD:refs/heads/opendrill-news
