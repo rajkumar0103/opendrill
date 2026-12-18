@@ -8,10 +8,10 @@ import {equipment,byId} from './rig-data.mjs';
 const mat=(color,o={})=>new THREE.MeshStandardMaterial({color,roughness:.55,metalness:.6,...o});
 const M={
  steel:mat(0x8a929a,{roughness:.45}),dark:mat(0x2b3138,{roughness:.6}),
- red:mat(0xb3261e,{roughness:.5,metalness:.35}),yellow:mat(0xe0a21b,{roughness:.5,metalness:.3}),
- blue:mat(0x1f5f8b,{roughness:.5,metalness:.4}),white:mat(0xdfe5e8,{roughness:.6,metalness:.2}),
+ red:mat(0x824039,{roughness:.5,metalness:.35}),yellow:mat(0xc58e38,{roughness:.5,metalness:.3}),
+ blue:mat(0x344b5b,{roughness:.5,metalness:.4}),white:mat(0xb9c2c8,{roughness:.6,metalness:.2}),
  pipe:mat(0xa9b0b7,{roughness:.35,metalness:.85}),rubber:mat(0x15181b,{roughness:.9,metalness:0}),
- ground:new THREE.MeshStandardMaterial({color:0x6d6a60,roughness:1,metalness:0}),
+ ground:new THREE.MeshStandardMaterial({color:0x565955,roughness:1,metalness:0}),
  deck:mat(0x555d65,{roughness:.7,metalness:.5})
 };
 const box=(w,h,d,m,x=0,y=0,z=0,p)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(p||null)?.add(o);return o;};
@@ -23,19 +23,19 @@ function beam(a,b,r,m,p){const va=new THREE.Vector3(...a),vb=new THREE.Vector3(.
 function buildDerrick(g){
  const h=38,b=4.2,t=1.6,legs=[[-1,-1],[1,-1],[1,1],[-1,1]];
  const at=(sx,sz,y)=>{const k=1-(y/h)*(1-t/b);return [sx*b/2*k,y+6,sz*b/2*k];};
- for(const [sx,sz] of legs)beam(at(sx,sz,0),at(sx,sz,h),.16,M.red,g);
+ for(const [sx,sz] of legs)beam(at(sx,sz,0),at(sx,sz,h),.16,M.dark,g);
  const levels=10;
  for(let i=0;i<levels;i++){const y0=i*h/levels,y1=(i+1)*h/levels;
   for(let k=0;k<4;k++){const [ax,az]=legs[k],[bx,bz]=legs[(k+1)%4];
-   beam(at(ax,az,y0),at(bx,bz,y0),.06,M.red,g);
-   beam(at(ax,az,y0),at(bx,bz,y1),.05,M.yellow,g);beam(at(ax,az,y1),at(bx,bz,y0),.05,M.yellow,g);}}
+   beam(at(ax,az,y0),at(bx,bz,y0),.06,M.dark,g);
+   beam(at(ax,az,y0),at(bx,bz,y1),.05,M.steel,g);beam(at(ax,az,y1),at(bx,bz,y0),.05,M.steel,g);}}
  return g;
 }
 function buildRig(){
  const rig=new THREE.Group(),nodes={};
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),M.ground);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;rig.add(ground);
  // Pad and substructure
- box(46,.4,30,mat(0x8c8a80,{roughness:1,metalness:0}),2,.2,0,rig);
+ box(46,.4,30,mat(0x777970,{roughness:1,metalness:0}),2,.2,0,rig);
  const sub=new THREE.Group();rig.add(sub);
  for(const sx of [-1,1])for(const sz of [-1,1]){box(.9,5.6,.9,M.blue,sx*6.5,3,sz*5.5,sub);box(.5,.5,11,M.blue,sx*6.5,1.2,0,sub);}
  for(const sz of [-1,1]){box(13,.5,.5,M.blue,0,1.2,sz*5.5,sub);box(13,.5,.5,M.blue,0,5.3,sz*5.5,sub);}
@@ -72,8 +72,26 @@ function buildRig(){
  const gn=new THREE.Group();gn.position.set(-16,0,-6);
  for(let i=0;i<3;i++){box(3.6,3.2,7,M.yellow,0,1.8,i*7.4,gn);cyl(.16,.16,2,M.dark,1.2,4.4,i*7.4,gn,8);}box(3.8,.3,22,M.dark,0,3.5,7.4,gn);rig.add(gn);nodes.generators=gn;
  // Stairs and railings hint
- const rail=mat(0xe0a21b,{roughness:.5,metalness:.3});
+ const rail=M.yellow;
  for(let i=0;i<14;i++)box(.06,1,.06,rail,-6.8+i,6.9,5.9,rig);box(14,.06,.06,rail,0,7.4,5.9,rig);
+ // Add visible access and structural detail. These are illustrative, not construction geometry.
+ for(const z of [-5.5,5.5]){
+  beam([-6.5,.9,z],[6.5,5.5,z],.10,M.steel,sub);
+  beam([6.5,.9,z],[-6.5,5.5,z],.10,M.steel,sub);
+ }
+ const stair=new THREE.Group();rig.add(stair);
+ for(let i=0;i<18;i++){const y=.45+i*.32,x=7.5+(17-i)*.38;
+  box(.44,.14,1.25,M.deck,x,y,5.1,stair);
+  if(i%4===0)for(const z of [4.5,5.7])box(.07,1,.07,rail,x,y+.5,z,stair);
+ }
+ for(const z of [4.5,5.7]){
+  beam([14.15,.45,z],[7.5,5.9,z],.065,M.dark,stair);
+  beam([14.15,1.42,z],[7.5,6.87,z],.045,rail,stair);
+ }
+ for(const z of [-5.1,5.1])box(13.1,.12,.12,M.steel,0,6.28,z,sub);
+ for(let i=0;i<3;i++)for(const z of [-4.6,4.6])box(3.9,.16,.17,M.dark,i*4.2,.34,z,tk);
+ for(let i=0;i<3;i++)for(let j=0;j<6;j++)box(.025,.065,1.35,M.dark,1.81,1.02+j*.16,i*7.4,gn);
+ for(const x of [-.72,.72])beam([x,28,0],[x,45,0],.035,M.dark,der);
  return {rig,nodes};
 }
 
@@ -82,7 +100,7 @@ export function createRigViewer(container,{onSelect}={}){
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.outputColorSpace=THREE.SRGBColorSpace;
  container.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','Interactive 3D drilling rig. Drag to orbit, scroll to zoom, select equipment for details.');
- const scene=new THREE.Scene();scene.background=new THREE.Color(0xb9d3e6);scene.fog=new THREE.Fog(0xb9d3e6,110,260);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x8399a8);scene.fog=new THREE.Fog(0x8399a8,110,260);
  const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
  const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.position.set(40,60,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
  Object.assign(sun.shadow.camera,{left:-45,right:45,top:55,bottom:-35,near:1,far:200});sun.shadow.bias=-.0004;scene.add(sun,new THREE.HemisphereLight(0xcfe6ff,0x6d6a60,.5));
@@ -91,7 +109,7 @@ export function createRigViewer(container,{onSelect}={}){
  const {rig,nodes}=buildRig();scene.add(rig);
  // Pickable proxies: each equipment id maps to its node
  const pickables=[];for(const e of equipment){const n=nodes[e.id];if(!n)continue;n.traverse(o=>{if(o.isMesh){o.userData.equipId=e.id;pickables.push(o);}});}
- const selectionBox=new THREE.Box3Helper(new THREE.Box3(),0x00d4d8);selectionBox.visible=false;scene.add(selectionBox);
+ const selectionBox=new THREE.Box3Helper(new THREE.Box3(),0x88d2ff);selectionBox.visible=false;scene.add(selectionBox);
  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let selected=null,down=null;
  function select(id,fly=true){selected=id;const n=id&&nodes[id];if(!n){selectionBox.visible=false;onSelect?.(null);return;}
   const bb=new THREE.Box3().setFromObject(n);selectionBox.box.copy(bb);selectionBox.visible=true;
@@ -108,7 +126,6 @@ export function createRigViewer(container,{onSelect}={}){
  const clock=new THREE.Clock();let running=true,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function frame(){if(!running)return;requestAnimationFrame(frame);const dt=clock.getDelta();
   if(tween){tween.t=Math.min(1,tween.t+dt*(reduce?10:1.6));const k=tween.t*tween.t*(3-2*tween.t);controls.target.lerpVectors(tween.fromT,tween.toT,k);camera.position.lerpVectors(tween.fromP,tween.toP,k);if(tween.t>=1)tween=null;}
-  if(!reduce){const t=clock.elapsedTime;nodes.travelling.position.y=26+Math.sin(t*.35)*2.5;nodes.topdrive.position.y=nodes.travelling.position.y-6.5;}
   controls.update();renderer.render(scene,camera);}
  frame();
  return {select,reset(){select(null);flyTo(new THREE.Vector3(0,16,0),0);tween.toP=new THREE.Vector3(48,24,58);},dispose(){running=false;renderer.dispose();}};
