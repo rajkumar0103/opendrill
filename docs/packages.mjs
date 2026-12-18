@@ -1,4 +1,4 @@
-import {categories,packages,byId,inCategory,chapterTitles,standards,toCsv} from './packages-data.mjs';
+import {categories,packages,byId,inCategory,chapterTitles,standards,toCsv,filterPackage} from './packages-data.mjs';
 import {calculators} from './calculators.mjs';
 
 const picker=document.getElementById('picker'),host=document.getElementById('package'),stdList=document.getElementById('standards');
@@ -22,8 +22,6 @@ function renderPicker(){
   picker.append(el('h2',{text:c.name}),list);
  }
 }
-
-const matches=(i,q)=>!q||[i.item,i.size,i.spec,i.qty,i.note].join(' ').toLowerCase().includes(q);
 
 function itemsTable(g,rows){
  const body=el('tbody');
@@ -58,13 +56,14 @@ function render(){
  function update(){
   const q=state.query.trim().toLowerCase();
   let shown=0;const parts=[];
-  for(const g of p.groups){
-   const rows=g.items.filter(i=>(state.optional||!i.optional)&&matches(i,q));
+  const filtered=filterPackage(p,{query:q,includeOptional:state.optional});
+  for(const g of filtered.groups){
+   const rows=g.items;
    if(!rows.length)continue;shown+=rows.length;
    parts.push(el('h3',{text:g.name}),itemsTable(g,rows));
   }
-  if(p.matrix){
-   const m=p.matrix,rows=q?m.rows.filter(r=>r.join(' ').toLowerCase().includes(q)):m.rows;
+  if(filtered.matrix){
+   const m=filtered.matrix,rows=m.rows;
    if(rows.length){shown+=rows.length;parts.push(el('h3',{text:'Size reference'}),matrixTable({...m,rows}));}
   }
   status.textContent=q?(shown?shown+' matching row'+(shown===1?'':'s')+'.':'Nothing matches "'+state.query+'".'):'';
@@ -76,13 +75,13 @@ function render(){
  opt.addEventListener('change',()=>{state.optional=opt.checked;update();});
  const csv=el('button',{type:'button',class:'act'},'Download checklist (CSV)');
  csv.addEventListener('click',()=>{
-  const blob=new Blob([toCsv(p,{includeOptional:state.optional})],{type:'text/csv;charset=utf-8'});
+  const blob=new Blob([toCsv(p,{query:state.query,includeOptional:state.optional})],{type:'text/csv;charset=utf-8'});
   const a=el('a',{href:URL.createObjectURL(blob),download:'opendrill-package-'+p.id+'.csv'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  });
  const print=el('button',{type:'button',class:'act secondary'},'Print');print.addEventListener('click',()=>window.print());
  const glance=el('dl',{class:'glance'},...p.glance.map(([k,v])=>el('div',{},el('dt',{text:k}),el('dd',{text:v}))));
  const controls=el('div',{class:'controls'},
-  el('div',{},el('label',{for:'q',text:'Find an item'}),search,el('small',{id:'qhelp',text:'Filters every table below'})),
+  el('div',{},el('label',{for:'q',text:'Find an item'}),search,el('small',{id:'qhelp',text:'Filters tables and CSV download'})),
   el('label',{class:'check',for:'opt'},opt,'Include optional items'),csv,print);
  update();
  host.replaceChildren(el('h2',{text:p.title}),el('p',{text:p.summary}),glance,controls,status,results,...related(p));

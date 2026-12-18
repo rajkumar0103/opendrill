@@ -34,8 +34,8 @@ const sections=[
   motor:'9-5/8" to 11-1/4"',rss:'9-1/2" and above',mwd:'9-1/2"',dc:'9-1/2"',dcConn:'7-5/8" Reg',dcAlt:'11" OD, 8-5/8" Reg (heavier weight on bit)',
   jar:'9-1/2"',hwdp:'5" NC50',dpOD:'5"',dpMain:'5" 19.5 ppf S-135, NC50',dpAlt:'5-1/2" 21.9 ppf S-135, 5-1/2" FH',dpConn:'NC50',tj:'6-5/8"',
   junk:'26"',fishJar:'9-1/2"',
-  bop:'Diverter: 29-1/2" at 500 psi, or 21-1/4" at 2,000 psi annular',bopShort:'29-1/2" 500 psi diverter or 21-1/4" 2,000 psi',
-  bopNote:'Top-hole sections are normally drilled with a diverter, not a closed BOP; follow API RP 64 and the programme.',lessons:[7,8,9,17],
+  bop:'Example diverter: 29-1/2" at 500 psi',bopShort:'29-1/2" 500 psi diverter',
+  bopNote:'A full-size 26" bit cannot pass through a 21-1/4" bore. Verify minimum clear bore along the entire assembly against the largest tool OD and the approved programme.',lessons:[7,8,9,17],
   calcs:['Annular velocity','Annular volume','Triplex pump flow']},
  {id:'17-5',hole:'17-1/2"',holeNum:17.5,stage:'Surface / intermediate',casing:'13-3/8" casing',casingOD:'13-3/8"',casingWeights:'54.5 to 72 ppf',pilot:'12-1/4" pilot hole',
   bitType:'Milled-tooth, TCI tricone or PDC',bitConn:'7-5/8" API Reg',stab:'17-3/8"',
@@ -92,7 +92,7 @@ function drillingPackage(p){
    item('Alternative collars',p.dcAlt,'Use when a heavier or lighter BHA is designed','As designed','Optional.',true),
    item('Drilling jar',p.jar,'Hydraulic-mechanical; same connection as the collars','1','Placement comes from BHA analysis.'),
    item('Jar accelerator / intensifier',p.jar,'Run above the jar with collars between','1','Optional.',true),
-   item('Crossover subs',p.dc+' to '+p.dpOD,xo,'2 plus a spare','Keep one crossover for every connection change on the rig floor.'),
+   item('Crossover subs',p.dc+' to '+p.dpOD,xo,p.dcConn===p.dpConn?'0':'2 plus a spare','For the listed collar and pipe only. Recheck connections for any substitutions.'),
    item('Heavy-weight drill pipe (HWDP)',p.hwdp,'Same connection as the drill pipe','As designed (typically 15 to 30 joints)','Transition between collars and drill pipe.')
   ]},
   {id:'string',name:'Drill string',items:[
@@ -316,10 +316,19 @@ export function validatePackages(list=packages){
 }
 
 const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
-export function toCsv(p,{includeOptional=true}={}){
+export function filterPackage(p,{query='',includeOptional=true}={}){
+ const q=query.trim().toLowerCase();
+ const match=fields=>fields.join(' ').toLowerCase().includes(q);
+ const groups=p.groups.map(g=>({...g,items:g.items.filter(i=>
+   (includeOptional||!i.optional)&&match([i.item,i.size,i.spec,i.qty,i.note]))}));
+ const matrix=p.matrix&&{...p.matrix,rows:p.matrix.rows.filter(match)};
+ return {...p,groups,matrix};
+}
+export function toCsv(source,options={}){
+ const p=filterPackage(source,options);
  const lines=[['Package','Group','Item','Size','Specification / connection','Quantity','Optional','Note'].map(csvCell).join(',')];
  for(const g of p.groups)for(const i of g.items){
-  if(!includeOptional&&i.optional)continue;
+
   lines.push([p.title,g.name,i.item,i.size,i.spec,i.qty,i.optional?'Yes':'No',i.note].map(csvCell).join(','));
  }
  if(p.matrix)for(const r of p.matrix.rows)lines.push([p.title,p.matrix.caption,r[0],r.slice(1).join(' | '),'','','',''].map(csvCell).join(','));

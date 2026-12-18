@@ -120,3 +120,17 @@ test('page markup is accessible and renders data without innerHTML',()=>{
  assert.match(js,/scope:'col'/);assert.match(js,/scope:'row'/);
  assert.match(js,/location\.hash/);
 });
+
+test('clearance and crossover counts reflect the illustrated assemblies',()=>{
+ for(const id of ['hole-6','hole-8-5'])assert.equal(rows(byId(id)).find(i=>i.item==='Crossover subs').qty,'0');
+ const stack=rows(byId('hole-26')).find(i=>i.item.startsWith('BOP or diverter'));
+ assert.doesNotMatch(stack.size+stack.spec,/21-1\/4/);
+ assert.match(stack.note,/cannot pass/);
+});
+test('CSV matches visible item, optional and matrix filters',()=>{
+ const p=byId('hole-26');
+ assert.equal(toCsv(p,{query:' HOLE OPENER '}).trim().split('\n').length,2);
+ assert.equal(toCsv(p,{query:'hole opener',includeOptional:false}).trim().split('\n').length,1);
+ assert.equal(toCsv(byId('well-control'),{query:'29-1/2'}).trim().split('\n').length,2);
+ assert.equal(toCsv(p,{query:'no-such-part'}).trim().split('\n').length,1);
+});
