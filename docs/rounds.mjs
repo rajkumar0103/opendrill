@@ -24,7 +24,7 @@ for(const m of models){
    }
   }catch(e){out.textContent=e.message;out.classList.add('bad')}
  }
- form.hidden=false;form.oninput=render;form.onreset=()=>queueMicrotask(render);form.onsubmit=e=>{e.preventDefault();render()};
+ form.hidden=false;form.oninput=render;form.onreset=()=>requestAnimationFrame(render);form.onsubmit=e=>{e.preventDefault();render()};
 }
 function select(){
  const target=document.getElementById(location.hash.slice(1));

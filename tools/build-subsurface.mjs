@@ -33,7 +33,7 @@ const main=`<main id="main" class="sb">
 <h1>From rock to production</h1><p>Explore one calculation at a time or <a href="./case.html">follow Sable 01</a> through five disciplines. Use the units shown and fictional data. Displayed values use up to nine significant digits.</p>
 <div class="sb-nav" hidden><label>Choose a calculator<select id="pick-model">${nav}</select></label><button id="next-model">Next tool →</button><button id="draw-round">Random interview</button><a href="#practice-density" id="jump-round">Practise this topic ↓</a><span role="status" id="pair-progress"></span></div>
 <noscript>Worked examples and all answers are available below. Enable JavaScript to edit the inputs.</noscript>
-${models.map(lesson).join('')}<script type="module" src="./rounds.mjs"></script></main>`;
+${models.map(lesson).join('')}<script type="module" src="./rounds.mjs?v=2"></script></main>`;
 const skeleton='<!doctype html><html lang="en"><head><!--chrome:head--><!--/chrome:head--><!--chrome:links--><!--/chrome:links--></head><body><!--chrome:top--><!--/chrome:top-->'+main+'<!--chrome:foot--><!--/chrome:foot--></body></html>';
 write('docs/subsurface.html',sync(skeleton,pages.find(p=>p.file==='subsurface.html')));
 write('docs/find.json',JSON.stringify(items));
