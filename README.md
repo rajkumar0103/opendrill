@@ -1,5 +1,7 @@
 # OpenDrill — Open Petroleum Engineering Education
 
+Created by [Rajkumar Mandapalli](https://www.linkedin.com/in/raj-kumar-mandapalli7/).
+
 An open-source educational petroleum engineering platform for students, graduates and early-career engineers. The existing dependency-free Python toolkit and browser workspaces focus on drilling engineering, with transparent formulas, explicit oilfield units and reproducible examples. The project's long-term scope now spans the full petroleum engineering lifecycle. Other disciplines will be added incrementally; see [ROADMAP.md](ROADMAP.md) for the boundary between available and planned content. The existing OpenDrill name, package and repository URLs are retained during this transition.
 
 **Status:** 1.0.0-rc.4 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
@@ -172,10 +174,6 @@ References: [Design of oil wells using analytical friction models](https://www.s
 
 - Roman Shor, *Introduction to Drilling Engineering*, [Drilling Fluid Calculations](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter06_fluid_calculations.html) and [Borehole Hydraulics](https://romanshor.github.io/Introduction-to-Drilling-Engineering/main/chapters/chapter07_borehole_hydraulics.html).
 - Annular area and volume are derived from elementary circular geometry and US customary unit definitions.
-
-## Contact
-
-For feedback or questions about OpenDrill, [contact Rajkumar Mandapalli on LinkedIn](https://www.linkedin.com/in/raj-kumar-mandapalli7/).
 
 ## Contributing
 
