@@ -1,5 +1,11 @@
 # Changelog
 
+## Shared site chrome
+
+- Navigation grouped into Learn, Calculate and Explore in 3D, with breadcrumbs and a footer sitemap on every inner page; Interview centre added to navigation.
+- Head metadata, navigation, top bar and footer are generated from `tools/site.mjs` and verified by tests, so inner pages cannot drift apart. The Field Atlas homepage is intentionally left hand-designed and excluded.
+- Unique page titles and descriptions are enforced by tests.
+
 ## Petroleum engineering interview centre
 
 - Added 48 original technical and professional practice questions across 16 topics, revealable model answers, search and filters, and locally saved practice progress.
