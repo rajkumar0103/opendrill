@@ -4,6 +4,12 @@ An open-source educational petroleum engineering platform for students, graduate
 
 **Status:** 1.0.0-rc.4 release candidate. Not certified or validated for live drilling, well control, equipment selection or other operational decisions. Independent qualified engineering review is required before any operational use. No real well or employer data is included.
 
+## Field atlas and calculator workspace
+
+[Open the field atlas](https://rajkumar0103.github.io/opendrill/) or [open the calculator workspace](https://rajkumar0103.github.io/opendrill/calculators.html). The homepage uses local Three.js r160 and OrbitControls (MIT, see docs/vendor/LICENSE.txt). It includes a procedural cutaway, shoreline water, instanced structures, optional motion, desktop scroll descent, and projected well paths. A lower detail scene is used on narrow screens and lower core counts. Data saver defaults to the illustration. The animation is illustrative and is not a physical simulation.
+
+The calculator and visual lab pages can be revisited offline once the service worker has finished caching them on HTTPS. The rest of the site needs a connection. Ctrl or Command + K searches the local title and category index. Review [Methodology](https://rajkumar0103.github.io/opendrill/methodology.html) for the difference between conversion factor checks and regression checks. After changing shared navigation, run `node tools/sync-site.mjs` and update the two custom pages. Keep docs/find.json and the static calculator examples aligned with content changes.
+
 ## Get started
 
 - [Open the browser toolkit](https://rajkumar0103.github.io/opendrill/) — no installation needed.
@@ -18,7 +24,7 @@ The homepage features an original AI-generated conceptual land-to-offshore cutaw
 
 ## Immersive field workspace
 
-The homepage now offers an original procedural **WebGL coastal field model** using Three.js (pinned CDN dependency), with orbit, zoom, reset, full-screen, selectable hotspots, animated water and a six-stage illustrative well lifecycle. The animated 2D cutaway remains the immediate-loading fallback for reduced motion, data saver, mobile and unavailable WebGL. Animation suspends in hidden tabs and offscreen. The interactive nine-discipline roadmap links existing material, identifies planned workspaces and records locally reviewed topics (not competence or accreditation). The dark redesign is homepage-scoped; existing engineering tools and content remain intact. A small synthetic telemetry panel illustrates relative drilling and production trends with a scenario selector and pause control; it is not a live data feed. No operational digital twin, VR or AI services are implied.
+The homepage now offers an original procedural **WebGL coastal field model** using a locally bundled Three.js build, with orbit, zoom, reset, full-screen, selectable hotspots, animated water and a six-stage illustrative well lifecycle. The 2D cutaway remains available for data saver and unavailable WebGL. Reduced motion stops camera drift and animated effects. Animation suspends in hidden tabs and offscreen. The interactive learning roadmap links existing material, identifies planned workspaces and records locally reviewed topics (not competence or accreditation). Shared controls and navigation connect the learning pages and tools. A small synthetic telemetry panel illustrates relative drilling and production trends with a scenario selector and pause control; it is not a live data feed. No operational digital twin, VR or AI services are implied.
 
 ## Visual engineering laboratory
 

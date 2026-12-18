@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Field explorer and calculator workspace
+
+- Added layered surface materials, an offshore riser, spatial lighting, reservoir-following paths, instanced vegetation and equipment, a desktop scroll descent and local Three.js assets.
+- Added shared navigation, title search, eight-step academy progress, a dedicated calculator workspace with static examples, offline caching for calculators and visual labs, and a public methodology page.
+- Added synthetic drilling channels for weight on bit, standpipe pressure and mud flow. Regression checks and published unit factors are labeled separately.
+
 ## Visual engineering laboratory
 
 - Added five interactive, source-linked classroom modules: Darcy flow, oil in place, hydrostatic contribution, annular velocity and produced-liquid water cut. Live Canvas diagrams, numeric and slider inputs, worked substitutions, formula-term explanations and calculation assumptions.

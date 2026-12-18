@@ -1,0 +1,10 @@
+const prefix='opendrill-tools-',version=prefix+'20261218-3';
+const files=['calculators.html','workspace.css','control.css','control.mjs','find.json','manifest.webmanifest','brand.svg','calculator-workspace.mjs','calculators.mjs','checks.mjs','units.mjs','worked.mjs','report.mjs','survey-worked.mjs','survey.mjs','visual-lab.html','visual-lab.css','visual-lab.mjs','visual-lab-model.mjs','visual-lab-draw.mjs','methodology.html'];
+const paths=new Set(files.map(f=>new URL(f,self.registration.scope).pathname));
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);
+ if(e.request.method!=='GET'||u.origin!==location.origin||!paths.has(u.pathname)||u.search)return;
+ e.respondWith((async()=>{const cache=await caches.open(version);try{const r=await fetch(e.request);if(r.ok)await cache.put(e.request,r.clone());return r}catch{return await cache.match(e.request)||Response.error()}})());
+});

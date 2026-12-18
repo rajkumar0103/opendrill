@@ -23,7 +23,10 @@ const I={
 export const pages=[
  {file:'index.html',href:'./',group:'start',nav:'Home',icon:'home',custom:true,title:'OpenDrill | Explore petroleum engineering',description:'Open-source petroleum engineering education, starting with drilling engineering, petroleum geoscience and interactive engineering workspaces.'},
  {file:'learn.html',href:'./learn.html',group:'learn',nav:'OpenDrill Academy',icon:'learn',title:'OpenDrill Academy | Drilling engineering',description:'Introductory drilling and petroleum engineering chapters with worked examples, self-checks and interactive visuals.'},
- {file:null,href:'./#calculator-section',group:'calculate',nav:'Calculators',icon:'calc',virtual:true},
+ {file:'calculators.html',href:'./calculators.html',group:'calculate',nav:'Calculators',title:'OpenDrill | Engineering calculators',description:'Use 22 petroleum engineering calculators with field and metric units, worked examples and local reports.'},
+ {file:'visual-lab.html',href:'./visual-lab.html',group:'calculate',nav:'Visual lab',custom:true,title:'Visual Engineering Lab | OpenDrill',description:'Explore five interactive visual labs in reservoir, production and drilling engineering.'},
+ {file:'methodology.html',href:'./methodology.html',group:'learn',nav:'Methodology',title:'OpenDrill | Methodology and validation',description:'Inspect the formula checks, sources, software version and limits of each OpenDrill calculator.'},
+ {file:'about.html',href:'./about.html',group:'learn',nav:'About',title:'OpenDrill | About the project',description:'Meet the OpenDrill project, follow updates and find citation and contribution information.'},
  {file:'bha.html',href:'./bha.html',group:'calculate',nav:'BHA builder',icon:'bha',title:'OpenDrill | BHA geometry builder',description:'Build a bottomhole assembly sequence and inspect length, OD and ID summaries.'},
  {file:'ddr.html',href:'./ddr.html',group:'calculate',nav:'DDR & NPT',icon:'ddr',title:'OpenDrill | DDR and NPT dashboard',description:'Analyse daily drilling report activity, weighted ROP and non-productive time.'},
  {file:'survey.html',href:'./survey.html',group:'calculate',nav:'Directional surveys',icon:'survey',title:'OpenDrill | Directional survey explorer',description:'Minimum-curvature survey coordinates, dogleg severity and trajectory plots.'},
@@ -38,30 +41,28 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 const icon=k=>'<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
 export function head(p){
  const url=SITE+(p.file==='index.html'?'':p.file),t=esc(p.title),d=esc(p.description);
- return '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t+'</title><meta name="description" content="'+d+'"><link rel="canonical" href="'+url+'"><meta name="theme-color" content="#101f32"><meta property="og:type" content="website"><meta property="og:site_name" content="OpenDrill"><meta property="og:title" content="'+t+'"><meta property="og:description" content="'+d+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+SITE+'og-image.png"><meta property="og:image:alt" content="OpenDrill: open-source petroleum engineering education"><meta name="twitter:card" content="summary_large_image">'+(p.preconnect?'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>':'');
+ return '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t+'</title><meta name="description" content="'+d+'"><link rel="canonical" href="'+url+'"><meta name="theme-color" content="#101f32"><meta property="og:type" content="website"><meta property="og:site_name" content="OpenDrill"><meta property="og:title" content="'+t+'"><meta property="og:description" content="'+d+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+SITE+'og-image.png"><meta property="og:image:alt" content="OpenDrill: open-source petroleum engineering education"><meta name="twitter:card" content="summary_large_image">'+structured(p)+(p.preconnect?'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>':'');
 }
 export function links(p){return '<link rel="icon" type="image/svg+xml" href="./brand.svg"><link rel="stylesheet" href="./workspace.css">'+(p.css||[]).map(h=>'<link rel="stylesheet" href="'+h+'">').join('');}
 export function top(p){
- const nav=groups.map(g=>{const items=pages.filter(x=>x.group===g.id);
-  return (g.label?'<p class="nav-label">'+g.label+'</p>':'')+'<nav aria-label="'+(g.label||'Home')+'">'+items.map(x=>'<a href="'+x.href+'"'+(x.file===p.file?' aria-current="page"':'')+'>'+icon(x.icon)+esc(x.nav)+'</a>').join('')+'</nav>';}).join('');
- const g=groups.find(x=>x.id===p.group);
- const crumb='<a href="./">Home</a> / '+(g.label?g.label+' / ':'')+'<b>'+esc(p.nav)+'</b>';
- return '<a class="skip" href="#main">Skip to content</a><aside class="app-sidebar" aria-label="Site sidebar"><a class="brand" href="./"><img src="./brand.svg" alt="" width="43" height="43"><span><strong>OpenDrill</strong><small>Petroleum field atlas</small></span></a>'+nav+'<div class="sidebar-bottom"><strong>Open source · MIT</strong>Release candidate 4<br><a href="'+REPO+'">GitHub source</a><br><a href="'+REPO+'/blob/main/REVIEW.md">Engineering review</a></div></aside><div class="app-content"><header class="app-topbar"><span class="crumb">'+crumb+'</span><span class="top-status"><i class="status-dot" aria-hidden="true"></i><a href="'+REPO+'/issues/1">Educational prototype</a></span></header>';
+ const link=(file,label)=>{const x=byFile(file+'.html');return '<a href="'+x.href+'"'+(p.file===x.file?' aria-current="page"':'')+'>'+esc(label||x.nav)+'</a>'};
+ const main=['index','calculators','visual-lab','learn','references','interview'];
+ const extra=pages.filter(x=>!main.includes(x.file.split('.')[0]));
+ return '<a class="skip" href="#main">Skip to content</a><header class="mast"><a class="od-logo" href="./"><img src="./brand.svg" width="36" height="36" alt="">OpenDrill</a><nav aria-label="Main navigation">'+main.map((x,i)=>link(x,['Field atlas','Calculators','Visual lab','Academy','Library','Interviews'][i])).join('')+'<details><summary>More</summary><div aria-label="Site sidebar">'+main.slice(3).map(x=>'<a class="mobile-link" href="./'+x+'.html">'+esc(byFile(x+'.html').nav)+'</a>').join('')+extra.map(x=>link(x.file.split('.')[0])).join('')+'</div></details></nav><button id="od-find" type="button" aria-label="Search OpenDrill, Control or Command K">Search <kbd>⌘ K</kbd></button></header><div class="app-content">';
 }
-export function foot(){
- const col=(t,items)=>'<div><h2>'+t+'</h2><ul>'+items.map(([h,l])=>'<li><a href="'+h+'">'+l+'</a></li>').join('')+'</ul></div>';
- return '<footer class="app-footer"><div class="footer-grid"><div><strong>OpenDrill</strong><p>Free, open-source educational drilling engineering. Not validated for operational use.</p></div>'
- +col('Learn',pages.filter(x=>x.group==='learn').map(x=>[x.href,x.nav]))
- +col('Calculate',pages.filter(x=>x.group==='calculate').map(x=>[x.href,x.nav]))
- +col('Explore in 3D',pages.filter(x=>x.group==='explore').map(x=>[x.href,x.nav]))
- +col('Project',[[REPO,'GitHub'],[REPO+'/issues','Report an issue'],[REPO+'/blob/main/CONTRIBUTING.md','Contribute'],[REPO+'/blob/main/REVIEW.md','Engineering review']])
- +'</div><p class="footer-note">MIT licensed · AI-assisted educational software · Never enter confidential well data.</p></footer></div>';
-}
+export function foot(){return '<footer class="od-foot"><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></footer></div>';}
+export const shell='<link rel="stylesheet" href="./control.css"><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
 export const regions={head:'chrome:head',links:'chrome:links',top:'chrome:top',foot:'chrome:foot'};
 export function sync(html,p){
  const put=(src,key,body)=>{const a='<!--'+regions[key]+'-->',b='<!--/'+regions[key]+'-->',i=src.indexOf(a),j=src.indexOf(b);
   if(i<0||j<i)throw Error(p.file+': missing '+a+' markers');return src.slice(0,i+a.length)+body+src.slice(j);};
- return put(put(put(put(html,'head',head(p)),'links',links(p)),'top',top(p)),'foot',foot());
+ return put(put(put(put(html,'head',head(p)),'links',links(p)+shell),'top',top(p)),'foot',foot());
 }
 export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>p.file).map(p=>' <url><loc>'+SITE+(p.file==='index.html'?'':p.file)+'</loc></url>').join('\n')+'\n</urlset>\n';}
 export const robots=()=>'User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n';
+
+function structured(p){
+ const org={'@type':'Organization',name:'OpenDrill',url:SITE};
+ const obj=p.file==='learn.html'?{'@type':'Course',provider:org}:p.file==='calculators.html'?{'@type':'SoftwareApplication',applicationCategory:'EducationalApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{'@type':'WebPage'};
+ return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...obj,name:p.title,description:p.description})+'</script>';
+}
