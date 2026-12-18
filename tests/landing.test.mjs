@@ -12,3 +12,12 @@ test('coastal field artwork is a local responsive WebP with offshore learning co
  assert.equal(image.toString('ascii',0,4),'RIFF');assert.equal(image.toString('ascii',8,12),'WEBP');assert.ok(image.length<600000,'image should remain optimized');
  assert.match(read('landing.css'),/\.pin-offshore\{left:/);
 });
+
+import {readFileSync as _read} from 'node:fs';
+import {disciplines as _disciplines} from '../docs/skill-roadmap.mjs';
+test('every roadmap discipline is placed in a visible group (regression: facilities crashed the roadmap)',()=>{
+ const src=_read(new URL('../docs/skill-roadmap.mjs',import.meta.url),'utf8');
+ const groups=[...src.matchAll(/\['(?:Subsurface|Well & field|Cross-disciplinary)',\[([^\]]*)\]\]/g)].flatMap(m=>[...m[1].matchAll(/'([a-z]+)'/g)].map(x=>x[1]));
+ for(const d of _disciplines)assert.ok(groups.includes(d.id),d.id+' missing from roadmap groups');
+ assert.equal(new Set(groups).size,groups.length,'duplicate group entries');
+});
