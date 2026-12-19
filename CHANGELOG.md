@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Foundation course notes
+
+- Added a `content/lessons/` collection with the 27-part foundation lesson series, from units and fluid mechanics through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle.
+- Added a lesson index and linked the collection from the main README.
+
 ## 2026-12-19 — Drilling equipment and standards notes
 
 - Added a `content/reference/` collection covering tubulars and OCTG calculations, fishing tools, TRS handling and pressure-control equipment, a drilling-tools glossary, and API/ISO standards.

@@ -38,6 +38,10 @@ All examples are fictional. No physical flow simulation, well-control decision s
 
 [Petroleum engineering reference library](https://rajkumar0103.github.io/opendrill/references.html) indexes 100 resources across 15 topic groups, with official source links, type and access filters, and locally saved bookmarks. Includes 41 public PDF links and separate sections for 7 offshore drilling books/manuals and 17 offshore technical PDFs. PDF links open the official file for browser reading or download; no third-party PDFs are rehosted. See [REFERENCE_LIBRARY.md](REFERENCE_LIBRARY.md) for contributions and licensing.
 
+## Foundation course notes
+
+[Foundation lesson notes](content/lessons/README.md) collect the full introductory course series, from units, fluids and geology through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle. These are educational notes, not a certified course or operating guidance.
+
 ## Drilling equipment and standards notes
 
 [Drilling equipment and standards reference notes](content/reference/README.md) collect detailed study material on tubulars and OCTG, fishing tools, TRS handling tools, pressure-control equipment, a drilling-tools glossary and the main API/ISO standards. These are educational notes, not equipment-selection guidance or operating procedures.
