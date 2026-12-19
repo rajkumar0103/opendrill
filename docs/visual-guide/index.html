@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Drilling Sequence — 13 steps, visualized</title>
+  <meta name="description" content="An interactive, animated walkthrough of the 13-step well drilling sequence — from well planning and spudding to casing, completion and abandonment.">
+  <meta property="og:title" content="The Drilling Sequence — 13 steps, visualized">
+  <meta property="og:description" content="Step through an animated well schematic, learn the drill-case-cement rhythm, and test your recall.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231d2724'/%3E%3Cpath d='M32 8v40M20 48h24M24 16h16M26 28h12M28 40h8' stroke='%23f4efe4' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#walkthrough">Skip to the walkthrough</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="The Drilling Sequence, back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="brand-text">Drilling<br>Sequence</span>
+    </a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#walkthrough">Walkthrough</a>
+      <a href="#pattern">The pattern</a>
+      <a href="#recall">Recall check</a>
+    </nav>
+    <p class="header-note">Visual study guide</p>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-main">
+        <p class="eyebrow">Drilling engineering · Visual study</p>
+        <h1 id="page-title">A well is built in <span>13 moves.</span></h1>
+      </div>
+      <div class="intro-side">
+        <p class="intro-copy">From the first turn of the bit to the final Christmas tree, every step has a reason — and the order is the lesson. Step through the well, watch the steel go in, then test what you remember.</p>
+        <dl class="stat-line">
+          <div><dt>Steps</dt><dd>13</dd></div>
+          <div><dt>Phases</dt><dd>4</dd></div>
+          <div><dt>Core rhythm</dt><dd>3</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Interactive walkthrough</p>
+          <h2 id="walkthrough-title">Follow the well down.</h2>
+        </div>
+        <p class="section-note">Click any step, or play the whole sequence. The diagram is schematic and not to scale.</p>
+      </div>
+
+      <p class="rail-hint">Swipe the step strip to see all 13 steps.</p>
+      <div class="rail-wrap">
+        <div class="phase-row" aria-hidden="true">
+          <span class="phase-label phase-plan" style="grid-column: span 2">Plan &amp; prepare</span>
+          <span class="phase-label phase-shallow" style="grid-column: span 4">Shallow protection</span>
+          <span class="phase-label phase-pressure" style="grid-column: span 3">Pressure control</span>
+          <span class="phase-label phase-reservoir" style="grid-column: span 4">Reservoir &amp; finish</span>
+        </div>
+        <div class="rail" id="stepRail" role="group" aria-label="Drilling sequence steps"></div>
+      </div>
+
+      <div class="player">
+        <div class="schematic-panel">
+          <div class="panel-top">
+            <span>Well schematic</span>
+            <span>Not to scale</span>
+          </div>
+
+          <div class="svg-wrap">
+            <svg id="wellSvg" viewBox="0 0 680 820" role="img" aria-labelledby="svgTitle svgDesc" preserveAspectRatio="xMidYMid meet">
+              <title id="svgTitle">Schematic of a well being built through the drilling sequence</title>
+              <desc id="svgDesc">Step 1: Well planning. A planned well path is shown from surface to the reservoir.</desc>
+              <defs>
+                <pattern id="reservoirDots" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <circle cx="4" cy="5" r="1.3" fill="#9c7536" opacity=".55"/>
+                  <circle cx="13" cy="12" r="1" fill="#9c7536" opacity=".4"/>
+                </pattern>
+                <pattern id="groundHatch" width="10" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#8f8169" stroke-width="1" opacity=".35"/>
+                </pattern>
+              </defs>
+
+              <g class="geology" aria-hidden="true">
+                <rect x="0" y="220" width="680" height="110" fill="#e9dabf"/>
+                <rect x="0" y="330" width="680" height="100" fill="#d6e7e4"/>
+                <rect x="0" y="430" width="680" height="230" fill="#ddd7c9"/>
+                <rect x="0" y="660" width="680" height="160" fill="#ecd4a5"/>
+                <rect x="0" y="660" width="680" height="160" fill="url(#reservoirDots)"/>
+                <line x1="0" y1="220" x2="680" y2="220" stroke="#26312d" stroke-width="1.5"/>
+                <rect x="0" y="222" width="680" height="7" fill="url(#groundHatch)" opacity=".55"/>
+                <text class="geo-label" x="42" y="255">SURFACE</text>
+                <text class="geo-label" x="42" y="385">SHALLOW AQUIFER</text>
+                <text class="geo-label" x="42" y="565">DEEP FORMATIONS</text>
+                <text class="geo-label geo-label-res" x="42" y="735">RESERVOIR</text>
+              </g>
+
+              <g class="layer" data-steps="1" aria-hidden="true">
+                <path d="M340 220V780" fill="none" stroke="#7c6b50" stroke-width="2" stroke-dasharray="7 9"/>
+                <circle cx="340" cy="780" r="12" fill="none" stroke="#c8511f" stroke-width="2"/>
+                <circle cx="340" cy="780" r="4" fill="#c8511f"/>
+                <path d="M316 780h48M340 756v48" stroke="#c8511f" stroke-width="1" opacity=".55"/>
+                <rect x="248" y="204" width="184" height="16" fill="none" stroke="#8a7556" stroke-width="1.4" stroke-dasharray="4 6" opacity=".6"/>
+                <path d="M270 220L300 150M410 220L380 150M300 150L325 62M380 150L355 62M325 62H355M306 132H374M312 111H368M318 90H362M323 71H357M306 132L368 111M374 132L312 111M318 90L357 71M362 90L323 71" fill="none" stroke="#7c6b50" stroke-width="1.5" stroke-dasharray="4 6" opacity=".58"/>
+              </g>
+
+              <g class="layer site-prep" data-steps="2" aria-hidden="true">
+                <rect x="76" y="196" width="46" height="18" rx="2" fill="#f7f1e5" stroke="#26312d" stroke-width="1.5"/>
+                <rect x="122" y="200" width="14" height="14" rx="2" fill="#f7f1e5" stroke="#26312d" stroke-width="1.5"/>
+                <circle cx="91" cy="216" r="5" fill="#26312d"/>
+                <circle cx="130" cy="216" r="5" fill="#26312d"/>
+                <path d="M168 214h64M168 209h64M174 204h52" stroke="#6d7c78" stroke-width="3" stroke-linecap="round"/>
+                <path d="M468 214h66M468 208h66" stroke="#6d7c78" stroke-width="4" stroke-linecap="round"/>
+                <path d="M520 202v12M540 202v12" stroke="#26312d" stroke-width="1.2" opacity=".6"/>
+              </g>
+
+              <g class="layer derrick" data-from="2" aria-hidden="true">
+                <path d="M270 220L300 150M410 220L380 150" fill="none" stroke="#26312d" stroke-width="3"/>
+                <path d="M275 220L300 176M405 220L380 176" fill="none" stroke="#26312d" stroke-width="1.4" opacity=".75"/>
+                <rect x="286" y="146" width="108" height="8" rx="2" fill="#26312d"/>
+                <path d="M300 150L325 62M380 150L355 62" fill="none" stroke="#26312d" stroke-width="3"/>
+                <path d="M325 62H355M306 132H374M312 111H368M318 90H362M323 71H357" fill="none" stroke="#26312d" stroke-width="1.6"/>
+                <path d="M306 132L368 111M374 132L312 111M312 111L362 90M368 111L318 90M318 90L357 71M362 90L323 71" fill="none" stroke="#26312d" stroke-width="1.1" opacity=".8"/>
+                <rect x="320" y="49" width="40" height="12" rx="2" fill="#26312d"/>
+                <rect x="328" y="82" width="24" height="14" rx="1" fill="#f7f1e5" stroke="#26312d" stroke-width="1.5"/>
+                <path d="M340 61v21M340 96v44" stroke="#26312d" stroke-width="1.2" stroke-dasharray="3 3"/>
+              </g>
+
+              <g class="layer hole" data-steps="3" aria-hidden="true">
+                <rect x="300" y="220" width="80" height="130" fill="#3d413b"/>
+                <rect x="300" y="220" width="80" height="14" fill="#f0e7d7"/>
+              </g>
+              <g class="layer drill" data-steps="3" aria-hidden="true">
+                <path d="M340 140v201" stroke="#f4efe4" stroke-width="7"/>
+                <path class="drill-line" d="M340 140v196" stroke="#26312d" stroke-width="3"/>
+                <path d="M340 140v150" stroke="#d4551f" stroke-width="2" stroke-dasharray="5 16" class="drill-motion"/>
+                <path d="M331 337h18l-5 12h-8z" fill="#26312d"/>
+                <circle class="bit-pulse" cx="340" cy="347" r="9" fill="none" stroke="#d4551f" stroke-width="2"/>
+              </g>
+
+              <g class="layer cement" data-from="4" aria-hidden="true">
+                <rect x="300" y="220" width="80" height="130" fill="#b7b0a3" opacity=".8"/>
+              </g>
+              <g class="layer casing casing-conductor" data-from="4" aria-hidden="true">
+                <rect x="307" y="220" width="66" height="126" fill="#f8f3e8" stroke="#788286" stroke-width="3"/>
+                <path d="M307 344h66" stroke="#788286" stroke-width="5"/>
+              </g>
+
+              <g class="layer hole" data-steps="5" aria-hidden="true">
+                <rect x="312" y="346" width="56" height="174" fill="#3d413b"/>
+              </g>
+              <g class="layer drill" data-steps="5" aria-hidden="true">
+                <path d="M340 140v371" stroke="#f4efe4" stroke-width="7"/>
+                <path class="drill-line" d="M340 140v366" stroke="#26312d" stroke-width="3"/>
+                <path d="M340 190v290" stroke="#d4551f" stroke-width="2" stroke-dasharray="5 16" class="drill-motion"/>
+                <path d="M331 507h18l-5 12h-8z" fill="#26312d"/>
+                <circle class="bit-pulse" cx="340" cy="517" r="9" fill="none" stroke="#d4551f" stroke-width="2"/>
+              </g>
+
+              <g class="layer cement cement-surface" data-from="6" aria-hidden="true">
+                <rect x="309" y="220" width="62" height="126" fill="#b7b0a3" opacity=".8"/>
+                <rect x="312" y="346" width="56" height="174" fill="#b7b0a3" opacity=".8"/>
+              </g>
+              <g class="layer casing casing-surface" data-from="6" aria-hidden="true">
+                <rect x="317" y="220" width="46" height="296" fill="#f8f3e8" stroke="#2f7b83" stroke-width="3"/>
+                <path d="M317 514h46" stroke="#2f7b83" stroke-width="5"/>
+              </g>
+
+              <g class="layer bop" data-from="7" data-until="12" aria-hidden="true">
+                <rect x="304" y="204" width="72" height="16" rx="2" fill="#f4e8d4" stroke="#b74a25" stroke-width="2"/>
+                <rect x="310" y="174" width="60" height="30" rx="2" fill="#f4e8d4" stroke="#b74a25" stroke-width="2"/>
+                <rect x="312" y="157" width="56" height="17" rx="7" fill="#f4e8d4" stroke="#b74a25" stroke-width="2"/>
+                <path d="M370 188h32" stroke="#b74a25" stroke-width="5"/>
+                <rect x="400" y="181" width="11" height="14" rx="1" fill="#f4e8d4" stroke="#b74a25" stroke-width="2"/>
+                <circle cx="318" cy="189" r="1.6" fill="#b74a25"/><circle cx="330" cy="189" r="1.6" fill="#b74a25"/>
+                <circle cx="350" cy="189" r="1.6" fill="#b74a25"/><circle cx="362" cy="189" r="1.6" fill="#b74a25"/>
+              </g>
+              <g class="layer bop-test" data-steps="7" aria-hidden="true">
+                <circle class="test-pulse" cx="340" cy="186" r="42" fill="none" stroke="#d4551f" stroke-width="2" stroke-dasharray="4 7"/>
+              </g>
+
+              <g class="layer hole" data-steps="8" aria-hidden="true">
+                <rect x="319" y="516" width="42" height="144" fill="#3d413b"/>
+              </g>
+              <g class="layer drill" data-steps="8" aria-hidden="true">
+                <path d="M340 140v511" stroke="#f4efe4" stroke-width="7"/>
+                <path class="drill-line" d="M340 140v506" stroke="#26312d" stroke-width="3"/>
+                <path d="M340 250v380" stroke="#d4551f" stroke-width="2" stroke-dasharray="5 16" class="drill-motion"/>
+                <path d="M331 647h18l-5 12h-8z" fill="#26312d"/>
+                <circle class="bit-pulse" cx="340" cy="657" r="9" fill="none" stroke="#d4551f" stroke-width="2"/>
+              </g>
+
+              <g class="layer cement cement-intermediate" data-from="9" aria-hidden="true">
+                <rect x="319" y="220" width="42" height="440" fill="#b7b0a3" opacity=".8"/>
+              </g>
+              <g class="layer casing casing-intermediate" data-from="9" aria-hidden="true">
+                <rect x="323" y="220" width="34" height="436" fill="#f8f3e8" stroke="#b48437" stroke-width="3"/>
+                <path d="M323 654h34" stroke="#b48437" stroke-width="5"/>
+              </g>
+
+              <g class="layer hole" data-steps="10,11" aria-hidden="true">
+                <rect x="325" y="656" width="30" height="132" fill="#3d413b"/>
+              </g>
+              <g class="layer drill" data-steps="10" aria-hidden="true">
+                <path d="M340 140v639" stroke="#f4efe4" stroke-width="7"/>
+                <path class="drill-line" d="M340 140v634" stroke="#26312d" stroke-width="3"/>
+                <path d="M340 300v450" stroke="#d4551f" stroke-width="2" stroke-dasharray="5 16" class="drill-motion"/>
+                <path d="M331 775h18l-5 12h-8z" fill="#26312d"/>
+                <circle class="bit-pulse" cx="340" cy="785" r="9" fill="none" stroke="#d4551f" stroke-width="2"/>
+              </g>
+
+              <g class="layer logging" data-steps="11" aria-hidden="true">
+                <path d="M340 146v604" stroke="#f4efe4" stroke-width="5"/>
+                <path d="M340 146v604" stroke="#2f5d62" stroke-width="1.5" stroke-dasharray="4 5"/>
+                <rect x="329" y="744" width="22" height="32" rx="2" fill="#f8f3e8" stroke="#2f5d62" stroke-width="2"/>
+                <path d="M335 752h10M335 758h10M335 764h10" stroke="#2f5d62" stroke-width="1.5"/>
+              </g>
+
+              <g class="layer cement cement-production" data-from="12" aria-hidden="true">
+                <rect x="325" y="220" width="30" height="564" fill="#b7b0a3" opacity=".8"/>
+              </g>
+              <g class="layer casing casing-production" data-from="12" aria-hidden="true">
+                <rect x="328" y="220" width="24" height="560" fill="#f8f3e8" stroke="#c8511f" stroke-width="3"/>
+                <path d="M328 778h24" stroke="#c8511f" stroke-width="5"/>
+              </g>
+
+              <g class="layer completion" data-steps="13" aria-hidden="true">
+                <path d="M334 220v482M346 220v482" stroke="#2f5d62" stroke-width="2.5"/>
+                <rect x="329" y="694" width="22" height="12" rx="1" fill="#2f5d62"/>
+                <path d="M352 724h11M352 740h11M352 756h11M352 772h11M329 724h-11M329 740h-11M329 756h-11M329 772h-11" stroke="#d4551f" stroke-width="3"/>
+                <path d="M340 690v-8" stroke="#d4551f" stroke-width="1.5" stroke-dasharray="2 3"/>
+                <path d="M337 652v-8M343 662v-8M337 672v-8" stroke="#d4551f" stroke-width="1.5" opacity=".7"/>
+                <rect x="318" y="199" width="44" height="21" rx="2" fill="#f8f3e8" stroke="#2f5d62" stroke-width="2.5"/>
+                <rect x="314" y="178" width="52" height="17" rx="2" fill="#f8f3e8" stroke="#2f5d62" stroke-width="2.5"/>
+                <rect x="322" y="162" width="36" height="12" rx="2" fill="#f8f3e8" stroke="#2f5d62" stroke-width="2.5"/>
+                <path d="M362 204h28" stroke="#2f5d62" stroke-width="4"/>
+                <rect x="388" y="197" width="10" height="14" rx="1" fill="#f8f3e8" stroke="#2f5d62" stroke-width="2"/>
+                <path d="M340 162v-9" stroke="#2f5d62" stroke-width="3"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="legend" aria-label="Casing legend">
+            <span class="legend-item" data-casing="conductor"><i aria-hidden="true"></i>Conductor</span>
+            <span class="legend-item" data-casing="surface"><i aria-hidden="true"></i>Surface</span>
+            <span class="legend-item" data-casing="intermediate"><i aria-hidden="true"></i>Intermediate</span>
+            <span class="legend-item" data-casing="production"><i aria-hidden="true"></i>Production</span>
+          </div>
+
+          <div class="player-controls">
+            <div class="control-buttons">
+              <button class="btn btn-quiet" id="prevBtn" type="button" aria-label="Previous step">Previous</button>
+              <button class="btn btn-play" id="playBtn" type="button" aria-pressed="false">
+                <span class="play-icon" aria-hidden="true"></span><span id="playLabel">Play sequence</span>
+              </button>
+              <button class="btn btn-next" id="nextBtn" type="button" aria-label="Next step">Next</button>
+            </div>
+            <p class="step-counter"><span id="counterCurrent">01</span><span class="counter-divider">/</span>13</p>
+          </div>
+        </div>
+
+        <article class="step-card" id="stepCard">
+          <div class="card-kicker">
+            <span class="phase-dot" id="phaseDot" aria-hidden="true"></span>
+            <span id="phaseName">Plan &amp; prepare</span>
+          </div>
+          <p class="step-number" id="cardStepNumber">Step 01 of 13</p>
+          <h2 id="stepTitle">Well planning</h2>
+          <p class="step-lede" id="stepLede">Design the well before anyone builds it.</p>
+          <p class="step-body" id="stepBody">Engineers set the target, map pore pressure and fracture gradients, choose casing seats and mud weights, and write the drilling program and permits.</p>
+
+          <div class="why-block">
+            <h3>Why it matters</h3>
+            <p id="stepWhy">Every later decision — casing depth, BOP rating, mud weight — starts here.</p>
+          </div>
+
+          <div class="onsite-block">
+            <h3>On site you would see</h3>
+            <ul class="chips" id="stepSite">
+              <li>Subsurface model</li><li>Casing scheme</li><li>Mud program</li><li>Permits</li>
+            </ul>
+          </div>
+
+          <div class="hook-block">
+            <span>Memory hook</span>
+            <p id="stepHook">Plan the hole before you drill the hole.</p>
+          </div>
+
+          <p class="sr-only" id="stepAnnouncement" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="pattern" id="pattern" aria-labelledby="pattern-title">
+      <div class="pattern-inner">
+        <div class="section-head section-head-dark">
+          <div>
+            <p class="eyebrow">The memory key</p>
+            <h2 id="pattern-title">One rhythm explains the order.</h2>
+          </div>
+          <p class="section-note">Do not memorize thirteen unrelated steps. Memorize the loop, then notice the two deliberate interruptions.</p>
+        </div>
+
+        <div class="rhythm-banner">
+          <p class="rhythm-label">Every hole section</p>
+          <p class="rhythm-formula"><span>Drill</span><i aria-hidden="true">→</i><span>Case</span><i aria-hidden="true">→</i><span>Cement</span></p>
+          <p class="rhythm-note">The hole gets deeper, the casing gets smaller, the sequence stays the same.</p>
+        </div>
+
+        <div class="cycle-grid">
+          <article class="cycle cycle-plan">
+            <header><span>Cycle 01</span><h3>Conductor</h3></header>
+            <div class="cycle-flow">
+              <span><b>03</b> Spud &amp; drill</span><i aria-hidden="true">→</i><span><b>04</b> Case &amp; cement</span>
+            </div>
+            <p>The shallow foundation. First steel in the ground.</p>
+          </article>
+
+          <article class="cycle cycle-shallow">
+            <header><span>Cycle 02</span><h3>Surface</h3></header>
+            <div class="cycle-flow">
+              <span><b>05</b> Drill</span><i aria-hidden="true">→</i><span><b>06</b> Case &amp; cement</span><i aria-hidden="true">→</i><span><b>07</b> BOP</span>
+            </div>
+            <p>Protect shallow water, then add pressure control. The BOP comes after surface casing because it needs a solid wellhead.</p>
+          </article>
+
+          <article class="cycle cycle-pressure">
+            <header><span>Cycle 03</span><h3>Intermediate</h3></header>
+            <div class="cycle-flow">
+              <span><b>08</b> Drill</span><i aria-hidden="true">→</i><span><b>09</b> Case &amp; cement</span>
+            </div>
+            <p>Seal pressure transitions and troublesome rock before entering the reservoir.</p>
+          </article>
+
+          <article class="cycle cycle-reservoir">
+            <header><span>Cycle 04</span><h3>Reservoir</h3></header>
+            <div class="cycle-flow">
+              <span><b>10</b> Drill</span><i aria-hidden="true">→</i><span><b>11</b> Log</span><i aria-hidden="true">→</i><span><b>12</b> Case &amp; cement</span><i aria-hidden="true">→</i><span><b>13</b> Complete</span>
+            </div>
+            <p>Measure before you case: logs decide whether and where the final string goes. Then finish the well.</p>
+          </article>
+        </div>
+
+        <p class="pattern-footnote">The two interruptions: the <strong>BOP</strong> after surface casing, and the <strong>log</strong> before production casing.</p>
+      </div>
+    </section>
+
+    <section class="recall" id="recall" aria-labelledby="recall-title">
+      <div class="recall-intro">
+        <p class="eyebrow">Recall check</p>
+        <h2 id="recall-title">Can you rebuild the sequence?</h2>
+        <p>Six questions on order and logic. Answer from memory first — the explanation appears after each choice.</p>
+        <div class="score-card">
+          <span>Score</span>
+          <strong><span id="scoreValue" aria-live="polite">0</span><small>/ 6</small></strong>
+          <p id="quizProgress">Question 1 of 6</p>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-top">
+          <span class="quiz-index" id="quizIndex">01</span>
+          <span class="quiz-topic" id="quizTopic">Order</span>
+        </div>
+        <h3 id="quizQuestion">What is installed and tested after surface casing is cemented?</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden>
+          <p id="quizFeedbackText"></p>
+        </div>
+        <div class="quiz-actions">
+          <button class="btn btn-next" id="quizNext" type="button" disabled>Next question</button>
+          <button class="btn btn-quiet" id="quizRestart" type="button" hidden>Start again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="Source and scope">
+      <p>Built as a visual companion to the drilling sequence in <a href="https://rajkumar0103.github.io/opendrill/lessons.html#lesson-07-drilling-engineering" target="_blank" rel="noreferrer">OpenDrill Lesson 07 — Drilling fundamentals</a>.</p>
+      <p>Educational schematic only. Not to scale, and not an operating procedure. Field work requires approved programs, current standards and qualified supervision.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Drilling Sequence · Visual study guide</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <noscript>
+    <p class="noscript-note">This walkthrough needs JavaScript to change steps. The written sequence is still available in the source lesson linked at the bottom of the page.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
