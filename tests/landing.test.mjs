@@ -24,7 +24,7 @@ test('every roadmap discipline is placed in a visible group (regression: facilit
 
 test('homepage explains OpenDrill before the field and links directly to each destination',()=>{
  const html=read('index.html');
- const intro=html.slice(html.indexOf('class="field-intro home-start"'),html.indexOf('id="field-tour"'));
+ const intro=html.slice(html.indexOf('class="field-intro home-start"'),html.indexOf('<aside class="open-record"'));
  assert.match(intro,/OpenDrill is a free learning platform for petroleum engineering/);
  const links=[...intro.matchAll(/<a href="([^"]+)"|<a class="field-primary" href="([^"]+)"/g)].map(m=>m[1]||m[2]);
  const expected=['./learn.html#chapter-1','#field-tour','./calculators.html','./subsurface.html','./forecast.html','./visual-lab.html','./rig3d.html','./packages.html','./interview.html','./references.html','./case.html','#industry-news'];
@@ -35,4 +35,14 @@ test('homepage explains OpenDrill before the field and links directly to each de
   if(id)assert.equal(dest.split('id="'+id+'"').length,2,href);
   assert.ok(dest.length>0,href);
  }
+});
+
+test('project credits lead to the author, numerical checks, history and contribution guide',()=>{
+ const html=read('index.html');
+ const record=html.slice(html.indexOf('<aside class="open-record"'),html.indexOf('id="field-tour"'));
+ for(const href of ['./about.html','./methodology.html#reproduce','https://github.com/rajkumar0103/opendrill/commits/main/','https://github.com/rajkumar0103/opendrill/blob/main/CONTRIBUTING.md']){
+  assert.ok(record.includes('href="'+href+'"'),href);
+ }
+ assert.ok(record.includes('Rajkumar Mandapalli'));
+ assert.ok(read('methodology.html').includes('id="reproduce"'));
 });

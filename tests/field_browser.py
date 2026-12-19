@@ -35,6 +35,9 @@ with sync_playwright() as pw:
         page.locator('#field-view-3d').click()
         assert canvas.is_visible()
         assert page.locator('#field-3d-motion').inner_text().startswith('Play')
+        page.goto(url.split('#')[0]+'methodology.html#reproduce')
+        assert page.locator('#example-count').inner_text().startswith('22 of 22')
+        assert page.locator('#example-checks details').count() == 22
         print('Page errors',errors)
         assert not errors
         browser.close()
