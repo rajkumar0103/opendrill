@@ -58,8 +58,36 @@
 .lesson-content th{background:#173044;color:#e7f6f9;font-weight:700}
 .lesson-content tbody tr:nth-child(even){background:#0e2030}
 .lesson-content hr{border:0;border-top:1px solid var(--line);margin:24px 0}
-.lesson-math{font:12px/1.7 var(--mono);background:#0a1925;border:1px solid #2c4b5f;border-radius:7px;padding:10px 12px;margin:14px 0;overflow:auto;color:#bdf4ef;white-space:pre-wrap}
-.lesson-inline-math{font:11.5px/1.5 var(--mono);background:#0a1925;border:1px solid #2c4b5f;color:#bdf4ef;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+.lesson-math{background:linear-gradient(135deg,#0b1d2a,#0a1824);border:1px solid #315367;border-radius:8px;padding:13px 16px;margin:14px 0;overflow:auto;color:#effcff}
+.lesson-math .katex{font-size:1.08em;color:#effcff}
+.lesson-math math{font-size:1.18em;color:#effcff}
+.lesson-inline-math{display:inline-block;background:#102b38;border:1px solid #29495b;color:#e8fbfb;border-radius:4px;padding:0 4px;margin:0 1px;vertical-align:baseline;white-space:nowrap}
+.lesson-inline-math .katex{font-size:.98em;color:#e8fbfb}
+.lesson-inline-math math{font-size:1em;color:#e8fbfb}
+.field-terms-label{margin:20px 0 5px!important;color:var(--gold)!important;font:750 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.field-terms{display:grid;gap:5px;margin:6px 0 18px!important;padding:10px 12px 10px 30px!important;background:#0c2230;border:1px solid #304f61;border-radius:8px;color:var(--muted);font-size:13px}
+.field-terms li{padding-left:2px;margin:0!important}
+.field-terms li::marker{color:var(--ice)}
+.field-terms .lesson-inline-math{background:#153744;border-color:#3b6171}
+.calc-walkthrough{margin:18px 0;background:#0c2230;border:1px solid #35586a;border-radius:10px;overflow:hidden}
+.calc-walkthrough-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid #2a4859;background:#102a39}
+.calc-walkthrough-title{color:var(--ice);font:750 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.calc-toggle,.calc-stepper-controls button{width:auto;margin:0;padding:6px 9px;background:#183d4d;color:#c6f8f3;border:1px solid #456b7b;border-radius:6px;font:650 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.calc-toggle:hover,.calc-stepper-controls button:not(:disabled):hover{background:#215064}
+.calc-steps{padding:3px 14px 12px}
+.calc-step{padding:10px 0 8px;border-top:1px dashed #2b4b5c}
+.calc-step:first-child{border-top:0}
+.calc-step-head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.calc-step-number{color:var(--gold);font:750 9px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.calc-step-name{color:#9fbccc;font-size:10px}
+.calc-step .lesson-math{margin:7px 0 0;padding:10px 13px;border-color:#2d5264;background:#081824}
+.calc-stepper-controls{display:none;align-items:center;gap:9px;padding:9px 14px;border-top:1px solid #2a4859;background:#0a1d2a}
+.calc-progress{flex:1;color:var(--muted);font:10px/1.4 var(--mono)}
+.calc-walkthrough.is-stepping .calc-step{display:none}
+.calc-walkthrough.is-stepping .calc-step.is-current{display:block}
+.calc-walkthrough.is-stepping .calc-stepper-controls{display:flex}
+.calc-walkthrough.is-stepping .calc-toggle{display:none}
+.calc-stepper-controls button:disabled{opacity:.4;cursor:not-allowed}
 .lesson-footer{display:flex;justify-content:space-between;gap:10px;padding:0 26px 24px}
 .lesson-footer button{font-size:12px;padding:8px 11px}
 @media(max-width:1100px){.lesson-app{grid-template-columns:270px minmax(0,1fr)}.lesson-reader-head,.lesson-content{padding-left:20px;padding-right:20px}.lesson-footer{padding-left:20px;padding-right:20px}}
@@ -83,5 +111,11 @@
 .lesson-content th,.lesson-content td{padding:7px;min-width:76px}
 .lesson-meta{gap:10px}
 .lesson-meta a{margin-left:0}
+.calc-steps{padding-left:11px;padding-right:11px}
+.calc-stepper-controls{gap:6px;padding:9px 11px;flex-wrap:wrap}
+.calc-progress{order:3;flex-basis:100%;text-align:center}
+.lesson-math{padding:11px 12px}
+.lesson-math math{font-size:1.04em}
+.field-terms{font-size:12px}
 }
 @media print{.lesson-sidebar,.lesson-toolbar,.lesson-footer,.lesson-hero,.metrics,.od-note{display:none!important}.lesson-app{display:block}.lesson-reader{border:0;box-shadow:none}.lesson-reader-head,.lesson-content{padding-left:0;padding-right:0}.lesson-content{color:#111}.lesson-content h2,.lesson-content h3,.lesson-content strong{color:#111}.lesson-content table{white-space:normal}}

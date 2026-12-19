@@ -59,6 +59,100 @@ function idFromHash() {
   return value.startsWith('lesson-') ? value.slice(7) : '';
 }
 
+function enhanceFieldTerms(root) {
+  for (const paragraph of root.querySelectorAll('p')) {
+    const label = paragraph.textContent.trim().replace(/\s+/g, ' ').toLowerCase();
+    if (label !== 'where:') continue;
+    const terms = paragraph.nextElementSibling;
+    if (!terms || terms.tagName !== 'UL') continue;
+    paragraph.textContent = 'Oilfield terms and units';
+    paragraph.classList.add('field-terms-label');
+    terms.classList.add('field-terms');
+  }
+}
+
+function calculationContext(block) {
+  let node = block.previousElementSibling;
+  for (let step = 0; node && step < 6; step += 1) {
+    if (/^H[1-6]$/.test(node.tagName)) {
+      return /\b(example|worked|exercise|scenario|case|calculation)/i.test(node.textContent);
+    }
+    node = node.previousElementSibling;
+  }
+  return false;
+}
+
+function enhanceCalculations(root) {
+  const blocks = [...root.querySelectorAll('.lesson-math')];
+  for (const first of blocks) {
+    if (first.closest('.calc-walkthrough') || !calculationContext(first)) continue;
+    const group = [first];
+    let sibling = first.nextElementSibling;
+    while (sibling?.classList.contains('lesson-math')) {
+      group.push(sibling);
+      sibling = sibling.nextElementSibling;
+    }
+    if (group.length < 2) continue;
+
+    const parent = first.parentElement;
+    const walkthrough = document.createElement('div');
+    const head = document.createElement('div');
+    const heading = document.createElement('span');
+    const toggle = document.createElement('button');
+    const steps = document.createElement('div');
+    const controls = document.createElement('div');
+    walkthrough.className = 'calc-walkthrough';
+    walkthrough.dataset.current = '1';
+    head.className = 'calc-walkthrough-head';
+    heading.className = 'calc-walkthrough-title';
+    heading.textContent = `Worked calculation · ${group.length} steps`;
+    toggle.type = 'button';
+    toggle.className = 'calc-toggle';
+    toggle.textContent = 'Step through';
+    steps.className = 'calc-steps';
+
+    head.append(heading, toggle);
+    walkthrough.append(head, steps);
+    parent.insertBefore(walkthrough, first);
+
+    group.forEach((block, index) => {
+      const step = document.createElement('div');
+      const stepHead = document.createElement('div');
+      const number = document.createElement('span');
+      const name = document.createElement('span');
+      step.className = 'calc-step';
+      step.dataset.step = String(index + 1);
+      stepHead.className = 'calc-step-head';
+      number.className = 'calc-step-number';
+      number.textContent = `Step ${index + 1}`;
+      name.className = 'calc-step-name';
+      name.textContent = index === 0
+        ? 'Set up the oilfield calculation'
+        : index === group.length - 1
+          ? 'Read the result and field units'
+          : 'Carry through the units';
+      stepHead.append(number, name);
+      step.append(stepHead, block);
+      steps.append(step);
+    });
+
+    controls.className = 'calc-stepper-controls';
+    controls.innerHTML = '<button type="button" class="calc-prev">Back</button><span class="calc-progress" aria-live="polite">Step 1 of 3</span><button type="button" class="calc-next">Next step</button><button type="button" class="calc-show-all">Show all</button>';
+    controls.querySelector('.calc-progress').textContent = `Step 1 of ${group.length}`;
+    walkthrough.append(controls);
+  }
+}
+
+function setCalculationStep(walkthrough, value) {
+  const steps = [...walkthrough.querySelectorAll('.calc-step')];
+  const nextValue = Math.max(1, Math.min(steps.length, value));
+  walkthrough.dataset.current = String(nextValue);
+  for (const [index, step] of steps.entries()) step.classList.toggle('is-current', index + 1 === nextValue);
+  walkthrough.querySelector('.calc-progress').textContent = `Step ${nextValue} of ${steps.length}`;
+  walkthrough.querySelector('.calc-prev').disabled = nextValue === 1;
+  walkthrough.querySelector('.calc-next').textContent = nextValue === steps.length ? 'Done' : 'Next step';
+}
+
 function updateProgress() {
   progressText.textContent = `${completed.size} / ${lessons.length}`;
   reset.disabled = completed.size === 0;
@@ -138,6 +232,8 @@ function showLesson(id, { updateHash = true } = {}) {
   source.href = lesson.source;
   complete.checked = completed.has(lesson.id);
   content.innerHTML = lesson.html;
+  enhanceFieldTerms(content);
+  enhanceCalculations(content);
   updateNavigation(index);
   renderList();
   if (updateHash) {
@@ -185,6 +281,36 @@ reset.addEventListener('click', () => {
   updateProgress();
   complete.checked = false;
   renderList();
+});
+
+content.addEventListener('click', (event) => {
+  const toggle = event.target.closest('.calc-toggle');
+  if (toggle) {
+    const walkthrough = toggle.closest('.calc-walkthrough');
+    walkthrough.classList.add('is-stepping');
+    setCalculationStep(walkthrough, 1);
+    return;
+  }
+  const showAll = event.target.closest('.calc-show-all');
+  if (showAll) {
+    showAll.closest('.calc-walkthrough').classList.remove('is-stepping');
+    return;
+  }
+  const prevStep = event.target.closest('.calc-prev');
+  if (prevStep) {
+    const walkthrough = prevStep.closest('.calc-walkthrough');
+    setCalculationStep(walkthrough, Number(walkthrough.dataset.current) - 1);
+    return;
+  }
+  const nextStep = event.target.closest('.calc-next');
+  if (nextStep) {
+    const walkthrough = nextStep.closest('.calc-walkthrough');
+    if (nextStep.textContent === 'Done') {
+      walkthrough.classList.remove('is-stepping');
+      return;
+    }
+    setCalculationStep(walkthrough, Number(walkthrough.dataset.current) + 1);
+  }
 });
 
 updateProgress();
