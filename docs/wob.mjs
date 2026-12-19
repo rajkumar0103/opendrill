@@ -7,10 +7,10 @@ export const STEEL_LBF_PER_IN2_FT=2.67; // pi/4 x 489.5 lb/ft3 / 144 in2/ft3, in
 
 export const kinds={
  bit:'Bit and bit sub',motor:'Motor or rotary steerable',mwd:'MWD / LWD',nm:'Non-magnetic collar',stab:'Stabiliser',
- collar:'Drill collar',jar:'Drilling jar',hwdp:'Heavy-weight drill pipe',pipe:'Drill pipe'
+ collar:'Drill collar',jar:'Drilling jar',hwdp:'Heavy-weight drill pipe',pipe:'Drill pipe',sub:'Crossover / sub',reamer:'Reamer / hole opener',other:'Other tool'
 };
 // Sections that normally carry compression. HWDP and pipe are listed but not counted unless the user ticks them.
-export const carriesCompression=kind=>!['hwdp','pipe'].includes(kind);
+export const carriesCompression=kind=>!['hwdp','pipe','jar','other'].includes(kind);
 
 export const buoyancyFactor=mud=>{
  if(!Number.isFinite(mud)||mud<=0||mud>=STEEL_PPG)throw Error('Enter a mud density above 0 and below '+STEEL_PPG+' ppg.');
@@ -63,27 +63,32 @@ export function analyse({mud,inclination=0,target,factor=0.85,sections}){
  num(inclination,'Inclination');num(target,'Target WOB');num(factor,'Design factor');
  if(inclination<0||inclination>=90)throw Error('Use an inclination from 0° up to, but not including, 90°.');
  if(target<=0)throw Error('Enter a target WOB above zero.');
- if(factor<0.3||factor>1)throw Error('Use a design factor from 0.30 to 1.00. Typical practice keeps the neutral point inside the collars with a margin, which is about 0.85.');
+ if(factor<0.3||factor>1)throw Error('Use a design factor from 0.30 to 1.00.');
  const cos=Math.cos(inclination*Math.PI/180);
- const rows=[];let cumL=0,cumAir=0,cumBuoyed=0,cumAxial=0,bhaAxial=0,bhaAir=0,bhaLen=0,jarAt=null,jarRow=null,belowJarBha=0;
+ const rows=[];let cumL=0,cumAir=0,cumBuoyed=0,cumAxial=0,bhaAxial=0,bhaAir=0,bhaLen=0,jarAt=null,jarRow=null,belowJarBha=0,stop=null;
  sections.forEach((s,i)=>{
   const tag='Section '+(i+1)+(s.name?' ('+s.name+')':'')+': ';
   const {n,len,w,od,id}=s;
-  if(![n,len,w,od,id].every(Number.isFinite))throw Error(tag+'complete every number.');
+  
   if(!Number.isSafeInteger(n)||n<0)throw Error(tag+'the count must be a whole number, 0 or more. Use 0 to leave the section out.');
   if(n===0)return;
+  if(![len,w,od,id].every(Number.isFinite))throw Error(tag+'complete every number.');
   if(len<=0||w<=0||od<=0||id<0||id>=od)throw Error(tag+'use positive length, weight and OD, with ID smaller than OD.');
-  const L=n*len,air=L*w,buoyed=air*bf,axial=buoyed*cos;
+  const L=n*len,air=s.perPiece?n*w:L*w,buoyed=air*bf,axial=buoyed*cos;
+  if(![cumL+L,cumAir+air,axial].every(Number.isFinite)||axial<=0)throw Error(tag+'check weight and length magnitudes.');
+  // A continuous compressive load path must start at the bit.
+  if(!stop&&(s.kind==='jar'||!s.bha))stop=s.name||kinds[s.kind]||'excluded section';
+  const counted=!stop;
   const row={index:i,name:s.name||kinds[s.kind]||'Section',kind:s.kind,bha:!!s.bha,n,len,w,od,id,L,air,buoyed,axial,from:cumL,to:cumL+L,
-   cumAxialBefore:cumAxial,cumAxial:cumAxial+axial,capacity:factor*(s.bha?bhaAxial+axial:bhaAxial)};
-  if(s.bha){bhaAxial+=axial;bhaAir+=air;bhaLen+=L}
+   cumAxialBefore:cumAxial,cumAxial:cumAxial+axial,counted,perPiece:!!s.perPiece,stop};
+  if(counted){bhaAxial+=axial;bhaAir+=air;bhaLen+=L}
   cumL+=L;cumAir+=air;cumBuoyed+=buoyed;cumAxial+=axial;
   row.cumAir=cumAir;row.cumBuoyed=cumBuoyed;row.capacity=factor*bhaAxial;
-  if(s.kind==='jar'&&jarAt===null){jarAt=rows.length;jarRow=row;belowJarBha=bhaAxial-(s.bha?axial:0)}
+  if(s.kind==='jar'&&jarAt===null){jarAt=rows.length;jarRow=row;belowJarBha=row.cumAxialBefore}
   rows.push(row);
  });
  if(!rows.length)throw Error('Add at least one section with a count of 1 or more.');
- if(!bhaAxial)throw Error('Tick "Carries compression" on at least one section, such as the drill collars.');
+ if(!bhaAxial)throw Error('Start with a section marked "Carries compression" below any jar.');
  // Neutral point: where the weight below equals the WOB (no margin) and where it would sit with the design factor.
  const locate=(load)=>{
   for(const r of rows){
@@ -96,13 +101,13 @@ export function analyse({mud,inclination=0,target,factor=0.85,sections}){
  };
  const required=target/factor,np=locate(target),designNp=locate(required);
  // With a jar in the string, only the weight below it may be counted: the jar should stay in tension.
- const governing=jarAt===null?bhaAxial:belowJarBha;
+ const governing=bhaAxial;
  const maxWob=factor*governing,margin=governing-required;
- const collar=sections.find(s=>s.kind==='collar'&&s.n>0)||sections.find(s=>s.bha&&s.n>0);
- const perJoint=collar.len*collar.w*bf*cos;
+ const collar=rows.find(r=>r.kind==='collar'&&r.counted);
+ const perJoint=collar?collar.axial/collar.n:0;
  const jar=jarAt===null?null:{below:belowJarBha,capacity:factor*belowJarBha,from:jarRow.from,ok:factor*belowJarBha>=target,npBelow:!!np&&np.at<=jarRow.from};
  return {bf,cos,rows,total:{L:cumL,air:cumAir,buoyed:cumBuoyed,axial:cumAxial},bha:{axial:bhaAxial,air:bhaAir,L:bhaLen},
   maxWob,required,margin,ok:margin>=0,np,designNp,jar,governing,
-  joint:{name:collar.name||'collar',axial:perJoint,add:margin<0?Math.ceil(-margin/perJoint):0,spare:margin>0?Math.floor(margin/perJoint):0},
+  stop,headroom:maxWob-target,joint:collar?{name:collar.name||'collar',axial:perJoint,add:margin<0?Math.ceil(-margin/perJoint):0,spare:margin>0?Math.floor(margin/perJoint):0}:null,
   target,factor,mud,inclination};
 }

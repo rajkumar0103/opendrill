@@ -63,3 +63,34 @@ test('calculators page wires the WOB section and it works offline',()=>{
  const sw=read('sw.js');for(const f of ['wob.mjs','wob-package.mjs'])assert.ok(sw.includes("'"+f+"'"),f);
  assert.doesNotMatch(read('wob-package.mjs'),/innerHTML|insertAdjacentHTML|document\.write/);
 });
+
+test('per-tool and linear weights give identical loads and neutral point',()=>{
+ const run=sections=>analyse({sections,mud:10,target:4000,inclination:25});
+ const a=run([collar(3)]),b=run([collar(3,{perPiece:true,w:4500})]);
+ close(b.total.air,13500);close(a.maxWob,b.maxWob);close(a.np.at,b.np.at);
+ close(a.headroom,a.maxWob-4000);close(a.headroom,a.margin*a.factor);
+});
+test('compression credit stops at first exclusion although total load continues',()=>{
+ for(const stop of [collar(1,{bha:false}),collar(1,{kind:'jar'})]){
+  const a=analyse({sections:[collar(1),stop,collar(6)],mud:10,target:3700});
+  close(a.governing,4500*(1-10/65.5));close(a.total.air,8*4500);
+  assert.deepEqual(a.rows.map(r=>r.counted),[true,false,false]);
+  for(const r of a.rows)close(r.capacity,a.maxWob);
+  assert.equal(a.ok,false);
+  if(a.jar){assert.ok(a.jar.below>a.target);assert.equal(a.jar.ok,false)}
+ }
+});
+test('zero-count tools are ignored and no collar is required for a tool-only tally',()=>{
+ const a=analyse({sections:[{n:0},collar(1,{kind:'motor'})],mud:10,target:100});
+ assert.equal(a.joint,null);assert.equal(a.rows.length,1);
+});
+test('all six package links load matching tallies and totals stay consistent',()=>{
+ assert.equal(bhaPackages.length,6);
+ assert.match(read('packages.mjs'),/calculators\.html\?bha=/);
+ assert.match(read('wob-package.mjs'),/get\('bha'\)/);
+ for(const p of bhaPackages){
+  const a=analyse({sections:p.rows,mud:p.mud,target:p.target});
+  close(a.rows.at(-1).capacity,a.maxWob);
+  close(a.governing,a.rows.reduce((s,r)=>s+(r.counted?r.axial:0),0));
+ }
+});
