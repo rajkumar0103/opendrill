@@ -143,6 +143,229 @@ function enhanceCalculations(root) {
   }
 }
 
+function createEarthExplorer() {
+  const layers = {
+    crust: {
+      name: 'Crust',
+      meta: 'Continental and oceanic crust',
+      text: 'The thin rocky outer layer. Sedimentary basins in the crust contain the source, reservoir and seal rocks that hold most oil and gas targets.',
+    },
+    mantle: {
+      name: 'Mantle',
+      meta: 'Hot rock below the crust',
+      text: 'Hot, slowly flowing rock beneath the crust. The mantle influences heat flow and basin evolution, but it is not a petroleum reservoir.',
+    },
+    'outer-core': {
+      name: 'Outer core',
+      meta: 'Liquid metal layer',
+      text: 'A liquid iron-rich layer deep inside the Earth. It is far below the depth and temperature range of petroleum systems.',
+    },
+    'inner-core': {
+      name: 'Inner core',
+      meta: 'Solid metal centre',
+      text: 'The solid metal centre of the Earth under extreme pressure. It has no role in oil and gas accumulation.',
+    },
+  };
+  const wrap = document.createElement('div');
+  wrap.className = 'diagram-card earth-explorer';
+  wrap.innerHTML = `<div class="diagram-head"><div><span class="diagram-kicker">Interactive cross-section</span><strong>Earth structure</strong><small>Select a layer to see its role in the petroleum system.</small></div></div><div class="earth-layout"><svg class="earth-visual" viewBox="0 0 320 260" role="group" aria-label="Cross-section of Earth layers"><defs><radialGradient id="earth-crust" cx="38%" cy="32%"><stop offset="0" stop-color="#81c784"/><stop offset="1" stop-color="#3d7d59"/></radialGradient><radialGradient id="earth-mantle" cx="40%" cy="30%"><stop offset="0" stop-color="#e59a54"/><stop offset="1" stop-color="#9c4f2b"/></radialGradient><radialGradient id="earth-outer-core" cx="38%" cy="34%"><stop offset="0" stop-color="#f4c25d"/><stop offset="1" stop-color="#c17b28"/></radialGradient><radialGradient id="earth-inner-core" cx="36%" cy="34%"><stop offset="0" stop-color="#fff1a8"/><stop offset="1" stop-color="#e0a636"/></radialGradient></defs><circle class="earth-layer" data-earth-layer="crust" cx="160" cy="130" r="116" fill="url(#earth-crust)" role="button" tabindex="0" aria-label="Crust"/><circle class="earth-layer" data-earth-layer="mantle" cx="160" cy="130" r="98" fill="url(#earth-mantle)" role="button" tabindex="0" aria-label="Mantle"/><circle class="earth-layer" data-earth-layer="outer-core" cx="160" cy="130" r="62" fill="url(#earth-outer-core)" role="button" tabindex="0" aria-label="Outer core"/><circle class="earth-layer" data-earth-layer="inner-core" cx="160" cy="130" r="32" fill="url(#earth-inner-core)" role="button" tabindex="0" aria-label="Inner core"/><circle cx="160" cy="130" r="116" fill="none" stroke="#c7e8e7" stroke-opacity=".45" stroke-width="1.5"/></svg><div class="earth-controls"><div class="earth-legend" role="group" aria-label="Earth layers"></div><div class="earth-detail" aria-live="polite"><span class="earth-detail-name"></span><strong class="earth-detail-meta"></strong><p></p></div></div></div>`;
+  const legend = wrap.querySelector('.earth-legend');
+  const detailName = wrap.querySelector('.earth-detail-name');
+  const detailMeta = wrap.querySelector('.earth-detail-meta');
+  const detailText = wrap.querySelector('.earth-detail p');
+  const buttons = new Map();
+  for (const [key, layer] of Object.entries(layers)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.earthLayer = key;
+    button.setAttribute('aria-pressed', 'false');
+    button.innerHTML = `<span class="earth-swatch ${key}"></span><span>${layer.name}<small>${layer.meta}</small></span>`;
+    legend.append(button);
+    buttons.set(key, button);
+  }
+  function selectLayer(key) {
+    const layer = layers[key];
+    if (!layer) return;
+    for (const [name, button] of buttons) button.setAttribute('aria-pressed', name === key ? 'true' : 'false');
+    for (const circle of wrap.querySelectorAll('.earth-layer')) circle.classList.toggle('is-active', circle.dataset.earthLayer === key);
+    detailName.textContent = layer.meta;
+    detailMeta.textContent = layer.name;
+    detailText.textContent = layer.text;
+  }
+  wrap.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-earth-layer]');
+    if (target) selectLayer(target.dataset.earthLayer);
+  });
+  wrap.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const target = event.target.closest('[data-earth-layer]');
+    if (!target) return;
+    event.preventDefault();
+    selectLayer(target.dataset.earthLayer);
+  });
+  selectLayer('crust');
+  return wrap;
+}
+
+function parseTreeText(text) {
+  const root = { label: 'Structure', depth: -1, children: [] };
+  const stack = [root];
+  for (const raw of text.split('\n')) {
+    const line = raw.trimEnd();
+    if (!line.trim() || /^[│\s]+$/.test(line)) continue;
+    let label = line.trim();
+    let depth = 0;
+    const branch = line.match(/^(.*?)(?:├──|└──)\s*(.+)$/);
+    if (branch) {
+      label = branch[2].replace(/^[─\-]+\s*/, '').trim();
+      depth = Math.max(1, Math.floor(branch[1].replace(/[^│ ]/g, '').length / 4) + 1);
+    }
+    if (!label) continue;
+    const node = { label, depth, children: [] };
+    while (stack.length > 1 && stack[stack.length - 1].depth >= depth) stack.pop();
+    stack[stack.length - 1].children.push(node);
+    stack.push(node);
+  }
+  return root.children.length === 1 ? root.children[0] : root;
+}
+
+function treeNodeElement(node) {
+  const holder = document.createElement('div');
+  holder.className = 'tree-node';
+  if (!node.children.length) {
+    const leaf = document.createElement('div');
+    leaf.className = 'tree-leaf';
+    leaf.textContent = node.label;
+    holder.append(leaf);
+    return holder;
+  }
+  const branch = document.createElement('details');
+  const summary = document.createElement('summary');
+  const children = document.createElement('div');
+  branch.open = true;
+  branch.className = 'tree-branch';
+  summary.textContent = node.label;
+  children.className = 'tree-children';
+  for (const child of node.children) children.append(treeNodeElement(child));
+  branch.append(summary, children);
+  holder.append(branch);
+  return holder;
+}
+
+function createTreeDiagram(tree) {
+  const wrap = document.createElement('div');
+  wrap.className = 'diagram-card tree-diagram';
+  const head = document.createElement('div');
+  const copy = document.createElement('div');
+  const kicker = document.createElement('span');
+  const title = document.createElement('strong');
+  const note = document.createElement('small');
+  head.className = 'diagram-head';
+  kicker.className = 'diagram-kicker';
+  kicker.textContent = 'Interactive structure';
+  title.textContent = 'Branch explorer';
+  note.textContent = 'Select a branch to expand or collapse it.';
+  copy.append(kicker, title, note);
+  head.append(copy);
+  wrap.append(head, treeNodeElement(tree));
+  return wrap;
+}
+
+function parseFlowLabels(text) {
+  const labels = [];
+  for (const raw of text.split('\n')) {
+    let line = raw.trim();
+    if (!line || /^[↓↑→←\s]+$/.test(line) || /^[─=_\-]+$/.test(line)) continue;
+    line = line.replace(/^[↓↑→←]\s*/, '').replace(/\s*[↓↑→←]$/, '').trim();
+    if (line) labels.push(line);
+  }
+  return labels;
+}
+
+function createFlowDiagram(labels) {
+  const wrap = document.createElement('div');
+  const head = document.createElement('div');
+  const copy = document.createElement('div');
+  const kicker = document.createElement('span');
+  const title = document.createElement('strong');
+  const next = document.createElement('button');
+  const list = document.createElement('ol');
+  const status = document.createElement('p');
+  const buttons = [];
+  let current = -1;
+  wrap.className = 'diagram-card flow-diagram';
+  head.className = 'diagram-head';
+  kicker.className = 'diagram-kicker';
+  kicker.textContent = 'Interactive process';
+  title.textContent = 'Step through the sequence';
+  next.type = 'button';
+  next.className = 'flow-next';
+  next.textContent = 'Next step';
+  copy.append(kicker, title);
+  head.append(copy, next);
+  list.className = 'flow-list';
+  status.className = 'flow-status';
+  status.setAttribute('aria-live', 'polite');
+  status.textContent = 'Select a step or use Next step.';
+  labels.forEach((label, index) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    const number = document.createElement('span');
+    const text = document.createElement('span');
+    button.type = 'button';
+    button.className = 'flow-step';
+    button.setAttribute('aria-pressed', 'false');
+    number.className = 'flow-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    text.textContent = label;
+    button.append(number, text);
+    buttons.push(button);
+    item.append(button);
+    list.append(item);
+  });
+  function setCurrent(index) {
+    current = index;
+    buttons.forEach((button, buttonIndex) => {
+      const active = buttonIndex === index;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (index >= 0) status.textContent = `Step ${index + 1} of ${labels.length}: ${labels[index]}`;
+    next.textContent = index === labels.length - 1 ? 'Restart' : 'Next step';
+  }
+  next.addEventListener('click', () => setCurrent(current >= labels.length - 1 ? 0 : current + 1));
+  buttons.forEach((button, index) => button.addEventListener('click', () => setCurrent(index)));
+  wrap.append(head, list, status);
+  return wrap;
+}
+
+function enhanceDiagrams(root) {
+  for (const pre of [...root.querySelectorAll('pre')]) {
+    const code = pre.querySelector('code');
+    if (!code) continue;
+    const text = code.textContent.trim();
+    if (!text) continue;
+    if (/^Surface\s*\n[\s\S]*├── Crust[\s\S]*└── Core/.test(text)) {
+      pre.replaceWith(createEarthExplorer());
+      continue;
+    }
+    if (/[├└]──/.test(text)) {
+      const tree = parseTreeText(text);
+      if (tree.children.length) {
+        pre.replaceWith(createTreeDiagram(tree));
+        continue;
+      }
+    }
+    const downArrows = (text.match(/↓/g) || []).length;
+    if (downArrows >= 2 && !/[│├└─]/.test(text)) {
+      const labels = parseFlowLabels(text);
+      if (labels.length >= 3) {
+        pre.replaceWith(createFlowDiagram(labels));
+      }
+    }
+  }
+}
+
 function setCalculationStep(walkthrough, value) {
   const steps = [...walkthrough.querySelectorAll('.calc-step')];
   const nextValue = Math.max(1, Math.min(steps.length, value));
@@ -234,6 +457,7 @@ function showLesson(id, { updateHash = true } = {}) {
   content.innerHTML = lesson.html;
   enhanceFieldTerms(content);
   enhanceCalculations(content);
+  enhanceDiagrams(content);
   updateNavigation(index);
   renderList();
   if (updateHash) {
