@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Foundation lessons page
+
+- Added `docs/lessons.html`, a course hub linking every foundation lesson and workbook, and added it to the main navigation, sitemap and site search.
+- Linked the website page from the main README.
+
 ## 2026-12-19 — Foundation course notes
 
 - Added a `content/lessons/` collection with the 27-part foundation lesson series, from units and fluid mechanics through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle.

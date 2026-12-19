@@ -40,7 +40,7 @@ All examples are fictional. No physical flow simulation, well-control decision s
 
 ## Foundation course notes
 
-[Foundation lesson notes](content/lessons/README.md) collect the full introductory course series, from units, fluids and geology through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle. These are educational notes, not a certified course or operating guidance.
+[Foundation lessons](https://rajkumar0103.github.io/opendrill/lessons.html) present the course on the website, with the source notes in [content/lessons](content/lessons/README.md). The series covers units, fluids and geology through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle., from units, fluids and geology through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle. These are educational notes, not a certified course or operating guidance.
 
 ## Drilling equipment and standards notes
 
