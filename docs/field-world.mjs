@@ -10,7 +10,7 @@ export function createFieldWorld(container,{onSelect=()=>{},onFailure=()=>{},red
  const renderer=new THREE.WebGLRenderer({antialias:!low,alpha:true,powerPreference:low?'low-power':'high-performance'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,low?1:1.75));renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
- renderer.domElement.setAttribute('aria-hidden','true');container.appendChild(renderer.domElement);
+ renderer.domElement.dataset.renderer='webgl';renderer.domElement.setAttribute('aria-hidden','true');container.appendChild(renderer.domElement);
  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,-2.45,0);controls.enableDamping=false;controls.dampingFactor=.07;controls.minDistance=5;controls.maxDistance=49;controls.maxPolarAngle=Math.PI*.54;controls.autoRotateSpeed=.24;controls.enablePan=false;controls.enableZoom=false;controls.enabled=!low;renderer.domElement.style.touchAction=low?"pan-y":"none";controls.update();
  scene.add(new THREE.HemisphereLight(0xc9eaff,0x897966,2.1));const sun=new THREE.DirectionalLight(0xffe5c0,2.9);sun.position.set(-11,20,8);scene.add(sun);const rim=new THREE.DirectionalLight(0x8cc4ff,1.1);rim.position.set(12,8,-12);scene.add(rim);
  const env=environment(scene,renderer,sun,low);
@@ -146,7 +146,7 @@ export function createFieldWorld(container,{onSelect=()=>{},onFailure=()=>{},red
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(container);
  const visibilityObserver=new IntersectionObserver(entries=>{onScreen=entries[0].isIntersecting;updateMotion();});visibilityObserver.observe(container);
  const visibility=()=>updateMotion();document.addEventListener('visibilitychange',visibility);
- renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();onFailure('Graphics context lost.');});
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(destroyed)return;stop();onFailure('Graphics context lost.');});
  function rotate(degrees){interacted=true;const off=camera.position.clone().sub(controls.target);off.applyAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(degrees));camera.position.copy(controls.target).add(off);controls.update();draw();}
  function zoom(factor){interacted=true;const off=camera.position.clone().sub(controls.target);off.setLength(THREE.MathUtils.clamp(off.length()*factor,controls.minDistance,controls.maxDistance));camera.position.copy(controls.target).add(off);controls.update();draw();}
  function reset(){interacted=false;depth=desired=0;pose();draw();}

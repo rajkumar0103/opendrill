@@ -7,16 +7,33 @@ export function startFieldExperience(root=document){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');let world=null,loading=false,mode='art',requested='art',phase=normalizePhase(stageSlider.value),stage='geology',motion=!reduced.matches;
  function renderMode(next){mode=next;panel.hidden=next!=='3d';art.hidden=next==='3d';threeButton.setAttribute('aria-pressed',String(next==='3d'));artButton.setAttribute('aria-pressed',String(next==='art'));world?.setActive(next==='3d');}
  function fallback(reason){requested='art';renderMode('art');world?.dispose();world=null;host.replaceChildren();status.textContent=reason+' Animated illustration is available.';}
- async function open3d(){
-  requested='3d';if(world){renderMode('3d');status.textContent='Scroll to descend. Use the controls to explore freely.';return;}
+ let software=false;
+ function announce(){status.textContent=(software?'Lightweight 3D active. ':'WebGL 3D active. ')+(motion?'Scroll to descend or use the controls.':'Use the controls to rotate and zoom.')}
+ async function open3d(light=false){
+  requested='3d';if(world){renderMode('3d');announce();return}
   if(loading)return;loading=true;threeButton.disabled=true;status.textContent='Loading the 3D field…';
-  try{const {createFieldWorld}=await import('./field-world.mjs');if(requested!=='3d')return;renderMode('3d');world=createFieldWorld(host,{reducedMotion:!motion,onSelect:id=>chooseStage(id),onFailure:fallback});world.setPhase(phase);world.setStage(stage);track();status.textContent='Scroll to descend. Use the controls to explore freely.';}
-  catch{fallback('3D graphics could not load.');}
-  finally{loading=false;threeButton.disabled=false;if(requested==='art'&&mode==='art'&&status.textContent.startsWith('Loading'))status.textContent='Animated illustration active.';}
+  try{
+   for(const lite of (light===true?[true]:[false,true])){
+    try{
+     const {createFieldWorld}=lite?await import('./field-software.mjs'):await import('./field-world.mjs');
+     if(requested!=='3d')return;
+     renderMode('3d');
+     world=createFieldWorld(host,{reducedMotion:!motion,onSelect:id=>chooseStage(id),onFailure:reason=>{
+      const resume=requested==='3d';fallback(reason);if(resume)open3d(true);
+     }});
+     software=lite;world.setPhase(phase);world.setStage(stage);track();announce();return;
+    }catch(error){
+     console.warn(lite?'Canvas field unavailable':'WebGL field unavailable',error);
+     world?.dispose();world=null;host.replaceChildren();
+     if(requested!=='3d')return;
+    }
+   }
+   fallback('3D graphics could not load.');
+  }finally{loading=false;threeButton.disabled=false}
  }
  function chooseStage(id){if(selectStage(id,root)){stage=id;world?.setStage(id);}}
  function updatePhase(){phase=normalizePhase(stageSlider.value);const p=lifecycle[phase];by('lifecycle-name').textContent=p.name;by('lifecycle-description').textContent=p.description;stageSlider.setAttribute('aria-valuetext',p.name);by('lifecycle-prev').disabled=phase===0;by('lifecycle-next').disabled=phase===lifecycle.length-1;world?.setPhase(phase);chooseStage(p.stage);}
- function setMotion(next){motion=next;world?.setMotion(next);motionButton.textContent=next?'Pause 3D motion':'Play 3D motion';motionButton.setAttribute('aria-pressed',String(!next));}
+ function setMotion(next){motion=next;world?.setMotion(next);if(mode==='3d')announce();motionButton.textContent=next?'Pause 3D motion':'Play 3D motion';motionButton.setAttribute('aria-pressed',String(!next));}
  threeButton.addEventListener('click',open3d);artButton.addEventListener('click',()=>{requested='art';renderMode('art');status.textContent='Animated illustration active. The lifecycle text remains available.';});
  for(const b of root.querySelectorAll('[data-stage]'))b.addEventListener('click',()=>chooseStage(b.dataset.stage));
  stageSlider.addEventListener('input',updatePhase);by('lifecycle-prev').addEventListener('click',()=>{stageSlider.value=phase-1;updatePhase();});by('lifecycle-next').addEventListener('click',()=>{stageSlider.value=phase+1;updatePhase();});
@@ -37,7 +54,18 @@ export function startFieldExperience(root=document){
  window.addEventListener('scroll',track,{passive:true});window.addEventListener('resize',track);
  new MutationObserver(layout).observe(panel,{attributes:true,attributeFilter:['hidden']});
  motionButton.addEventListener('click',layout);reduced.addEventListener?.('change',layout);
- if(!navigator.connection?.saveData)open3d();
+ if(!navigator.connection?.saveData){
+  if(typeof IntersectionObserver==='undefined')open3d();
+  else{
+   const near=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return;
+    near.disconnect();if(!explicit)open3d();
+   },{rootMargin:'200px'});
+   let explicit=false;
+   for(const button of [artButton,threeButton])button.addEventListener('click',()=>{explicit=true;near.disconnect()},{once:true});
+   near.observe(tour);
+  }
+ }
  else status.textContent='Data saver enabled. Select 3D field to load.';
 }
 if(typeof document!=='undefined')startFieldExperience();

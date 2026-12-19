@@ -59,3 +59,12 @@
  .home-links svg{width:17px;height:17px}
 }
 @media(max-width:370px){.home-links svg{display:none}}
+
+.open-record{display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px;margin:-14px 0 24px;padding:14px 0;border-block:1px solid #294253;font-size:14px;color:#bfced8}
+.open-record span{margin-right:auto}
+.open-record a{color:#9de4de;text-underline-offset:4px}
+#learning-scope{margin-top:2.5rem}
+#learning-scope .route{position:relative}
+#learning-scope .route a::after{position:absolute;inset:0;content:""}
+#learning-scope .route:hover{border-color:#80dcd3}
+@media(max-width:640px){.open-record span{width:100%}.open-record{gap:12px 16px}}
