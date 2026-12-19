@@ -145,10 +145,24 @@ test('hole and casing pairs match the agreed programme sizes',()=>{
  }
  assert.equal(Object.fromEntries(byId('hole-8-5').glance)['Casing / liner'],'7" casing');
  const six=byId('hole-6'),tub=rows(six).find(i=>i.item==='Completion tubing');
- assert.equal(tub.size,'3-1/2" and 2-7/8" tubing');assert.ok(tub.optional);
- assert.equal(Object.fromEntries(six.glance)['Tubing inside the liner'],'3-1/2" and 2-7/8" tubing');
+ assert.equal(tub.size,'3-1/2" or 2-7/8" tubing');assert.ok(tub.optional);
+ assert.equal(Object.fromEntries(six.glance)['Tubing candidates'],'3-1/2" or 2-7/8" tubing');
  assert.ok(!rows(byId('hole-12-25')).some(i=>i.item==='Completion tubing'));
  const m=byId('tubular-running').matrix.rows;
  for(const r of [['30"','36"'],['2-7/8" tubing','4-1/2" liner']])assert.ok(m.some(x=>x[0]===r[0]&&x[1]===r[1]),r.join(' in '));
  assert.ok(m.some(x=>x[0]==='3-1/2" tubing'&&x[1].includes('4-1/2" liner')));
+});
+
+test('packages page works offline: page and modules are in the service worker cache',()=>{
+ const sw=read('sw.js');
+ for(const f of ['packages.html','packages.mjs','packages-data.mjs','calculators.mjs'])assert.ok(sw.includes("'"+f+"'"),f);
+});
+
+test('conductor equipment and completion fit are design dependent',()=>{
+ const top=rows(byId('hole-36'));
+ assert.ok(top.find(i=>i.item.startsWith('BOP or diverter')).qty.includes('design'));
+ assert.ok(!top.some(i=>i.item.startsWith('Test plug')));
+ assert.match(toCsv(byId('hole-36')),/shallow-gas/);
+ assert.match(toCsv(byId('hole-6')),/minimum drift/);
+ assert.match(toCsv(byId('tubular-running')),/coupling OD/);
 });

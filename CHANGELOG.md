@@ -7,7 +7,7 @@
 
 ## 2026-12-19 — Equipment packages
 
-- Added an Equipment packages page: pick an operation and see the typical complete tool list with sizes, connections, handling tools, pressure control and the casing that closes the section. Covers 36, 26, 17-1/2, 12-1/4, 8-1/2 and 6 inch hole sections (30", 20", 13-3/8", 9-5/8", 7" casing and a 4-1/2" liner with 3-1/2" and 2-7/8" tubing), tubular running, well control equipment, fishing and plug and abandonment.
+- Added an Equipment packages page: pick an operation and see the typical complete tool list with sizes, connections, handling tools, pressure control and the casing that closes the section. Covers 36, 26, 17-1/2, 12-1/4, 8-1/2 and 6 inch hole sections (30", 20", 13-3/8", 9-5/8", 7" casing and a 4-1/2" liner with 3-1/2" or 2-7/8" tubing candidates subject to clearance checks), tubular running, well control equipment, fishing and plug and abandonment.
 - Filter by item, hide optional items, print, or download a CSV checklist. Packages are generic industry-standard sizes with an educational-only notice; no supplier or customer inventory is represented.
 
 ## 2026-12-18 — Reservoir and production lab

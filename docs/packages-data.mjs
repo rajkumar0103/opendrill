@@ -29,13 +29,13 @@ const item=(name,size,spec,qty,note='',optional=false)=>({item:name,size,spec,qt
 // One parameter row per section; the builder below turns it into a complete package so the five
 // sections stay consistent (bit pin, collar connection, crossover and handling sizes all derive from it).
 const sections=[
- {id:'36',hole:'36"',holeNum:36,stage:'Conductor / spud',casing:'30" conductor casing',casingOD:'30"',casingWeights:'heavy-wall line pipe, roughly 1" to 1-1/2" wall',pilot:'26" or 17-1/2" pilot hole',
-  bitType:'Milled-tooth tricone, or a hole opener over a smaller pilot bit',bitConn:'7-5/8" API Reg',stab:'35-7/8"',
+ {id:'36',hole:'36"',holeNum:36,stage:'Conductor / spud',casing:'30" conductor casing',casingOD:'30"',casingWeights:'wall thickness per conductor design',pilot:'26" or 17-1/2" pilot hole',
+  bitType:'Milled-tooth tricone, or a hole opener over a smaller pilot bit',bitConn:null,stab:'35-7/8"',
   motor:'Not normally run (vertical spud)',rss:'Not normally run',mwd:'Single-shot or basic MWD for verticality',dc:'9-1/2"',dcConn:'7-5/8" Reg',dcAlt:'11", 8-5/8" Reg (heavier weight on bit)',
   jar:'9-1/2"',hwdp:'5" NC50',dpOD:'5"',dpMain:'5" 19.5 ppf S-135, NC50',dpAlt:'5-1/2" 21.9 ppf S-135, 5-1/2" FH',dpConn:'NC50',tj:'6-5/8"',
-  junk:'Largest basket available',fishJar:'9-1/2"',
-  bop:'No BOP at this depth. Spud with a diverter or none, as the programme and API RP 64 require',bopShort:'Diverter or none (conductor)',
-  bopNote:'Shallow conductor holes are normally drilled without a closed BOP; shallow-gas hazards are managed in the programme.',lessons:[7,8,9,17],
+  junk:'Check fish OD and minimum clearance',fishJar:'9-1/2"',
+  bop:'Confirm equipment and barriers against the approved conductor design',bopShort:'Site-specific design',
+  bopNote:'Review the shallow-gas assessment and clear bore. Hole size alone cannot determine the barrier configuration.',lessons:[7,8,9,17],
   calcs:['Annular velocity','Annular volume','Triplex pump flow']},
  {id:'26',hole:'26"',holeNum:26,stage:'Top hole',casing:'20" casing',casingOD:'20"',casingWeights:'94 to 133 ppf',pilot:'12-1/4" or 17-1/2" pilot hole',
   bitType:'Milled-tooth or TCI tricone; PDC where the formation allows',bitConn:'7-5/8" API Reg',stab:'25-7/8"',
@@ -69,7 +69,7 @@ const sections=[
   bop:'13-5/8" or 11" at 10,000 psi: annular, pipe rams, blind/shear rams and a drilling spool',bopShort:'13-5/8" or 11" 10,000 psi',
   bopNote:'Match the bore to the casing head or tubing head in the wellhead design.',lessons:[7,8,9,14,17,18],
   calcs:['Annular velocity','Annular volume','Triplex pump flow','Hydraulic horsepower','Buoyed string weight']},
- {id:'6',hole:'6"',holeNum:6,stage:'Slim reservoir section',casing:'4-1/2" liner',casingOD:'4-1/2"',casingWeights:'11.6 to 13.5 ppf',tubing:'3-1/2" and 2-7/8" tubing',pilot:'',
+ {id:'6',hole:'6"',holeNum:6,stage:'Slim reservoir section',casing:'4-1/2" liner',casingOD:'4-1/2"',casingWeights:'11.6 to 13.5 ppf',tubing:'3-1/2" or 2-7/8" tubing',pilot:'',
   bitType:'PDC (usual) or TCI tricone; 6-1/8" is also common',bitConn:'3-1/2" API Reg',stab:'5-7/8"',
   motor:'4-3/4"',rss:'4-3/4"',mwd:'4-3/4"',dc:'4-3/4"',dcConn:'NC38',dcAlt:'4-3/4" spiral, NC38 (shorter, lighter string)',
   jar:'4-3/4"',hwdp:'3-1/2" NC38',dpOD:'3-1/2"',dpMain:'3-1/2" 13.3 ppf S-135, NC38',dpAlt:'4" 14 ppf S-135, NC40',dpConn:'NC38',tj:'4-3/4"',
@@ -83,8 +83,8 @@ function drillingPackage(p){
  const xo=p.dcConn===p.dpConn?'None needed: '+p.dpConn+' throughout':p.dcConn+' box x '+p.dpConn+' pin';
  const groups=[
   {id:'bit',name:'Bit and hole opening',items:[
-   item('Drill bit',p.hole,p.bitType+'; '+p.bitConn+' pin','1 per run','Type, IADC code and nozzles follow the bit programme.'),
-   item('Bit sub with float valve recess',p.dc+' OD',p.bitConn.replace('API ','')+' box x '+p.dcConn+' box','1','Carries the float valve when one is run.'),
+   item('Drill bit',p.hole,p.id==='36'?p.bitType+'; connection per supplier drawing':p.bitType+'; '+p.bitConn+' pin','1 per run','Type, IADC code and nozzles follow the bit programme.'),
+   item('Bit sub with float valve recess',p.dc+' OD',p.id==='36'?'Verify both connections against the assembly drawing':p.bitConn.replace('API ','')+' box x '+p.dcConn+' box','1','Carries the float valve when one is run.'),
    ...(p.pilot?[item('Hole opener',p.hole,'Concentric or eccentric; opens a '+p.pilot,'1','Only when the section is drilled as pilot hole then opened.',true)]:[]),
    item('Roller reamer / stabilising reamer',p.hole,'3-point, run instead of a string stabiliser in abrasive or tight hole','1 to 2','Optional.',true)
   ]},
@@ -118,10 +118,10 @@ function drillingPackage(p){
    item('Make-up torque chart and thread compound','Per connection','API modified compound; torque from the connection data sheet','1','Use the compound the connection data sheet specifies.')
   ]},
   {id:'pc',name:'Pressure control and safety valves',items:[
-   item('BOP or diverter stack',p.bopShort,p.bop,'1 stack',p.bopNote),
+   item('BOP or diverter stack',p.bopShort,p.bop,p.id==='36'?'Per design':'1 stack',p.bopNote),
    item('Full-opening safety valve (FOSV) and inside BOP',p.dpConn+' (and '+p.dcConn+' for collars)','Open-position valve kept on the rig floor with crossovers to every connection in the string','1 of each plus crossovers','Must be reachable and fit the pipe in the hole.'),
-   item('Wear bushing and running tool','To suit the wellhead','Protects the casing head profile during drilling','1','Retrieval is part of the section plan.'),
-   item('Test plug and BOP test equipment','To suit the wellhead','Pressure test the stack before drilling out','1 set','Test pressures come from the programme.')
+   ...(p.id==='36'?[]:[item('Wear bushing and running tool','To suit the wellhead','Protects the casing head profile during drilling','1','Retrieval is part of the section plan.'),
+   item('Test plug and BOP test equipment','To suit the wellhead','Pressure test the stack before drilling out','1 set','Test pressures come from the programme.')])
   ]},
   {id:'contingency',name:'Fishing and contingency (see the Fishing package)',items:[
    item('Junk basket / magnet',p.junk,'Reverse-circulating junk basket and fishing magnet','1 each','On call, not run by default.',true),
@@ -133,13 +133,13 @@ function drillingPackage(p){
    item('Float shoe and float collar',p.casingOD,'Match the casing thread and drift; shoe track length per programme','1 each','Check the float valve rating.'),
    item('Centralisers',p.casingOD+' in '+p.hole+' hole','Bow-spring or rigid; spacing from the standoff design','Per standoff design','Fewer in a slim annulus.'),
    item('Cementing head and plugs',p.casingOD,'Bottom and top plug set sized to the casing ID','1 set','Cement design is a separate package.'),
-   ...(p.tubing?[item('Completion tubing',p.tubing,'Run inside the liner after the section; see the Tubular running package for weights and connections','To packer depth','Completion string, not part of the drilling run.',true)]:[])
+   ...(p.tubing?[item('Completion tubing',p.tubing,'Compare the maximum connection and accessory OD with the minimum drift along the completion path. Confirm required clearance.','Per completion design','Completion string, not part of the drilling run.',true)]:[])
   ]}
  ];
  return {
   id:'hole-'+p.id,category:'drilling',title:p.hole+' hole section',short:p.hole+' hole',stage:p.stage,
   summary:'Drilling a '+p.hole+' hole for '+p.casing+'. The package lists the bit, BHA, string, handling and pressure-control items, and the casing that closes the section.',
-  glance:[['Hole size',p.hole],['Casing / liner',p.casing],...(p.tubing?[['Tubing inside the liner',p.tubing]]:[]),['Main drill pipe',p.dpMain],['Collars',p.dc+' ('+p.dcConn+')'],['Stabiliser OD',p.stab],['Surface pressure control',p.bopShort]],
+  glance:[['Hole size',p.hole],['Casing / liner',p.casing],...(p.tubing?[['Tubing candidates',p.tubing]]:[]),['Main drill pipe',p.dpMain],['Collars',p.dc+' ('+p.dcConn+')'],['Stabiliser OD',p.stab],['Surface pressure control',p.bopShort]],
   groups,lessons:p.lessons,calcs:p.calcs,link:'bha.html'
  };
 }
@@ -211,7 +211,7 @@ const casing={
  matrix:{caption:'Typical casing and tubing sizes, with the hole they are run in',
   columns:['Pipe OD','Run in hole','Common weights (ppf)','Typical connection','Handling note'],
   rows:[
-   ['30"','36"','Heavy wall, roughly 1" to 1-1/2"','Conductor connector or welded (not API threaded)','Very heavy; crane or large-capacity elevator and spider'],
+   ['30"','36"','Per conductor design','Per approved conductor drawing','Very heavy; crane or large-capacity elevator and spider'],
    ['20"','26"','94, 106.5, 133','API BTC or premium','Heavy; slip-type elevator and spider'],
    ['13-3/8"','17-1/2"','54.5, 61, 68, 72','API BTC or premium','Large-bore tong'],
    ['9-5/8"','12-1/4"','40, 43.5, 47, 53.5','API BTC/LTC or premium','Common intermediate or production string'],
@@ -219,8 +219,8 @@ const casing={
    ['4-1/2"','6"','11.6, 13.5','Premium or API LTC','Slim liner; low clearance'],
    ['5-1/2" tubing','9-5/8" casing','17, 20, 23','Premium or API EUE','Completion string'],
    ['4-1/2" tubing','7" casing','12.6, 13.5','Premium or API EUE','Completion string'],
-   ['3-1/2" tubing','7" casing or 4-1/2" liner','9.2, 9.3, 10.2','Premium or API EUE','Completion string'],
-   ['2-7/8" tubing','4-1/2" liner','6.4, 6.5','Premium or API EUE','Completion string in a slim liner']
+   ['3-1/2" tubing','7" casing or 4-1/2" liner','9.2, 9.3, 10.2','Check coupling OD against minimum drift','Completion string'],
+   ['2-7/8" tubing','4-1/2" liner','6.4, 6.5','Check coupling OD against minimum drift','Completion string in a slim liner']
   ]},
  lessons:[17,18,7],calcs:['Buoyed string weight'],link:null
 };
