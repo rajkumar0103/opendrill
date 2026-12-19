@@ -1,4 +1,5 @@
 import { lessons } from './lessons-data.mjs';
+import { createDrillingVisual } from './drilling-visual.mjs';
 
 const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 const list = document.querySelector('#lesson-list');
@@ -568,6 +569,10 @@ function enhanceDiagrams(root) {
     if (!code) continue;
     const text = code.textContent.trim();
     if (!text) continue;
+    if (text.startsWith('Well planning') && text.includes('Spud well and drill conductor hole')) {
+      pre.replaceWith(createDrillingVisual());
+      continue;
+    }
     if (/^Surface\s*\n[\s\S]*├── Crust[\s\S]*└── Core/.test(text)) {
       pre.replaceWith(createEarthExplorer());
       continue;
