@@ -38,6 +38,10 @@ All examples are fictional. No physical flow simulation, well-control decision s
 
 [Petroleum engineering reference library](https://rajkumar0103.github.io/opendrill/references.html) indexes 100 resources across 15 topic groups, with official source links, type and access filters, and locally saved bookmarks. Includes 41 public PDF links and separate sections for 7 offshore drilling books/manuals and 17 offshore technical PDFs. PDF links open the official file for browser reading or download; no third-party PDFs are rehosted. See [REFERENCE_LIBRARY.md](REFERENCE_LIBRARY.md) for contributions and licensing.
 
+## Drilling equipment and standards notes
+
+[Drilling equipment and standards reference notes](content/reference/README.md) collect detailed study material on tubulars and OCTG, fishing tools, TRS handling tools, pressure-control equipment, a drilling-tools glossary and the main API/ISO standards. These are educational notes, not equipment-selection guidance or operating procedures.
+
 ## Interview preparation
 
 [Petroleum engineering interview centre](https://rajkumar0103.github.io/opendrill/interview.html) contains 96 original practice questions across 16 topic groups, with revealable model answers, search, discipline, type and practice-status filters, random question selection, and browser-local practice tracking. These are educational examples, not actual employer questions or independently reviewed technical answers.

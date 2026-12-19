@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Drilling equipment and standards notes
+
+- Added a `content/reference/` collection covering tubulars and OCTG calculations, fishing tools, TRS handling and pressure-control equipment, a drilling-tools glossary, and API/ISO standards.
+- Added an index with scope and educational limits; linked the collection from the README.
+
 ## 2026-12-19 — Rig lesson links
 
 - Fixed the 3D Virtual Rig linking equipment to unrelated academy chapters (drill pipe, mud pumps, mud tanks and BOP now open chapters 7, 13, 10 and 19; hoisting, rotating and power equipment open chapter 4).
