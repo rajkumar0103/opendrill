@@ -21,3 +21,18 @@ test('every roadmap discipline is placed in a visible group (regression: facilit
  for(const d of _disciplines)assert.ok(groups.includes(d.id),d.id+' missing from roadmap groups');
  assert.equal(new Set(groups).size,groups.length,'duplicate group entries');
 });
+
+test('homepage explains OpenDrill before the field and links directly to each destination',()=>{
+ const html=read('index.html');
+ const intro=html.slice(html.indexOf('class="field-intro home-start"'),html.indexOf('id="field-tour"'));
+ assert.match(intro,/OpenDrill is a free learning platform for petroleum engineering/);
+ const links=[...intro.matchAll(/<a href="([^"]+)"|<a class="field-primary" href="([^"]+)"/g)].map(m=>m[1]||m[2]);
+ const expected=['./learn.html#chapter-1','#field-tour','./calculators.html','./subsurface.html','./forecast.html','./visual-lab.html','./rig3d.html','./packages.html','./interview.html','./references.html','./case.html','#industry-news'];
+ assert.deepEqual(links.sort(),expected.sort());
+ for(const href of links){
+  const [file,id]=href.split('#');
+  const dest=file?read(file):html;
+  if(id)assert.equal(dest.split('id="'+id+'"').length,2,href);
+  assert.ok(dest.length>0,href);
+ }
+});
