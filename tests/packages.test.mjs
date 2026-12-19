@@ -134,3 +134,8 @@ test('CSV matches visible item, optional and matrix filters',()=>{
  assert.equal(toCsv(byId('well-control'),{query:'29-1/2'}).trim().split('\n').length,2);
  assert.equal(toCsv(p,{query:'no-such-part'}).trim().split('\n').length,1);
 });
+
+test('packages page works offline: page and modules are in the service worker cache',()=>{
+ const sw=read('sw.js');
+ for(const f of ['packages.html','packages.mjs','packages-data.mjs','calculators.mjs'])assert.ok(sw.includes("'"+f+"'"),f);
+});
