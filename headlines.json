@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19T08:49:12+00:00",
+  "checked": "2026-12-19T14:14:42+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -204,12 +204,6 @@
       "source": "U.S. EIA",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
       "published": "2026-12-01T14:00:00+00:00"
-    },
-    {
-      "title": "Oil flows through Middle East chokepoints increased in the third quarter",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=",
-      "published": "2026-11-19T14:00:00+00:00"
     }
   ]
 }
