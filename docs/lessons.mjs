@@ -282,7 +282,24 @@ function parseFlowLabels(text) {
   return labels;
 }
 
-function createFlowDiagram(labels) {
+function parsePathLabels(text) {
+  const labels = [];
+  for (const raw of text.split('\n')) {
+    let line = raw.trim();
+    if (!line) continue;
+    line = line.replace(/[│↓↑→←]/g, ' ').trim();
+    if (!line || /^[─=_\-]+$/.test(line)) continue;
+    labels.push(line);
+  }
+  return labels;
+}
+
+function labelsFromArrowLine(text) {
+  const line = text.split('\n').find((item) => item.includes('→'));
+  return line ? line.split('→').map((item) => item.trim()).filter(Boolean) : [];
+}
+
+function createFlowDiagram(labels, options = {}) {
   const wrap = document.createElement('div');
   const head = document.createElement('div');
   const copy = document.createElement('div');
@@ -296,12 +313,17 @@ function createFlowDiagram(labels) {
   wrap.className = 'diagram-card flow-diagram';
   head.className = 'diagram-head';
   kicker.className = 'diagram-kicker';
-  kicker.textContent = 'Interactive process';
-  title.textContent = 'Step through the sequence';
+  kicker.textContent = options.kicker || 'Interactive process';
+  title.textContent = options.title || 'Step through the sequence';
+  copy.append(kicker, title);
+  if (options.note) {
+    const note = document.createElement('small');
+    note.textContent = options.note;
+    copy.append(note);
+  }
   next.type = 'button';
   next.className = 'flow-next';
   next.textContent = 'Next step';
-  copy.append(kicker, title);
   head.append(copy, next);
   list.className = 'flow-list';
   status.className = 'flow-status';
@@ -347,6 +369,72 @@ function enhanceDiagrams(root) {
     if (!text) continue;
     if (/^Surface\s*\n[\s\S]*├── Crust[\s\S]*└── Core/.test(text)) {
       pre.replaceWith(createEarthExplorer());
+      continue;
+    }
+    if (text.startsWith('Mud tanks → Mud pumps')) {
+      pre.replaceWith(createFlowDiagram([
+        'Mud tanks',
+        'Mud pumps',
+        'Standpipe',
+        'Rotary hose',
+        'Top drive',
+        'Bit nozzles',
+        'Annulus',
+        'Flowline',
+        'Solids-control equipment',
+      ], {
+        title: 'Circulation loop',
+        note: 'Mud travels down the string, up the annulus and back through solids control to the mud tanks.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Pressure decreases') && text.includes('Undersaturated oil')) {
+      pre.replaceWith(createFlowDiagram(labelsFromArrowLine(text), {
+        title: 'Oil pressure path',
+        note: 'Pressure decreases as oil moves along the path.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Pressure decreases') && text.includes('Single-phase gas')) {
+      pre.replaceWith(createFlowDiagram(labelsFromArrowLine(text), {
+        title: 'Gas pressure path',
+        note: 'Pressure decreases as gas moves along the path.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Reservoir → Wellbore') && text.includes('Stock tank')) {
+      pre.replaceWith(createFlowDiagram(labelsFromArrowLine(text), {
+        title: 'Production pressure path',
+        note: 'Pressure and temperature fall from reservoir conditions to the stock tank.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Organic-rich source shale') && text.includes('Primary migration')) {
+      pre.replaceWith(createFlowDiagram(parsePathLabels(text), {
+        title: 'Migration path',
+        note: 'Primary migration leaves the source rock; secondary migration carries hydrocarbons to the trap.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Reservoir → Perforations') && text.includes('Tubing')) {
+      pre.replaceWith(createFlowDiagram(labelsFromArrowLine(text), {
+        title: 'Production flow path',
+        note: 'The reservoir inflow performance is linked to the vertical lift path and surface choke.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Aquifer water → Oil reservoir')) {
+      pre.replaceWith(createFlowDiagram(labelsFromArrowLine(text), {
+        title: 'Aquifer support path',
+        note: 'Aquifer water displaces oil toward the producing well.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Casing') && text.includes('Cement slurry pumped down inside casing')) {
+      pre.replaceWith(createFlowDiagram(parsePathLabels(text), {
+        title: 'Cement placement path',
+        note: 'Cement travels down the casing and returns upward through the annulus.',
+      }));
       continue;
     }
     if (/[├└]──/.test(text)) {
