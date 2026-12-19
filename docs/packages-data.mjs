@@ -29,6 +29,14 @@ const item=(name,size,spec,qty,note='',optional=false)=>({item:name,size,spec,qt
 // One parameter row per section; the builder below turns it into a complete package so the five
 // sections stay consistent (bit pin, collar connection, crossover and handling sizes all derive from it).
 const sections=[
+ {id:'36',hole:'36"',holeNum:36,stage:'Conductor / spud',casing:'30" conductor casing',casingOD:'30"',casingWeights:'heavy-wall line pipe, roughly 1" to 1-1/2" wall',pilot:'26" or 17-1/2" pilot hole',
+  bitType:'Milled-tooth tricone, or a hole opener over a smaller pilot bit',bitConn:'7-5/8" API Reg',stab:'35-7/8"',
+  motor:'Not normally run (vertical spud)',rss:'Not normally run',mwd:'Single-shot or basic MWD for verticality',dc:'9-1/2"',dcConn:'7-5/8" Reg',dcAlt:'11", 8-5/8" Reg (heavier weight on bit)',
+  jar:'9-1/2"',hwdp:'5" NC50',dpOD:'5"',dpMain:'5" 19.5 ppf S-135, NC50',dpAlt:'5-1/2" 21.9 ppf S-135, 5-1/2" FH',dpConn:'NC50',tj:'6-5/8"',
+  junk:'Largest basket available',fishJar:'9-1/2"',
+  bop:'No BOP at this depth. Spud with a diverter or none, as the programme and API RP 64 require',bopShort:'Diverter or none (conductor)',
+  bopNote:'Shallow conductor holes are normally drilled without a closed BOP; shallow-gas hazards are managed in the programme.',lessons:[7,8,9,17],
+  calcs:['Annular velocity','Annular volume','Triplex pump flow']},
  {id:'26',hole:'26"',holeNum:26,stage:'Top hole',casing:'20" casing',casingOD:'20"',casingWeights:'94 to 133 ppf',pilot:'12-1/4" or 17-1/2" pilot hole',
   bitType:'Milled-tooth or TCI tricone; PDC where the formation allows',bitConn:'7-5/8" API Reg',stab:'25-7/8"',
   motor:'9-5/8" to 11-1/4"',rss:'9-1/2" and above',mwd:'9-1/2"',dc:'9-1/2"',dcConn:'7-5/8" Reg',dcAlt:'11" OD, 8-5/8" Reg (heavier weight on bit)',
@@ -53,7 +61,7 @@ const sections=[
   bop:'13-5/8" at 5,000 or 10,000 psi: annular, two pipe rams, blind/shear rams and a drilling spool',bopShort:'13-5/8" 5,000 or 10,000 psi',
   bopNote:'Rating is set by expected surface pressure in the programme, not by the hole size.',lessons:[7,8,9,14,17,19],
   calcs:['Annular velocity','Annular volume','Triplex pump flow','Hydraulic horsepower','Equivalent circulating density']},
- {id:'8-5',hole:'8-1/2"',holeNum:8.5,stage:'Production / reservoir',casing:'7" liner (or 7-5/8")',casingOD:'7"',casingWeights:'23 to 32 ppf',pilot:'6" pilot hole',
+ {id:'8-5',hole:'8-1/2"',holeNum:8.5,stage:'Production / reservoir',casing:'7" casing',casingOD:'7"',casingWeights:'23 to 32 ppf',pilot:'6" pilot hole',
   bitType:'PDC (usual) or TCI tricone',bitConn:'4-1/2" API Reg',stab:'8-3/8"',
   motor:'6-3/4"',rss:'6-3/4"',mwd:'6-3/4"',dc:'6-1/2"',dcConn:'NC50',dcAlt:'6-3/4", NC50',
   jar:'6-1/2"',hwdp:'5" NC50',dpOD:'5"',dpMain:'5" 19.5 ppf S-135, NC50',dpAlt:'4-1/2" 16.6 ppf S-135, NC46',dpConn:'NC50',tj:'6-5/8"',
@@ -61,7 +69,7 @@ const sections=[
   bop:'13-5/8" or 11" at 10,000 psi: annular, pipe rams, blind/shear rams and a drilling spool',bopShort:'13-5/8" or 11" 10,000 psi',
   bopNote:'Match the bore to the casing head or tubing head in the wellhead design.',lessons:[7,8,9,14,17,18],
   calcs:['Annular velocity','Annular volume','Triplex pump flow','Hydraulic horsepower','Buoyed string weight']},
- {id:'6',hole:'6"',holeNum:6,stage:'Slim reservoir section',casing:'4-1/2" liner (or 5")',casingOD:'4-1/2"',casingWeights:'11.6 to 13.5 ppf',pilot:'',
+ {id:'6',hole:'6"',holeNum:6,stage:'Slim reservoir section',casing:'4-1/2" liner',casingOD:'4-1/2"',casingWeights:'11.6 to 13.5 ppf',tubing:'3-1/2" and 2-7/8" tubing',pilot:'',
   bitType:'PDC (usual) or TCI tricone; 6-1/8" is also common',bitConn:'3-1/2" API Reg',stab:'5-7/8"',
   motor:'4-3/4"',rss:'4-3/4"',mwd:'4-3/4"',dc:'4-3/4"',dcConn:'NC38',dcAlt:'4-3/4" spiral, NC38 (shorter, lighter string)',
   jar:'4-3/4"',hwdp:'3-1/2" NC38',dpOD:'3-1/2"',dpMain:'3-1/2" 13.3 ppf S-135, NC38',dpAlt:'4" 14 ppf S-135, NC40',dpConn:'NC38',tj:'4-3/4"',
@@ -124,13 +132,14 @@ function drillingPackage(p){
    item('Casing or liner',p.casingOD,p.casingWeights+'; see the Tubular running package for connections','To section TD','Grade, weight and thread come from the casing design.'),
    item('Float shoe and float collar',p.casingOD,'Match the casing thread and drift; shoe track length per programme','1 each','Check the float valve rating.'),
    item('Centralisers',p.casingOD+' in '+p.hole+' hole','Bow-spring or rigid; spacing from the standoff design','Per standoff design','Fewer in a slim annulus.'),
-   item('Cementing head and plugs',p.casingOD,'Bottom and top plug set sized to the casing ID','1 set','Cement design is a separate package.')
+   item('Cementing head and plugs',p.casingOD,'Bottom and top plug set sized to the casing ID','1 set','Cement design is a separate package.'),
+   ...(p.tubing?[item('Completion tubing',p.tubing,'Run inside the liner after the section; see the Tubular running package for weights and connections','To packer depth','Completion string, not part of the drilling run.',true)]:[])
   ]}
  ];
  return {
   id:'hole-'+p.id,category:'drilling',title:p.hole+' hole section',short:p.hole+' hole',stage:p.stage,
   summary:'Drilling a '+p.hole+' hole for '+p.casing+'. The package lists the bit, BHA, string, handling and pressure-control items, and the casing that closes the section.',
-  glance:[['Hole size',p.hole],['Casing / liner',p.casing],['Main drill pipe',p.dpMain],['Collars',p.dc+' ('+p.dcConn+')'],['Stabiliser OD',p.stab],['Surface pressure control',p.bopShort]],
+  glance:[['Hole size',p.hole],['Casing / liner',p.casing],...(p.tubing?[['Tubing inside the liner',p.tubing]]:[]),['Main drill pipe',p.dpMain],['Collars',p.dc+' ('+p.dcConn+')'],['Stabiliser OD',p.stab],['Surface pressure control',p.bopShort]],
   groups,lessons:p.lessons,calcs:p.calcs,link:'bha.html'
  };
 }
@@ -148,7 +157,7 @@ const fishing={
    item('Impression block','Hole or fish size','Lead or composite to show the shape of the top of the fish','1','Run before committing to a catch tool.',true)
   ]},
   {id:'junk',name:'Junk recovery',items:[
-   item('Reverse-circulating junk basket','Hole size','Circulates to carry junk into the barrel; mill shoe and catcher','1 per hole size','Sizes by section: 26", 17-1/2", 12-1/4", 8-1/2", 6".'),
+   item('Reverse-circulating junk basket','Hole size','Circulates to carry junk into the barrel; mill shoe and catcher','1 per hole size','Sizes by section: 36", 26", 17-1/2", 12-1/4", 8-1/2", 6".'),
    item('Boot basket or fishing magnet','Hole size','Strong magnet or boot basket above the bit','1 each','Run in the BHA or on its own.'),
    item('Junk mill / flat-bottom mill','Hole size','Carbide or tungsten dressed face','1 per hole size','For metal on bottom.'),
    item('String mill / watermelon mill','Hole size','Dressed OD for restrictions and casing','1','Optional.',true)
@@ -175,7 +184,7 @@ const fishing={
 const casing={
  id:'tubular-running',category:'casing',title:'Tubular running services',short:'Tubular running',stage:'End of each section',
  summary:'Equipment to pick up, make up, run and land casing, liners and tubing. Elevators, slips and tong dies follow the pipe OD; torque comes from the connection data sheet.',
- glance:[['Casing sizes covered','20", 13-3/8", 9-5/8", 7", 4-1/2"'],['Tubing covered','5-1/2", 4-1/2", 3-1/2"'],['Torque method','Torque-turn monitoring'],['Handling','Elevators, spider, casing running tool']],
+ glance:[['Casing sizes covered','30", 20", 13-3/8", 9-5/8", 7", 4-1/2"'],['Tubing covered','5-1/2", 4-1/2", 3-1/2", 2-7/8"'],['Torque method','Torque-turn monitoring'],['Handling','Elevators, spider, casing running tool']],
  groups:[
   {id:'tools',name:'Running and handling tools',items:[
    item('Power casing tong and power unit','To the pipe OD','Hydraulic tong with die sets per OD; torque class above the connection maximum','1 set','Large OD pipe needs a large-bore tong.'),
@@ -202,6 +211,7 @@ const casing={
  matrix:{caption:'Typical casing and tubing sizes, with the hole they are run in',
   columns:['Pipe OD','Run in hole','Common weights (ppf)','Typical connection','Handling note'],
   rows:[
+   ['30"','36"','Heavy wall, roughly 1" to 1-1/2"','Conductor connector or welded (not API threaded)','Very heavy; crane or large-capacity elevator and spider'],
    ['20"','26"','94, 106.5, 133','API BTC or premium','Heavy; slip-type elevator and spider'],
    ['13-3/8"','17-1/2"','54.5, 61, 68, 72','API BTC or premium','Large-bore tong'],
    ['9-5/8"','12-1/4"','40, 43.5, 47, 53.5','API BTC/LTC or premium','Common intermediate or production string'],
@@ -209,7 +219,8 @@ const casing={
    ['4-1/2"','6"','11.6, 13.5','Premium or API LTC','Slim liner; low clearance'],
    ['5-1/2" tubing','9-5/8" casing','17, 20, 23','Premium or API EUE','Completion string'],
    ['4-1/2" tubing','7" casing','12.6, 13.5','Premium or API EUE','Completion string'],
-   ['3-1/2" tubing','7" casing','9.2, 9.3, 10.2','Premium or API EUE','Completion string']
+   ['3-1/2" tubing','7" casing or 4-1/2" liner','9.2, 9.3, 10.2','Premium or API EUE','Completion string'],
+   ['2-7/8" tubing','4-1/2" liner','6.4, 6.5','Premium or API EUE','Completion string in a slim liner']
   ]},
  lessons:[17,18,7],calcs:['Buoyed string weight'],link:null
 };
@@ -253,7 +264,7 @@ const control={
 const pa={
  id:'plug-abandon',category:'remedial',title:'Plug and abandonment (P&A)',short:'P&A',stage:'End of life',
  summary:'Permanently isolating a well. Barriers are set by cement plugs, with mechanical plugs and retainers where needed, and casing is cut and recovered as the abandonment plan requires. Barrier requirements come from the regulator, so confirm them for the location.',
- glance:[['Typical casing sizes','13-3/8", 9-5/8", 7"'],['Barriers','Cement plugs, mechanical plugs, retainers'],['Casing recovery','Cutters and section mills'],['Standard','NORSOK D-010 (example)']],
+ glance:[['Typical casing sizes','20", 13-3/8", 9-5/8", 7", 4-1/2"'],['Barriers','Cement plugs, mechanical plugs, retainers'],['Casing recovery','Cutters and section mills'],['Standard','NORSOK D-010 (example)']],
  groups:[
   {id:'prep',name:'Wellbore preparation',items:[
    item('Casing scraper and brush','To the casing weight','Cleans the wall before plugs and cement','1 per casing size','Match scraper to casing ID.'),
@@ -280,6 +291,7 @@ const pa={
  matrix:{caption:'Typical equipment size by casing being abandoned',
   columns:['Casing OD','Scraper / cutter size','Bridge plug or retainer','Workstring'],
   rows:[
+   ['20"','To the casing weight (94 to 133 ppf)','20" retainer or plug','5" drill pipe'],
    ['13-3/8"','To the casing weight (54.5 to 72 ppf)','13-3/8" retainer or plug','5" drill pipe'],
    ['9-5/8"','To the casing weight (40 to 53.5 ppf)','9-5/8" retainer or plug','5" or 3-1/2" drill pipe'],
    ['7"','To the casing weight (23 to 32 ppf)','7" retainer or plug','3-1/2" drill pipe or tubing'],

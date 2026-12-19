@@ -22,7 +22,7 @@ test('validator reports bad packages',()=>{
 });
 
 test('every common hole section has a package with the right hole and casing pairing',()=>{
- const expected={'hole-26':['26"','20"'],'hole-17-5':['17-1/2"','13-3/8"'],'hole-12-25':['12-1/4"','9-5/8"'],'hole-8-5':['8-1/2"','7"'],'hole-6':['6"','4-1/2"']};
+ const expected={'hole-36':['36"','30"'],'hole-26':['26"','20"'],'hole-17-5':['17-1/2"','13-3/8"'],'hole-12-25':['12-1/4"','9-5/8"'],'hole-8-5':['8-1/2"','7"'],'hole-6':['6"','4-1/2"']};
  for(const [id,[hole,casing]] of Object.entries(expected)){
   const p=byId(id);assert.ok(p,id);
   assert.ok(p.glance.some(([k,v])=>k==='Hole size'&&v===hole),id+' hole');
@@ -60,8 +60,8 @@ test('non-drilling packages cover their operation',()=>{
  for(const n of ['Annular preventer','Pipe rams','Blind / shear rams','BOP control unit','Choke manifold','Full-opening safety valve'])assert.ok(rows(byId('well-control')).some(i=>i.item.startsWith(n)),n);
  for(const n of ['Overshot','Spear','Reverse-circulating junk basket','Fishing jar','Washover'])assert.ok(rows(byId('fishing')).some(i=>i.item.startsWith(n)),n);
  for(const n of ['Cement plug','Bridge plug','Casing cutter','Casing scraper'])assert.ok(rows(byId('plug-abandon')).some(i=>i.item.startsWith(n)),n);
- assert.equal(byId('well-control').matrix.rows.length,5,'one stack row per hole section');
- assert.equal(byId('fishing').matrix.rows.length,5);
+ assert.equal(byId('well-control').matrix.rows.length,6,'one stack row per hole section');
+ assert.equal(byId('fishing').matrix.rows.length,6);
 });
 
 test('well-control package stays equipment-only',()=>{
@@ -133,4 +133,22 @@ test('CSV matches visible item, optional and matrix filters',()=>{
  assert.equal(toCsv(p,{query:'hole opener',includeOptional:false}).trim().split('\n').length,1);
  assert.equal(toCsv(byId('well-control'),{query:'29-1/2'}).trim().split('\n').length,2);
  assert.equal(toCsv(p,{query:'no-such-part'}).trim().split('\n').length,1);
+});
+
+test('hole and casing pairs match the agreed programme sizes',()=>{
+ const pairs=[['hole-36','36"','30"'],['hole-26','26"','20"'],['hole-17-5','17-1/2"','13-3/8"'],['hole-12-25','12-1/4"','9-5/8"'],['hole-8-5','8-1/2"','7"'],['hole-6','6"','4-1/2"']];
+ assert.deepEqual(packages.filter(p=>p.id.startsWith('hole-')).map(p=>p.id),pairs.map(x=>x[0]),'order, shallow to deep');
+ for(const [id,hole,casing] of pairs){
+  const g=Object.fromEntries(byId(id).glance);
+  assert.equal(g['Hole size'],hole);assert.ok(g['Casing / liner'].startsWith(casing),id);
+  assert.equal(rows(byId(id)).find(i=>i.item==='Casing or liner').size,casing,id);
+ }
+ assert.equal(Object.fromEntries(byId('hole-8-5').glance)['Casing / liner'],'7" casing');
+ const six=byId('hole-6'),tub=rows(six).find(i=>i.item==='Completion tubing');
+ assert.equal(tub.size,'3-1/2" and 2-7/8" tubing');assert.ok(tub.optional);
+ assert.equal(Object.fromEntries(six.glance)['Tubing inside the liner'],'3-1/2" and 2-7/8" tubing');
+ assert.ok(!rows(byId('hole-12-25')).some(i=>i.item==='Completion tubing'));
+ const m=byId('tubular-running').matrix.rows;
+ for(const r of [['30"','36"'],['2-7/8" tubing','4-1/2" liner']])assert.ok(m.some(x=>x[0]===r[0]&&x[1]===r[1]),r.join(' in '));
+ assert.ok(m.some(x=>x[0]==='3-1/2" tubing'&&x[1].includes('4-1/2" liner')));
 });
