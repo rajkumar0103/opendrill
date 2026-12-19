@@ -361,6 +361,207 @@ function createFlowDiagram(labels, options = {}) {
   return wrap;
 }
 
+function createStaticDiagram({ className = '', kicker = 'Visual diagram', title, note = '', body }) {
+  const wrap = document.createElement('div');
+  wrap.className = `diagram-card visual-card ${className}`.trim();
+  wrap.innerHTML = `<div class="diagram-head"><div><span class="diagram-kicker">${kicker}</span><strong>${title}</strong>${note ? `<small>${note}</small>` : ''}</div></div><div class="static-diagram-body">${body}</div>`;
+  return wrap;
+}
+
+function createFactComparison({ title, note, items, kicker = 'Field interpretation' }) {
+  const rows = items.map(({ label, result }) => `<div class="visual-fact"><span class="visual-fact-label">${label}</span><span class="visual-fact-arrow" aria-hidden="true">→</span><span class="visual-fact-result">${result}</span></div>`).join('');
+  return createStaticDiagram({
+    title,
+    note,
+    kicker,
+    body: `<div class="visual-facts">${rows}</div>`,
+  });
+}
+
+function createFluidStack({ title, note, layers, kicker = 'Geology sketch' }) {
+  const stack = layers.map(({ label, tone }) => `<div class="fluid-layer ${tone}">${label}</div>`).join('');
+  return createStaticDiagram({
+    title,
+    note,
+    kicker,
+    body: `<div class="fluid-stack" role="img" aria-label="${title}">${stack}</div>`,
+  });
+}
+
+function createPoreDiagram() {
+  return createStaticDiagram({
+    title: 'Pore-scale view of reservoir rock',
+    note: 'Oil and water share the connected pore space. The narrow pore throat controls capillary entry and adds resistance to flow.',
+    kicker: 'Pore-scale diagram',
+    body: `<svg class="diagram-svg" viewBox="0 0 520 300" role="img" aria-label="Rock grains, pore throat, oil and water in a reservoir rock">
+      <defs><linearGradient id="pore-oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa85e"/><stop offset="1" stop-color="#3e7e59"/></linearGradient><linearGradient id="pore-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f92c9"/><stop offset="1" stop-color="#286589"/></linearGradient></defs>
+      <rect x="18" y="18" width="484" height="264" rx="16" fill="#081c28" stroke="#31586a"/>
+      <circle cx="108" cy="112" r="70" fill="#526873"/><circle cx="130" cy="232" r="56" fill="#5d737c"/><circle cx="412" cy="112" r="70" fill="#526873"/><circle cx="390" cy="232" r="56" fill="#5d737c"/>
+      <path d="M190 62 Q258 118 232 148 Q218 164 232 180 Q258 210 190 248 H330 Q262 210 288 180 Q302 164 288 148 Q262 118 330 62 Z" fill="#0b2a38" stroke="#78afa9" stroke-width="2"/>
+      <path d="M196 70 Q254 120 235 146 L285 146 Q266 120 324 70 Z" fill="url(#pore-oil)"/>
+      <path d="M235 172 Q218 194 252 220 Q266 232 280 220 Q314 194 285 172 Z" fill="url(#pore-water)"/>
+      <circle cx="220" cy="158" r="13" fill="#6d838b"/><circle cx="300" cy="158" r="13" fill="#6d838b"/>
+      <path d="M220 158 H300" stroke="#f0c96b" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="260" y="36" text-anchor="middle" fill="#e2f6f2" font-size="13" font-weight="700">Pore throat is the narrow connection</text>
+      <path d="M260 42 V132" stroke="#f0c96b" stroke-width="2" marker-end="url(#arrow-pore)"/><defs><marker id="arrow-pore" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#f0c96b"/></marker></defs>
+      <text x="108" y="96" text-anchor="middle" fill="#e4f5f2" font-size="12" font-weight="700">Rock grain</text>
+      <text x="412" y="96" text-anchor="middle" fill="#e4f5f2" font-size="12" font-weight="700">Rock grain</text>
+      <text x="260" y="126" text-anchor="middle" fill="#dff7df" font-size="13" font-weight="700">oil</text>
+      <text x="260" y="238" text-anchor="middle" fill="#dff3ff" font-size="13" font-weight="700">water</text>
+      <text x="260" y="278" text-anchor="middle" fill="#9fc1cb" font-size="11">Connected pore space between grains</text>
+    </svg>`,
+  });
+}
+
+function createPressureMap() {
+  return createStaticDiagram({
+    title: 'Pressure drive from reservoir to well',
+    note: 'Fluid moves from higher pressure in the reservoir toward the lower-pressure wellbore. The pressure difference is the drawdown that drives inflow.',
+    kicker: 'Reservoir pressure sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 520 220" role="img" aria-label="High pressure at the reservoir boundary and low pressure at the well">
+      <defs><linearGradient id="pressure-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8883d"/><stop offset="1" stop-color="#2e7992"/></linearGradient><marker id="arrow-pressure" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f0c96b"/></marker></defs>
+      <text x="50" y="36" fill="#f0c96b" font-size="13" font-weight="700">High pressure</text><text x="390" y="36" fill="#8dd6e6" font-size="13" font-weight="700">Low pressure</text>
+      <rect x="50" y="88" width="420" height="58" rx="12" fill="url(#pressure-band)" opacity=".82"/>
+      <line x1="50" y1="168" x2="470" y2="168" stroke="#6f939d" stroke-width="2"/><line x1="470" y1="60" x2="470" y2="180" stroke="#9bcdd5" stroke-width="8" stroke-linecap="round"/>
+      <path d="M86 117 H400" stroke="#fff3bd" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrow-pressure)"/>
+      <text x="82" y="177" fill="#d9ebef" font-size="12">Reservoir boundary</text><text x="454" y="198" fill="#d9ebef" font-size="12">Well</text>
+      <text x="108" y="120" fill="#fff8de" font-size="12" font-weight="700">P₁</text><text x="424" y="120" fill="#e6fbff" font-size="12" font-weight="700">P₂</text>
+      <text x="260" y="186" text-anchor="middle" fill="#a9c4cc" font-size="11">Flow toward the lower-pressure wellbore</text>
+    </svg>`,
+  });
+}
+
+function createRadialFlow() {
+  return createStaticDiagram({
+    title: 'Near-wellbore radial flow',
+    note: 'In a top view, reservoir fluid converges from all directions toward the well. Most pressure loss occurs near the wellbore, where flow area is smallest.',
+    kicker: 'Top-view reservoir sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 460 310" role="img" aria-label="Top view of radial flow converging toward a well">
+      <defs><marker id="arrow-radial" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#83d4ce"/></marker></defs>
+      <circle cx="230" cy="155" r="128" fill="#0d2b39" stroke="#3e6876" stroke-width="2"/><circle cx="230" cy="155" r="34" fill="#1b4f5d" stroke="#9edbd4" stroke-width="4"/><text x="230" y="159" text-anchor="middle" fill="#effffb" font-size="12" font-weight="700">WELL</text>
+      <g stroke="#83d4ce" stroke-width="3" marker-end="url(#arrow-radial)"><path d="M230 38 V112"/><path d="M230 272 V198"/><path d="M113 155 H184"/><path d="M347 155 H276"/><path d="M147 72 L194 119"/><path d="M313 72 L266 119"/><path d="M147 238 L194 191"/><path d="M313 238 L266 191"/></g>
+      <text x="230" y="22" text-anchor="middle" fill="#dff7f3" font-size="12" font-weight="700">Reservoir flow</text>
+      <text x="230" y="300" text-anchor="middle" fill="#9fc1cb" font-size="11">Flow converges radially toward the wellbore</text>
+    </svg>`,
+  });
+}
+
+function createCuttingsBedDiagram() {
+  return createStaticDiagram({
+    title: 'Cuttings bed in a high-angle well',
+    note: 'At high angle, cuttings can settle on the lower side of the hole. The bed reduces flow area, raises equivalent circulating density and increases torque and drag.',
+    kicker: 'Wellbore sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 560 230" role="img" aria-label="Cuttings bed on the lower side of a high-angle wellbore">
+      <defs><marker id="arrow-cuttings" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#80d4cf"/></marker></defs>
+      <rect x="35" y="54" width="490" height="128" rx="64" fill="#0a2230" stroke="#557783" stroke-width="3"/>
+      <path d="M86 158 Q280 140 474 158 V182 H86 Z" fill="#8d6b47" stroke="#c49b66" stroke-width="2"/>
+      <g fill="#d5b17c"><circle cx="132" cy="163" r="7"/><circle cx="174" cy="158" r="8"/><circle cx="218" cy="160" r="6"/><circle cx="263" cy="156" r="8"/><circle cx="309" cy="158" r="7"/><circle cx="356" cy="158" r="8"/><circle cx="402" cy="160" r="6"/><circle cx="447" cy="163" r="7"/></g>
+      <path d="M88 104 H430" stroke="#80d4cf" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#arrow-cuttings)"/>
+      <text x="254" y="92" text-anchor="middle" fill="#dff7f3" font-size="13" font-weight="700">Mud flow</text>
+      <text x="68" y="42" fill="#d9ebef" font-size="12">Upper side of hole</text><text x="68" y="212" fill="#e9cba2" font-size="12">Cuttings bed on lower side</text>
+      <text x="478" y="42" fill="#9fc1cb" font-size="11">High-angle wellbore</text>
+    </svg>`,
+  });
+}
+
+function createPlateShearDiagram() {
+  return createStaticDiagram({
+    title: 'Shear between moving plates',
+    note: 'The top plate drags fluid to the right while the bottom plate stays still. Fluid velocity changes across the gap, creating shear stress.',
+    kicker: 'Fluid mechanics sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 520 240" role="img" aria-label="Fluid between a moving top plate and a stationary bottom plate">
+      <defs><marker id="arrow-plate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f0c96b"/></marker></defs>
+      <rect x="58" y="48" width="404" height="14" rx="7" fill="#718890"/><text x="58" y="32" fill="#f4d78f" font-size="13" font-weight="700">Top plate moves right</text><path d="M382 55 H472" stroke="#f0c96b" stroke-width="3" marker-end="url(#arrow-plate)"/>
+      <rect x="58" y="188" width="404" height="14" rx="7" fill="#3b5663"/><text x="58" y="224" fill="#b7ced6" font-size="12">Bottom plate remains still</text>
+      <text x="260" y="121" text-anchor="middle" fill="#e5f8f4" font-size="15" font-weight="700">Fluid</text>
+      <g stroke="#82d3cb" stroke-width="2.5" marker-end="url(#arrow-plate)"><path d="M94 166 H170"/><path d="M112 140 H212"/><path d="M132 114 H250"/><path d="M152 88 H286"/></g>
+      <text x="380" y="166" fill="#9fc1cb" font-size="10">slow</text><text x="380" y="88" fill="#9fc1cb" font-size="10">fast</text>
+    </svg>`,
+  });
+}
+
+function createFlowRegimeDiagram(kind) {
+  const turbulent = kind === 'turbulent';
+  const title = turbulent ? 'Turbulent flow' : 'Laminar flow';
+  const note = turbulent
+    ? 'Turbulent flow has chaotic eddies and mixing across the flow path. It costs more pressure than laminar flow at the same rate.'
+    : 'Laminar flow moves in orderly layers. The streamlines stay parallel and slide past one another.';
+  const lines = turbulent
+    ? `<path d="M74 104 C112 78 154 130 192 104 S272 78 310 104 S392 130 446 104" fill="none"/>
+       <path d="M74 132 C118 108 150 158 194 132 S274 106 314 132 S394 158 446 132" fill="none"/>
+       <path d="M74 160 C112 134 156 186 194 160 S274 134 312 160 S394 186 446 160" fill="none"/>`
+    : `<path d="M74 104 H446"/><path d="M74 132 H446"/><path d="M74 160 H446"/>`;
+  return createStaticDiagram({
+    title,
+    note,
+    kicker: 'Flow-regime sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 520 230" role="img" aria-label="${title} between two boundaries">
+      <defs><marker id="arrow-regime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#86d5ce"/></marker></defs>
+      <text x="56" y="38" fill="#e0f7f3" font-size="13" font-weight="700">Flow direction</text><path d="M210 34 H442" stroke="#86d5ce" stroke-width="3" marker-end="url(#arrow-regime)"/>
+      <line x1="56" y1="76" x2="464" y2="76" stroke="#607d89" stroke-width="6" stroke-linecap="round"/><line x1="56" y1="188" x2="464" y2="188" stroke="#607d89" stroke-width="6" stroke-linecap="round"/>
+      <g stroke="#86d5ce" stroke-width="3" marker-end="url(#arrow-regime)">${lines}</g>
+      <text x="260" y="214" text-anchor="middle" fill="#9fc1cb" font-size="11">${turbulent ? 'Eddies and mixing across the flow path' : 'Orderly layers with parallel streamlines'}</text>
+    </svg>`,
+  });
+}
+
+function createRheologyDiagram(withYieldPoint) {
+  const title = withYieldPoint ? 'Yield-point rheology' : 'Shear stress vs shear rate';
+  const note = withYieldPoint
+    ? 'A yield-point fluid does not flow until the stress exceeds the yield point. After that, the shear-stress line rises with shear rate.'
+    : 'The slope of the shear-stress line represents viscosity. A steeper line means a more viscous fluid.';
+  const startX = withYieldPoint ? 128 : 86;
+  return createStaticDiagram({
+    title,
+    note,
+    kicker: 'Rheology sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 500 250" role="img" aria-label="${title}">
+      <defs><marker id="arrow-rheology" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f0c96b"/></marker></defs>
+      <line x1="76" y1="196" x2="440" y2="196" stroke="#8daab4" stroke-width="2"/><line x1="76" y1="196" x2="76" y2="42" stroke="#8daab4" stroke-width="2"/>
+      <text x="426" y="220" text-anchor="end" fill="#b9d2da" font-size="11">shear rate</text><text x="34" y="52" fill="#b9d2da" font-size="11">shear stress</text>
+      <path d="M${startX} 172 L400 62" stroke="#86d5ce" stroke-width="4" stroke-linecap="round"/>
+      ${withYieldPoint ? '<circle cx="128" cy="172" r="6" fill="#f0c96b"/><text x="128" y="154" text-anchor="middle" fill="#f0c96b" font-size="11" font-weight="700">yield point</text>' : ''}
+      <path d="M86 196 H420" stroke="#617f8b" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="260" y="228" text-anchor="middle" fill="#9fc1cb" font-size="11">${withYieldPoint ? 'Flow begins after the yield stress is exceeded' : 'Line slope indicates viscosity'}</text>
+    </svg>`,
+  });
+}
+
+function createAnticlineTrapDiagram() {
+  return createStaticDiagram({
+    title: 'Anticline trap',
+    note: 'The arched seal traps buoyant gas and oil at the top of the fold. Water occupies the lower part of the reservoir.',
+    kicker: 'Geology sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 540 280" role="img" aria-label="Anticline trap with seal, gas, oil and water">
+      <path d="M62 186 Q270 24 478 186" fill="none" stroke="#71818c" stroke-width="16" stroke-linecap="round"/>
+      <path d="M92 205 Q270 62 448 205 L422 236 Q270 110 118 236 Z" fill="#244651" stroke="#5b8b93" stroke-width="2"/>
+      <path d="M118 236 Q270 111 422 236 Q270 188 118 236 Z" fill="#3c88b4" opacity=".85"/>
+      <path d="M206 190 Q270 150 334 190 Q292 222 248 222 Q218 212 206 190 Z" fill="#5e9b64" opacity=".9"/>
+      <path d="M220 166 Q270 126 320 166 Q288 194 252 194 Q230 186 220 166 Z" fill="#d08b46" opacity=".9"/>
+      <text x="270" y="42" text-anchor="middle" fill="#dceef2" font-size="13" font-weight="700">Seal rock</text>
+      <text x="270" y="160" text-anchor="middle" fill="#fff0d5" font-size="12" font-weight="700">Gas</text><text x="270" y="207" text-anchor="middle" fill="#e8ffdf" font-size="12" font-weight="700">Oil</text><text x="270" y="231" text-anchor="middle" fill="#dff4ff" font-size="12" font-weight="700">Water</text>
+      <text x="70" y="262" fill="#9fc1cb" font-size="11">Reservoir</text>
+    </svg>`,
+  });
+}
+
+function createFaultTrapDiagram() {
+  return createStaticDiagram({
+    title: 'Fault trap',
+    note: 'A sealing fault can place reservoir rock against impermeable shale. Hydrocarbons accumulate where the fault and seal block upward migration.',
+    kicker: 'Geology sketch',
+    body: `<svg class="diagram-svg" viewBox="0 0 540 280" role="img" aria-label="Fault trap with reservoir sand, fault and shale seal">
+      <rect x="50" y="96" width="208" height="116" rx="8" fill="#2b5360" stroke="#63919a" stroke-width="2"/>
+      <rect x="294" y="72" width="196" height="140" rx="8" fill="#46566a" stroke="#8491a0" stroke-width="2"/>
+      <path d="M258 56 L292 226" stroke="#f0c96b" stroke-width="6" stroke-dasharray="10 7"/><path d="M274 56 L308 226" stroke="#f0c96b" stroke-width="1.5"/>
+      <path d="M72 132 Q150 108 238 132 L238 178 Q150 150 72 176 Z" fill="#d08b46" opacity=".86"/><path d="M72 176 Q150 150 238 176 V204 H72 Z" fill="#4f91ba" opacity=".82"/>
+      <text x="154" y="158" text-anchor="middle" fill="#fff0d5" font-size="12" font-weight="700">Oil and gas</text><text x="154" y="194" text-anchor="middle" fill="#dff4ff" font-size="12" font-weight="700">Water</text>
+      <text x="154" y="84" text-anchor="middle" fill="#dceef2" font-size="12" font-weight="700">Reservoir sand</text><text x="392" y="60" text-anchor="middle" fill="#dceef2" font-size="12" font-weight="700">Shale seal</text><text x="281" y="248" text-anchor="middle" fill="#f0c96b" font-size="11" font-weight="700">Sealing fault</text>
+      <text x="392" y="150" text-anchor="middle" fill="#c9d7df" font-size="11">impermeable barrier</text>
+    </svg>`,
+  });
+}
+
 function enhanceDiagrams(root) {
   for (const pre of [...root.querySelectorAll('pre')]) {
     const code = pre.querySelector('code');
@@ -369,6 +570,135 @@ function enhanceDiagrams(root) {
     if (!text) continue;
     if (/^Surface\s*\n[\s\S]*├── Crust[\s\S]*└── Core/.test(text)) {
       pre.replaceWith(createEarthExplorer());
+      continue;
+    }
+    if (text.startsWith('Top plate moves right')) {
+      pre.replaceWith(createPlateShearDiagram());
+      continue;
+    }
+    if (text.startsWith('Flow direction')) {
+      pre.replaceWith(createFlowRegimeDiagram(text.includes('~') ? 'turbulent' : 'laminar'));
+      continue;
+    }
+    if (text.startsWith('Shear stress')) {
+      pre.replaceWith(createRheologyDiagram(text.includes('Yield point')));
+      continue;
+    }
+    if (text.startsWith('Increasing water saturation')) {
+      pre.replaceWith(createFactComparison({
+        title: 'Water saturation effect',
+        note: 'As water saturation rises, the relative flow capacity for oil falls while the relative flow capacity for water rises.',
+        items: [
+          { label: 'Water saturation rises', result: 'Oil relative flow capacity decreases' },
+          { label: 'Water saturation rises', result: 'Water relative flow capacity increases' },
+        ],
+      }));
+      continue;
+    }
+    if (text.startsWith('High gamma ray')) {
+      pre.replaceWith(createFactComparison({
+        title: 'Gamma-ray interpretation',
+        note: 'Gamma ray responds mainly to naturally radioactive clay and shale. It is a lithology and shale-volume indicator, not a direct hydrocarbon measurement.',
+        items: [
+          { label: 'High gamma ray', result: 'Commonly shale or clay-rich rock' },
+          { label: 'Low gamma ray', result: 'Commonly cleaner sandstone, limestone or dolomite' },
+        ],
+      }));
+      continue;
+    }
+    if (text.startsWith('Low resistivity')) {
+      pre.replaceWith(createFactComparison({
+        title: 'Resistivity interpretation',
+        note: 'Resistivity must be interpreted with porosity, water salinity and rock texture. High resistivity can mean hydrocarbons, but it can also mean a tight rock.',
+        items: [
+          { label: 'Low resistivity', result: 'Often saline formation water' },
+          { label: 'High resistivity', result: 'Often hydrocarbons or tight rock' },
+        ],
+      }));
+      continue;
+    }
+    if (text.startsWith('Seal rock') && text.includes('/\\')) {
+      pre.replaceWith(createAnticlineTrapDiagram());
+      continue;
+    }
+    if (text.startsWith('Seal rock') && text.includes('Gas') && text.includes('Oil') && text.includes('Water')) {
+      pre.replaceWith(createFluidStack({
+        title: 'Fluid contacts in a trap',
+        note: 'Gas, oil and water segregate by density when the trap is filled. The seal prevents upward escape.',
+        layers: [
+          { label: 'Seal rock', tone: 'seal' },
+          { label: 'Gas', tone: 'gas' },
+          { label: 'Oil', tone: 'oil' },
+          { label: 'Water', tone: 'water' },
+          { label: 'Reservoir rock', tone: 'reservoir' },
+        ],
+      }));
+      continue;
+    }
+    if (text.startsWith('Reservoir sand') && text.includes('Fault')) {
+      pre.replaceWith(createFaultTrapDiagram());
+      continue;
+    }
+    if (text.startsWith('Reservoir rock') && text.includes('Rock grain')) {
+      pre.replaceWith(createPoreDiagram());
+      continue;
+    }
+    if (text.startsWith('High pressure') && text.includes('Reservoir boundary')) {
+      pre.replaceWith(createPressureMap());
+      continue;
+    }
+    if (text.startsWith('Top view') && text.includes('Reservoir flow')) {
+      pre.replaceWith(createRadialFlow());
+      continue;
+    }
+    if (text.startsWith('Seal') && text.includes('Gas cap')) {
+      pre.replaceWith(createFluidStack({
+        title: 'Gas-cap and fluid contacts',
+        note: 'Gas forms a cap above oil, and water lies below the oil zone. Contacts move as pressure changes and fluids are produced.',
+        layers: [
+          { label: 'Seal', tone: 'seal' },
+          { label: 'Gas cap', tone: 'gas' },
+          { label: 'Oil zone', tone: 'oil' },
+          { label: 'Water zone', tone: 'water' },
+        ],
+      }));
+      continue;
+    }
+    if (text.startsWith('Surface') && text.includes('Target') && text.includes('▼')) {
+      pre.replaceWith(createFlowDiagram(parsePathLabels(text), {
+        title: 'Vertical well target',
+        note: 'The planned vertical path runs from surface to the geological target.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Surface') && text.includes('Bottom of hole')) {
+      pre.replaceWith(createFlowDiagram(parsePathLabels(text), {
+        title: 'Drillstring and BHA schematic',
+        note: 'Components are ordered from surface toward the bit at the bottom of the hole.',
+      }));
+      continue;
+    }
+    if (text.startsWith('Drill pipe') && text.includes('MWD / LWD tools') && text.includes('Bottom of hole')) {
+      pre.replaceWith(createFlowDiagram(parsePathLabels(text), {
+        title: 'MWD/LWD bottomhole assembly',
+        note: 'The logging tools sit above the motor or rotary steerable system and the bit.',
+      }));
+      continue;
+    }
+    if (text.startsWith('High-angle wellbore')) {
+      pre.replaceWith(createCuttingsBedDiagram());
+      continue;
+    }
+    if (text.startsWith('Normal trend') && text.includes('Abnormal trend')) {
+      pre.replaceWith(createFactComparison({
+        title: 'Torque-and-drag trend check',
+        note: 'A rising trend is not automatically a problem, but a departure from the expected model requires investigation.',
+        kicker: 'Drilling surveillance',
+        items: [
+          { label: 'Normal trend', result: 'Torque and drag follow the expected model' },
+          { label: 'Abnormal trend', result: 'Torque or drag rises above the model; investigate hole condition, cuttings, trajectory, BHA, mud, formation and operational history' },
+        ],
+      }));
       continue;
     }
     if (text.startsWith('Mud tanks → Mud pumps')) {
