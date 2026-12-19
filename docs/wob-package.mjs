@@ -87,7 +87,7 @@ function run(){
  compareHoles(a);
  const t=a.target,jarTxt=a.stop?' (stops before '+a.stop+')':'';
  const add=(k,v)=>summary.append(el('dt',{},k),el('dd',{},v));
- add('Factored WOB estimate',fmt(a.maxWob,1)+' lbf · '+fmt(a.maxWob*0.00444822161526,2)+' kN');
+ add('Factored BHA weight budget (teaching estimate)',fmt(a.maxWob,1)+' lbf · '+fmt(a.maxWob*0.00444822161526,2)+' kN');
  add('Estimate minus target',signed(a.headroom)+' lbf');
  add('Full tally in air / buoyed',fmt(a.total.air)+' / '+fmt(a.total.buoyed)+' lbf');
  add('Buoyancy factor',fmt(a.bf,4));
@@ -122,7 +122,7 @@ function run(){
  working.append(
   line('Weight counted toward WOB = sum of the axial weights marked “Carries compression”'+jarTxt+' = '+fmt(a.governing,0)+' lbf.'),
   line('Required weight = target WOB ÷ design factor = '+fmt(t,0)+' ÷ '+fmt(a.factor,2)+' = '+fmt(a.required,0)+' lbf. This includes the selected reserve.'),
-  line('Factored WOB = design factor × counted weight = '+fmt(a.factor,2)+' × '+fmt(a.governing,0)+' = '+fmt(a.maxWob,0)+' lbf.'),
+  line('Factored BHA weight budget = design factor × counted weight = '+fmt(a.factor,2)+' × '+fmt(a.governing,0)+' = '+fmt(a.maxWob,0)+' lbf.'),
   line('Neutral point: the height above the bit where the weight below equals the target, '+(a.np?fmt(a.np.at,1)+' ft.':'not reached.')),
   line(a.np?'Neutral point = '+fmt(a.np.row.from,2)+' + ('+fmt(t)+' − '+fmt(a.np.row.cumAxialBefore,2)+') ÷ '+fmt(a.np.row.axial/a.np.row.L,3)+' = '+fmt(a.np.at,2)+' ft above bit.':'The target exceeds the axial weight of the listed string.'),
   line('Difference = '+fmt(a.maxWob,1)+' − '+fmt(t,1)+' = '+signed(a.headroom)+' lbf.')
