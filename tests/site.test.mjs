@@ -42,3 +42,12 @@ test('sitemap, robots, 404 and social image exist and agree with the registry',(
 test('3D pages preconnect to the CDN they import from',()=>{
  for(const f of ['rig3d.html','wellbore3d.html'])assert.ok(read(f).includes('rel="preconnect" href="https://cdn.jsdelivr.net"'),f);
 });
+
+test('homepage uses its own 1200x630 social card under 400 KB; other pages keep the shared one',()=>{
+ const jpg=readFileSync(new URL('../docs/og-home.jpg',import.meta.url));
+ assert.ok(jpg.length<400*1024,'size');
+ let i=2,w=0,h=0;while(i<jpg.length){if(jpg[i]!==0xff){i++;continue}const m=jpg[i+1];if(m>=0xc0&&m<=0xc3){h=jpg.readUInt16BE(i+5);w=jpg.readUInt16BE(i+7);break}i+=2+jpg.readUInt16BE(i+2)}
+ assert.deepEqual([w,h],[1200,630]);
+ assert.match(readFileSync(new URL('../docs/index.html',import.meta.url),'utf8'),/og:image" content="https:\/\/rajkumar0103\.github\.io\/opendrill\/og-home\.jpg"/);
+ assert.match(readFileSync(new URL('../docs/calculators.html',import.meta.url),'utf8'),/og-image\.png/);
+});
