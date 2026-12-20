@@ -1,6 +1,6 @@
 # OpenDrill — Open Petroleum Engineering Education
 
-Created by [Rajkumar Mandapalli](https://www.linkedin.com/in/raj-kumar-mandapalli7/).
+[OpenDrill petroleum engineering website](https://rajkumar0103.github.io/opendrill/) · An open-source project by [Rajkumar Mandapalli](https://www.linkedin.com/in/raj-kumar-mandapalli7/).
 
 An open-source educational petroleum engineering platform for students, graduates and early-career engineers. The existing dependency-free Python toolkit and browser workspaces focus on drilling engineering, with transparent formulas, explicit oilfield units and reproducible examples. The project's long-term scope now spans the full petroleum engineering lifecycle. Other disciplines will be added incrementally; see [ROADMAP.md](ROADMAP.md) for the boundary between available and planned content. The existing OpenDrill name, package and repository URLs are retained during this transition.
 
