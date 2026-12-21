@@ -24,3 +24,34 @@ export function cement({hole,casingOd,casingId,openLength,excess,shoeTrack,colla
  const annulus=capacity(hole,casingOd)*openLength*(1+excess/100),track=capacity(casingId)*shoeTrack,total=annulus+track;
  return {annulus,track,total,sacks:Math.ceil(total*5.6146/yieldFt3),displacement:capacity(casingId)*collarDepth};
 }
+
+// Step-by-step working using the visitor's own numbers. Each function validates through its calculator first.
+const n=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const g=v=>v.toLocaleString('en-US',{maximumFractionDigits:4});
+export const working={
+ kill(v){const r=killSheet(v),base=.052*v.tvd;return [
+  'Hydrostatic pressure: 0.052 × '+g(v.mw)+' × '+g(v.tvd)+' = '+n(r.hydrostatic)+' psi.',
+  'Formation pressure: '+n(r.hydrostatic)+' + '+g(v.sidpp)+' = '+n(r.formation)+' psi.',
+  'Extra mud weight: '+g(v.sidpp)+' ÷ (0.052 × '+g(v.tvd)+') = '+n(v.sidpp/base,3)+' ppg.',
+  'Kill mud weight: '+g(v.mw)+' + '+n(v.sidpp/base,3)+' = '+n(v.mw+v.sidpp/base,3)+', rounded up to '+n(r.kmw,1)+' ppg.',
+  'ICP: '+g(v.scrp)+' + '+g(v.sidpp)+' = '+n(r.icp)+' psi.',
+  'FCP: '+g(v.scrp)+' × '+n(r.kmw,1)+' ÷ '+g(v.mw)+' = '+n(r.fcp)+' psi.'];},
+ strokes(v){const r=strokes(v);return [
+  'Pump output: 0.000243 × '+g(v.liner)+'² × '+g(v.stroke)+' × '+g(v.efficiency/100)+' = '+n(r.output,4)+' bbl/stroke.',
+  'Drill string volume: '+g(v.pipeId)+'² ÷ 1029.4 × '+g(v.length)+' = '+n(r.inside,1)+' bbl.',
+  'Annular volume: ('+g(v.hole)+'² − '+g(v.pipeOd)+'²) ÷ 1029.4 × '+g(v.length)+' = '+n(r.annulus,1)+' bbl.',
+  'Surface to bit: '+n(r.inside,1)+' ÷ '+n(r.output,4)+' = '+n(r.toBit)+' strokes.',
+  'Bit to surface: '+n(r.annulus,1)+' ÷ '+n(r.output,4)+' = '+n(r.toSurface)+' strokes.'];},
+ rop(v){const r=rop(v);return ['Divide footage by on-bottom hours: '+g(v.footage)+' ÷ '+g(v.hours)+' = '+n(r,1)+' ft/h.'];},
+ spp(v){const r=spp(v);return ['Surface plus drill string: '+g(v.surface)+' + '+g(v.string)+' = '+g(v.surface+v.string)+' psi.',
+  'Add the bit: '+g(v.surface+v.string)+' + '+g(v.bit)+' = '+g(v.surface+v.string+v.bit)+' psi.',
+  'Add the annulus: '+g(v.surface+v.string+v.bit)+' + '+g(v.annulus)+' = '+n(r)+' psi.'];},
+ cement(v){const r=cement(v),bare=r.annulus/(1+v.excess/100);return [
+  'Annular volume: ('+g(v.hole)+'² − '+g(v.casingOd)+'²) ÷ 1029.4 × '+g(v.openLength)+' = '+n(bare,1)+' bbl.',
+  'Add open-hole excess: '+n(bare,1)+' × '+g(1+v.excess/100)+' = '+n(r.annulus,1)+' bbl.',
+  'Shoe track: '+g(v.casingId)+'² ÷ 1029.4 × '+g(v.shoeTrack)+' = '+n(r.track,1)+' bbl.',
+  'Total slurry: '+n(r.annulus,1)+' + '+n(r.track,1)+' = '+n(r.total,1)+' bbl.',
+  'Cubic feet: '+n(r.total,1)+' × 5.6146 = '+n(r.total*5.6146,1)+' ft³.',
+  'Sacks: '+n(r.total*5.6146,1)+' ÷ '+g(v.yieldFt3)+' = '+n(r.total*5.6146/v.yieldFt3,2)+', rounded up to '+n(r.sacks)+'.',
+  'Displacement: '+g(v.casingId)+'² ÷ 1029.4 × '+g(v.collarDepth)+' = '+n(r.displacement,1)+' bbl.'];}
+};
