@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- Well-site toolkit: added instructions, step-by-step working with the entered values, printing and downloadable PDF study notes.
 - Added the Well-site toolkit: kill sheet numbers, pump strokes, ROP, standpipe pressure and cement slurry volume.
 - Added Lesson 16, Field technical engineering.
 

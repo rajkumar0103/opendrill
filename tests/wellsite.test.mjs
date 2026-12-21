@@ -17,3 +17,9 @@ test('strokes, ROP, SPP and cement volumes',()=>{
 test('invalid inputs are rejected',()=>{
  assert.throws(()=>capacity(5,8));assert.throws(()=>rop({footage:1,hours:0}));assert.throws(()=>killSheet({mw:NaN,tvd:1,sidpp:0,scrp:1}));
 });
+test('step-by-step working ends on the calculated answers',async()=>{
+ const {working}=await import('../docs/wellsite.mjs');
+ assert.match(working.kill({mw:10,tvd:10000,sidpp:520,scrp:600}).at(-1),/= 660 psi/);
+ assert.match(working.cement({hole:12.25,casingOd:9.625,casingId:8.681,openLength:2000,excess:30,shoeTrack:80,collarDepth:8000,yieldFt3:1.18}).join(' '),/rounded up to 718\./);
+ assert.throws(()=>working.rop({footage:1,hours:0}));
+});
