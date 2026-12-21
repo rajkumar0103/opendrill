@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T02:43:27+00:00",
+  "checked": "2026-12-21T09:44:46+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,48 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Canada Says New Oil Pipeline Is Critical to National Security",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Canada-Says-New-Oil-Pipeline-Is-Critical-to-National-Security.html",
+      "published": "2026-12-21T09:30:00+00:00"
+    },
+    {
+      "title": "China’s LNG imports down 4.2 percent in November",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/chinas-lng-imports-down-4-2-percent-in-november/201918/",
+      "published": "2026-12-21T09:15:22+00:00"
+    },
+    {
+      "title": "Edison says QatarEnergy extends force majeure until early May 2027",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/middle-east/edison-says-qatarenergy-extends-force-majeure-until-early-may-2027/201903/",
+      "published": "2026-12-21T07:32:09+00:00"
+    },
+    {
+      "title": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html",
+      "published": "2026-12-21T07:30:00+00:00"
+    },
+    {
+      "title": "Oil Prices Rise as Houthis Target Saudi Refineries Again",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Houthis-Target-Saudi-Refineries-Again.html",
+      "published": "2026-12-21T05:45:00+00:00"
+    },
+    {
+      "title": "Equinor to supply two LNG cargoes to Bulgargaz",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/contracts-and-tenders/equinor-to-supply-two-lng-cargoes-to-bulgargaz/201890/",
+      "published": "2026-12-21T05:18:00+00:00"
+    },
+    {
+      "title": "PV Gas seeks fresh spot LNG cargo",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/pv-gas-seeks-fresh-spot-lng-cargo/201911/",
+      "published": "2026-12-21T05:16:56+00:00"
+    },
     {
       "title": "Oil Exports through Hormuz Have Rebounded, At A Cost",
       "source": "OilPrice.com",
