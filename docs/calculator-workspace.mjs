@@ -33,7 +33,7 @@ calculators.forEach((original,i)=>{
  });
  selectors.push(inputs);
  const button=document.createElement('button');button.type='submit';button.textContent='Calculate';form.append(button);
- const reportButton=document.createElement('button');reportButton.type='button';reportButton.textContent='Download step-by-step report';form.append(reportButton);
+ const reportButton=document.createElement('button');reportButton.type='button';reportButton.textContent='Save as PDF (step by step)';form.append(reportButton);
  const output=document.createElement('output');output.setAttribute('aria-live','polite');form.append(output);
  function render(){list.replaceChildren();try{if(inputs.some(x=>x.value.trim()===''))throw new Error('Complete all inputs.');const result=calculateDisplayed(i,inputs.map(x=>x.valueAsNumber),metric).result;output.textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(result)+' '+c.unit;output.className='';
  for(const [label,expr] of explanation(i,inputs.map(x=>x.valueAsNumber),metric,unitAwareReport)){

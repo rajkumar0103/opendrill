@@ -68,7 +68,7 @@
 <div class="wob-scroll" tabindex="0" role="region" aria-label="Section-by-section weight table"><table id="wob-table"><caption>Section-by-section weights from the bit upwards (lbf)</caption>
 <thead><tr><th scope="col">Section</th><th scope="col">Count × length</th><th scope="col">Ft above bit</th><th scope="col">In air</th><th scope="col">Buoyed</th><th scope="col">Axial</th><th scope="col">All axial weight so far</th><th scope="col">Counted axial (lbf)</th><th scope="col">Factored total (lbf)</th><th scope="col">State at target WOB</th></tr></thead><tbody></tbody></table></div>
 <details open><summary>Show the working with these numbers</summary><ol id="wob-working"></ol></details>
-<details id="wob-editor"><summary>Edit BHA from the bit upwards</summary><p>Use Move up to move a tool closer to the bit. Open the weight basis menu to enter total weight per tool. OD and ID describe the tool body. Change of package or reset replaces edits for the selected example.</p><div id="wob-rows"></div>
+<p><button type="button" id="wob-pdf">Save as PDF (step by step)</button></p><details id="wob-editor"><summary>Edit BHA from the bit upwards</summary><p>Use Move up to move a tool closer to the bit. Open the weight basis menu to enter total weight per tool. OD and ID describe the tool body. Change of package or reset replaces edits for the selected example.</p><div id="wob-rows"></div>
 <p><button type="button" id="wob-add">Add section</button> <button type="button" id="wob-reset">Reset to package defaults</button></p>
 <a href="#wob-package">Back to results ↑</a></details>
 <section id="wob-comparison"><h3>Compare hole sections</h3><p>The selected row uses your edits. Other rows show the original teaching examples at their own mud densities, vertical inclination and factor 0.85. Select a hole to load its example.</p><div class="wob-scroll" tabindex="0" role="region" aria-label="Hole section comparison"><table><thead><tr><th>Hole</th><th>Casing / liner</th><th>Mud (ppg)</th><th>Counted axial (lbf)</th><th>Factor</th><th>Factored WOB (lbf)</th><th>Target (lbf)</th><th>Difference (lbf)</th><th>Neutral point (ft)</th></tr></thead><tbody id="wob-compare"></tbody></table></div></section>
@@ -227,4 +227,15 @@ function render(){
 wb.addEventListener('input',render);wb.addEventListener('submit',e=>{e.preventDefault();render();});
 document.querySelector('#wb-add').addEventListener('click',()=>{const e=add();render();e.querySelector('input').focus();});
 document.querySelector('#wb-example').addEventListener('click',()=>{rows.replaceChildren();sample.forEach(add);for(const [k,v] of Object.entries({collars:270,heavy:300,pipe:8230}))wb.querySelector('[data-string='+k+']').value=v;render();});
-document.querySelector('#wb-example').click();</script><script type="module" src="./wob-package.mjs"></script></body></html>
+document.querySelector('#wb-example').click();</script><script type="module" src="./wob-package.mjs"></script><script type="module">
+import {downloadReport} from './report.mjs';
+const clean=n=>n.textContent.trim();
+document.getElementById('wob-pdf').addEventListener('click',()=>{
+ const form=document.getElementById('wob-form');
+ const given=['package','mud','incl','target','factor'].map(k=>{const x=form.elements[k];return [clean(x.parentElement.firstChild),x.tagName==='SELECT'?x.selectedOptions[0]?.textContent:x.value];});
+ const steps=[...document.querySelectorAll('#wob-working li')].map((li,k)=>[k+1,clean(li)]);
+ const results=[...document.querySelectorAll('#wob-summary dt')].map(dt=>[clean(dt),clean(dt.nextElementSibling)]);
+ if(!steps.length||!results.length){document.getElementById('wob-status').textContent='Complete the inputs before saving a PDF.';return;}
+ downloadReport({title:'Weight on bit from the BHA package',sections:[{title:'Your inputs',headers:['Input','Value'],rows:given},{title:'Step by step',headers:['Step','Working'],rows:steps},{title:'Results',headers:['Result','Value'],rows:results}],notes:['Static weight budget only. Drag, pressure effects, buckling, vibration and tool limits are excluded.']},'opendrill-wob-calculation');
+});
+</script></body></html>

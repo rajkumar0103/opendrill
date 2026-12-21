@@ -2,7 +2,8 @@
 
 ## 2026-12-22
 
-- Well-site toolkit: added instructions, step-by-step working with the entered values, printing and downloadable PDF study notes.
+- Calculator reports now open the print view so each step-by-step calculation can be saved as PDF. Removed the fixed study-notes PDF.
+- Well-site toolkit: added instructions, step-by-step working with the entered values, and printing.
 - Added the Well-site toolkit: kill sheet numbers, pump strokes, ROP, standpipe pressure and cement slurry volume.
 - Added Lesson 16, Field technical engineering.
 

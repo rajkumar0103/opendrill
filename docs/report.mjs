@@ -11,12 +11,24 @@ export function makeReport({title,sections,notes=[],generatedAt=new Date().toISO
  if(!Array.isArray(s.headers)||!s.headers.length||!Array.isArray(s.rows)||s.rows.some(r=>!Array.isArray(r)||r.length!==s.headers.length))throw Error('Invalid report table.');
  return '<section><h2>'+escapeHTML(s.title)+'</h2><table><thead><tr>'+s.headers.map(x=>'<th scope="col">'+cell(x)+'</th>').join('')+'</tr></thead><tbody>'+s.rows.map(r=>'<tr>'+r.map(x=>'<td>'+cell(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></section>';
  }).join('');
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escapeHTML(title)+'</title><style> *{box-sizing:border-box}body{max-width:1100px;margin:32px auto;padding:0 22px;font:14px/1.5 system-ui,sans-serif;color:#182c39}header{border-bottom:3px solid #12626c;margin-bottom:20px}h1{font-size:24px;margin:8px 0}h2{font-size:16px;margin:20px 0 8px}.warning{border:1px solid #a66d1c;padding:10px;background:#fff7e6}table{border-collapse:collapse;width:100%;table-layout:auto}th,td{border:1px solid #ccd6dc;text-align:left;padding:6px;overflow-wrap:anywhere}th{background:#e6f2f2}footer{margin-top:24px;border-top:1px solid #ccd6dc;padding-top:10px}section{margin-bottom:20px} td:last-child{font-variant-numeric:tabular-nums} th{color:#16465c} section:nth-of-type(even) tbody tr:nth-child(even){background:#f4f7f9} @page{margin:14mm;size:auto} @media print{body{margin:0;padding:0;max-width:none;font-size:9pt}thead{display:table-header-group}tr{break-inside:avoid}h2{break-after:avoid}th,.warning{print-color-adjust:exact;-webkit-print-color-adjust:exact}} </style></head><body><header><strong>OpenDrill | Educational engineering report</strong><h1>'+escapeHTML(title)+'</h1><p>Version '+REPORT_VERSION+' · Generated UTC: '+escapeHTML(generatedAt)+'</p></header><p class="warning">'+escapeHTML(DISCLAIMER)+'</p>'+content+'<section><h2>Assumptions and limitations</h2><ul>'+notes.map(n=>'<li>'+escapeHTML(n)+'</li>').join('')+'</ul></section><footer>MIT licensed · AI-assisted prototype · Source: https://github.com/rajkumar0103/opendrill · Use your browser Print command to print or save as PDF.</footer></body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+escapeHTML(title)+'</title><style> *{box-sizing:border-box}body{max-width:1100px;margin:32px auto;padding:0 22px;font:14px/1.5 system-ui,sans-serif;color:#182c39}header{border-bottom:3px solid #12626c;margin-bottom:20px}h1{font-size:24px;margin:8px 0}h2{font-size:16px;margin:20px 0 8px}.warning{border:1px solid #a66d1c;padding:10px;background:#fff7e6}table{border-collapse:collapse;width:100%;table-layout:auto}th,td{border:1px solid #ccd6dc;text-align:left;padding:6px;overflow-wrap:anywhere}th{background:#e6f2f2}footer{margin-top:24px;border-top:1px solid #ccd6dc;padding-top:10px}section{margin-bottom:20px} td:last-child{font-variant-numeric:tabular-nums} th{color:#16465c;white-space:nowrap} section:nth-of-type(even) tbody tr:nth-child(even){background:#f4f7f9} @page{margin:14mm;size:auto} @media print{body{margin:0;padding:0;max-width:none;font-size:9pt}thead{display:table-header-group}tr{break-inside:avoid}h2{break-after:avoid}th,.warning{print-color-adjust:exact;-webkit-print-color-adjust:exact}} </style></head><body><header><strong>OpenDrill | Educational engineering report</strong><h1>'+escapeHTML(title)+'</h1><p>Version '+REPORT_VERSION+' · Generated UTC: '+escapeHTML(generatedAt)+'</p></header><p class="warning">'+escapeHTML(DISCLAIMER)+'</p>'+content+'<section><h2>Assumptions and limitations</h2><ul>'+notes.map(n=>'<li>'+escapeHTML(n)+'</li>').join('')+'</ul></section><footer>MIT licensed · AI-assisted prototype · Source: https://github.com/rajkumar0103/opendrill · Use your browser Print command to print or save as PDF.</footer></body></html>';
 }
+// Opens the browser print dialog for the report, where the visitor chooses "Save as PDF".
 export function downloadReport(report,filename){
- const html=makeReport(report);
- const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const frame=document.createElement('iframe'),previous=document.title;
+ frame.title='Printable report';
+ frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+ frame.onload=()=>{
+  const view=frame.contentWindow;
+  // Browsers suggest the document title as the PDF file name.
+  document.title=String(filename||'opendrill-report').replace(/\.html$/,'');
+  view.addEventListener('afterprint',()=>{document.title=previous;frame.remove();},{once:true});
+  view.focus();view.print();
+  setTimeout(()=>{document.title=previous;},1000);
+ };
+ frame.srcdoc=makeReport(report);
+ document.querySelectorAll('iframe[title="Printable report"]').forEach(f=>f.remove());
+ document.body.append(frame);
 }
 export function calculationReport(c,values,result){
  const i=calculators.indexOf(c);
