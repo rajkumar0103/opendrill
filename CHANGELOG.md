@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+- Added the Well-site toolkit: kill sheet numbers, pump strokes, ROP, standpipe pressure and cement slurry volume.
+- Added Lesson 16, Field technical engineering.
+
 ## 2026-12-19 — Foundation lessons page
 
 - Added `docs/lessons.html`, a course hub linking every foundation lesson and workbook, and added it to the main navigation, sitemap and site search.

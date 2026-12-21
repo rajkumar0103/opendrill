@@ -34,6 +34,7 @@ They are educational notes for students, graduates and early-career engineers. T
 - [Lesson 12X — Directional-drilling calculations and trajectory scenarios](12x-directional-drilling-workbook.md)
 - [Lesson 13 — Drilling problems and troubleshooting](13-drilling-problems.md)
 - [Lesson 13X — Drilling problems calculations and field scenarios](13x-drilling-problems-workbook.md)
+- [Lesson 16 — Field technical engineering](16-field-technical-engineering.md)
 
 ### Reservoir, testing and economics
 
