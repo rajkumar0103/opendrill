@@ -4,6 +4,12 @@
 
 - The Academy now opens in a compact reading view: chapter sections start folded and the chapter you jump to or link to opens automatically. A button switches to the full view; the choice is remembered in the browser.
 
+## 2026-12-22 — Example well construction
+
+- Added a Well construction page: a 5,000 m vertical example well drawn to a depth-scaled schematic with 30, 20, 13-3/8 and 9-5/8 in casing, a 7 in liner, a 4-1/2 in reservoir liner and a tapered tubing completion.
+- Each hole section shows its casing and cement, a BHA built bottom to top with connection mating and automatic crossovers, the BOP or diverter stack with wellhead sections, downhole tools, and bit-versus-drift and bit-versus-BOP clearance checks. Switch between metres and feet, print, or download a CSV programme.
+- Educational example with illustrative depths, weights and grades; it is not a well design. Needs drilling-engineer review.
+
 ## 2026-12-22
 
 - Rebuilt the 3D virtual rig: detailed rig equipment, a cutaway of the well with casing, cement and BHA, camera views, labels and a six-step construction sequence.
