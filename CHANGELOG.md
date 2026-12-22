@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — Academy reading view
+
+- The Academy now opens in a compact reading view: chapter sections start folded and the chapter you jump to or link to opens automatically. A button switches to the full view; the choice is remembered in the browser.
+
 ## 2026-12-22
 
 - Rebuilt the 3D virtual rig: detailed rig equipment, a cutaway of the well with casing, cement and BHA, camera views, labels and a six-step construction sequence.
