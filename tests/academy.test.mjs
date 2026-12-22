@@ -6,7 +6,19 @@ test('survey trace handles vertical and azimuth wrap',()=>{for(const r of [[[0,0
 test('academy offers a compact reading view that keeps the opened chapter readable',()=>{
  const html=readFileSync(new URL('../docs/learn.html',import.meta.url),'utf8');
  assert.match(html,/<button id="academy-compact" type="button" aria-pressed="true">/);
- assert.match(html,/opendrill-academy-compact/);
- assert.match(html,/openChapter\(jump\.value\)/,'jumping to a chapter opens its sections');
- assert.match(html,/addEventListener\('hashchange'/);
+ const reader=readFileSync(new URL('../docs/reader.mjs',import.meta.url),'utf8');
+ assert.ok(html.includes('reader.mjs'));
+ assert.ok(reader.includes('jump.onchange'));
+ assert.ok(reader.includes("addEventListener('hashchange'"));
+});
+import {lessons} from '../docs/lessons-data.mjs';
+import {order,adjacent,urlFor,stages} from '../docs/sequence.mjs';
+test('one lifecycle route covers every existing lesson and chapter once in both directions',()=>{
+ assert.equal(stages.length,11);
+ assert.equal(order.length,31+lessons.length);
+ assert.deepEqual(new Set(order),new Set([...lessons.map(l=>l.id),...Array.from({length:31},(_,i)=>i+1)]));
+ for(let i=1;i<order.length;i++){
+  assert.equal(adjacent(order[i-1],1),urlFor(order[i]));
+  assert.equal(adjacent(order[i],-1),urlFor(order[i-1]));
+ }
 });

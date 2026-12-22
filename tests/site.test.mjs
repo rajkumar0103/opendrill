@@ -22,15 +22,15 @@ test('sync fails loudly when markers are missing and nav lists every page',()=>{
  assert.throws(()=>sync('<html></html>',synced[0]),/missing/);
  const nav=top(synced[0]);for(const p of pages)assert.ok(nav.includes('href="'+p.href+'"'),p.href);
 });
-test('homepage is owner-designed and excluded from generated chrome',()=>{
- assert.ok(pages.find(p=>p.file==='index.html').custom);assert.ok(!synced.some(p=>p.file==='index.html'));
+test('custom home retains its design with generated navigation',()=>{
+ assert.ok(pages.find(p=>p.file==='index.html').custom);assert.ok(synced.some(p=>p.file==='index.html'));
 });
 test('generated pages carry canonical, social and theme metadata',()=>{
  for(const p of synced){const s=read(p.file);
-  const url='https://rajkumar0103.github.io/opendrill/'+p.file;
+  const url='https://rajkumar0103.github.io/opendrill/'+(p.file==='index.html'?'':p.file);
   assert.ok(s.includes('<link rel="canonical" href="'+url+'">'),p.file+' canonical');
   for(const k of ['og:title','og:description','og:url','og:image','twitter:card','theme-color'])assert.ok(s.includes(k),p.file+' '+k);
-  assert.ok(s.includes('aria-label="Site sidebar"'),p.file+' sidebar label');}
+  assert.ok(s.includes('aria-label="Main navigation"'),p.file+' navigation label');}
 });
 test('sitemap, robots, 404 and social image exist and agree with the registry',()=>{
  const sm=read('sitemap.xml');for(const p of pages.filter(x=>x.file))assert.ok(sm.includes('<loc>https://rajkumar0103.github.io/opendrill/'+(p.file==='index.html'?'':p.file)+'</loc>'),p.file);
@@ -39,8 +39,8 @@ test('sitemap, robots, 404 and social image exist and agree with the registry',(
  const png=readFileSync(new URL('../docs/og-image.png',import.meta.url));
  assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);assert.ok(png.length<400000,'og image size');
 });
-test('3D pages preconnect to the CDN they import from',()=>{
- for(const f of ['rig3d.html','wellbore3d.html'])assert.ok(read(f).includes('rel="preconnect" href="https://cdn.jsdelivr.net"'),f);
+test('3D pages use locally pinned dependencies',()=>{
+ for(const f of ['rig3d.html','wellbore3d.html'])assert.ok(read(f).includes('./vendor/RoomEnvironment.mjs'),f);
 });
 
 test('homepage uses its own 1200x630 social card under 400 KB; other pages keep the shared one',()=>{
@@ -52,16 +52,14 @@ test('homepage uses its own 1200x630 social card under 400 KB; other pages keep 
  assert.match(readFileSync(new URL('../docs/calculators.html',import.meta.url),'utf8'),/og-image\.png/);
 });
 
-test('every page carries the grouped site map and the homepage is organised into labelled zones',()=>{
- const pages=readdirSync(new URL('../docs/',import.meta.url)).filter(f=>f.endsWith('.html'));
- for(const f of pages){
-  const h=readFileSync(new URL('../docs/'+f,import.meta.url),'utf8');
-  if(!h.includes('class="od-foot"'))continue;
-  assert.ok(h.includes('aria-label="Site map"'),f+' footer site map');
-  for(const g of ['Learn','Calculate and analyse','Explore in 3D','Reference and project'])assert.ok(h.includes('>'+g+'</strong>'),f+' '+g);
+test('every page uses the same destinations and no overflow menu',()=>{
+ for(const p of pages){
+  const html=read(p.file);
+  assert.ok(html.includes('aria-label="Site map"'),p.file);
+  assert.ok(!html.includes('<summary>More</summary>'));
+  for(const group of ['Academy','Engineering tools','Simulation lab','Career centre','Library','About']){
+   assert.ok(html.includes('<summary>'+group+'</summary>'),p.file+' '+group);
+  }
+  for(const other of pages)assert.ok(html.includes('href="'+other.href+'"'),p.file+' '+other.href);
  }
- const home=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
- for(const z of ['learn','practise','tools','reference','industry']){assert.ok(home.includes('id="zone-'+z+'"'),z);assert.ok(home.includes('href="#zone-'+z+'"'),'jump '+z)}
- assert.ok(home.includes('id="zone-nav"')&&home.includes('./zones.mjs'));
- assert.equal((home.match(/id="calculators"/g)||[]).length,1);
 });

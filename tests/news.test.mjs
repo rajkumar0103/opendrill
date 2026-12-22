@@ -17,8 +17,8 @@ test('news topic and publisher filters work together',()=>{
  assert.ok(!matches(item,'Gas & LNG',''));
  assert.ok(!matches(item,'Middle East','LNG Prime'));
 });
-test('home and lab include the same working news panel',()=>{
- for(const file of ['index','forecast']){
+test('dedicated industry page includes the working news panel',()=>{
+ for(const file of ['industry']){
  const html=readFileSync(new URL('../docs/'+file+'.html',import.meta.url),'utf8');
  assert.ok(html.includes(newsPanel));assert.ok(html.includes('./news.css'));
  assert.equal(html.split('id="industry-news"').length,2);

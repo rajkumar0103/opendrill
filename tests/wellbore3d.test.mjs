@@ -38,5 +38,5 @@ test('formations tile the depth range and DLS colour scale clamps',()=>{
 });
 test('page pins Three.js, keeps fallback and educational notice',()=>{
  const page=readFileSync(new URL('../docs/wellbore3d.html',import.meta.url),'utf8');
- assert.match(page,/three@\d+\.\d+\.\d+/);assert.match(page,/id="well-fallback"/);assert.match(page,/Educational only/);assert.match(page,/radii are exaggerated/);
+ assert.ok(page.includes('./vendor/three.mjs'));assert.match(page,/id="well-fallback"/);assert.match(page,/Educational only/);assert.match(page,/radii are exaggerated/);
 });

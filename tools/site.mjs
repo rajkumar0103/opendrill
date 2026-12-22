@@ -21,13 +21,17 @@ const I={
  well:'<path d="M8 2v8c0 6 4 6 8 12M11 2v8c0 4 2 5 5 9"/>'
 };
 export const pages=[
+ {file:'academy.html',href:'./academy.html',nav:'Learning roadmap',title:'Petroleum engineering learning roadmap | OpenDrill',description:'Follow eight stages of the petroleum lifecycle with foundation lessons, drilling chapters, visual labs and applied exercises.'},
+ {file:'field.html',href:'./field.html',nav:'Interactive petroleum field',css:['./landing.css'],title:'Interactive petroleum field | OpenDrill',description:'Explore onshore and offshore wells in a conceptual coastal field and inspect simulated field measurements.'},
+ {file:'industry.html',href:'./industry.html',nav:'Oil and gas news',css:['./news.css'],title:'Oil and gas industry news | OpenDrill',description:'Browse oil and gas headlines by publisher and subject, with links to the original reports.'},
+ {file:'tools.html',href:'./tools.html',nav:'Tool directory',title:'Engineering tools | OpenDrill',description:'Choose an engineering calculator, analyse drilling performance, build a bottom hole assembly or work through a directional survey.'},
  {file:'glossary.html',href:'./glossary.html',group:'learn',nav:'Glossary',title:'Petroleum engineering glossary | OpenDrill',description:'Search petroleum engineering terms, abbreviations and definitions across the well lifecycle.'},
  {file:'subsurface.html',href:'./subsurface.html',group:'calculate',nav:'Subsurface tools',css:['./subsurface.css'],title:'Subsurface and production calculators | OpenDrill',description:'Work through 13 calculations from log interpretation to production and practise 52 technical interview question pairs.'},
  {file:'forecast.html',href:'./forecast.html',group:'learn',nav:'Reservoir lab',css:['./forecast.css','./news.css'],title:'Reservoir and production lab | OpenDrill',description:'Explore exponential decline, gas material balance, Vogel inflow and nodal analysis with interactive plots and interview cases.'},
  {file:'case.html',href:'./case.html',group:'learn',nav:'Sable well study',title:'From log to first flow | OpenDrill',description:'Use five worked examples to connect water saturation, oil volume, pressure buildup and well productivity.'},
  {file:'index.html',href:'./',group:'start',nav:'Home',icon:'home',custom:true,title:'OpenDrill | Petroleum Engineering & Drilling Calculators',description:'OpenDrill is a free, open-source petroleum engineering learning platform with drilling calculators, worked examples, a 3D rig and interview practice.'},
- {file:'lessons.html',href:'./lessons.html',group:'learn',nav:'Lessons',icon:'learn',css:['./lessons.css'],title:'Foundation lessons | OpenDrill',description:'A structured petroleum engineering course from units and geology through drilling, completions, well testing and economics.'},
- {file:'learn.html',href:'./learn.html',group:'learn',nav:'OpenDrill Academy',icon:'learn',title:'OpenDrill Academy | Drilling engineering',description:'Introductory drilling and petroleum engineering chapters with worked examples, self-checks and interactive visuals.'},
+ {file:'lessons.html',href:'./lessons.html',group:'learn',nav:'Foundation lessons',icon:'learn',css:['./lessons.css'],title:'Foundation lessons | OpenDrill',description:'A structured petroleum engineering course from units and geology through drilling, completions, well testing and economics.'},
+ {file:'learn.html',href:'./learn.html',group:'learn',nav:'Drilling chapters',icon:'learn',title:'OpenDrill Academy | Drilling engineering',description:'Introductory drilling and petroleum engineering chapters with worked examples, self-checks and interactive visuals.'},
  {file:'calculators.html',href:'./calculators.html',group:'calculate',nav:'Calculators',title:'OpenDrill | Engineering calculators',description:'Use 22 petroleum engineering calculators with field and metric units, worked examples and local reports.'},
  {file:'wellsite.html',href:'./wellsite.html',group:'calculate',nav:'Well-site toolkit',title:'OpenDrill | Well-site toolkit',description:'Work through kill mud weight, ICP, FCP, pump strokes, ROP, standpipe pressure and cement slurry volume with worked formulas.'},
  {file:'troubleshooting.html',href:'./troubleshooting.html',group:'learn',nav:'Problem scenarios',title:'OpenDrill | Drilling problem scenarios',description:'Solve fictional drilling problems: kicks, losses, stuck pipe, washouts, cementing and coring, with step-by-step solutions.'},
@@ -41,11 +45,11 @@ export const pages=[
  {file:'survey.html',href:'./survey.html',group:'calculate',nav:'Directional surveys',icon:'survey',title:'OpenDrill | Directional survey explorer',description:'Minimum-curvature survey coordinates, dogleg severity and trajectory plots.'},
  {file:'interview.html',href:'./interview.html',group:'learn',nav:'Interview centre',icon:'interview',css:['./interview.css'],title:'OpenDrill | Petroleum engineering interview centre',description:'Practise petroleum engineering interview questions across disciplines, with worked answers and self-checks.'},
  {file:'references.html',href:'./references.html',group:'learn',nav:'Manuals & references',icon:'library',css:['./references.css'],title:'OpenDrill | Petroleum engineering reference library',description:'Search curated petroleum engineering manuals, textbooks, official training syllabi, technical reports and standards by discipline and access type.'},
- {file:'rig3d.html',preconnect:true,href:'./rig3d.html',group:'explore',nav:'3D virtual rig',icon:'rig',title:'OpenDrill | 3D virtual rig',description:'Explore an interactive, physically shaded 3D drilling rig and link each system to calculators and academy chapters.'},
- {file:'wellbore3d.html',preconnect:true,href:'./wellbore3d.html',group:'explore',nav:'3D wellbore',icon:'well',title:'OpenDrill | 3D wellbore',description:'Visualise a directional survey as a 3D wellbore with casing, formations and dogleg severity colouring.'}
+ {file:'rig3d.html',href:'./rig3d.html',group:'explore',nav:'3D virtual rig',icon:'rig',title:'OpenDrill | 3D virtual rig',description:'Explore an interactive, physically shaded 3D drilling rig and link each system to calculators and academy chapters.'},
+ {file:'wellbore3d.html',href:'./wellbore3d.html',group:'explore',nav:'3D wellbore',icon:'well',title:'OpenDrill | 3D wellbore',description:'Visualise a directional survey as a 3D wellbore with casing, formations and dogleg severity colouring.'}
 ];
 export const byFile=f=>pages.find(p=>p.file===f);
-export const synced=pages.filter(p=>p.file&&!p.custom);
+export const synced=pages.filter(p=>p.file);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const icon=k=>'<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
 export function head(p){
@@ -55,26 +59,33 @@ export function head(p){
 export function links(p){return '<link rel="icon" type="image/svg+xml" href="./brand.svg"><link rel="stylesheet" href="./workspace.css">'+(p.css||[]).map(h=>'<link rel="stylesheet" href="'+h+'">').join('');}
 export function top(p){
  const link=(file,label)=>{const x=byFile(file+'.html');return '<a href="'+x.href+'"'+(p.file===x.file?' aria-current="page"':'')+'>'+esc(label||x.nav)+'</a>'};
- const main=['index','calculators','visual-lab','learn','lessons','references','interview'];
- const extra=pages.filter(x=>!main.includes(x.file.split('.')[0]));
- return '<a class="skip" href="#main">Skip to content</a><header class="mast"><a class="od-logo" href="./"><img src="./brand.svg" width="36" height="36" alt="">OpenDrill</a><nav aria-label="Main navigation">'+main.map((x,i)=>link(x,['Field atlas','Calculators','Visual lab','Academy','Lessons','Library','Interviews'][i])).join('')+'<details><summary>More</summary><div aria-label="Site sidebar">'+main.slice(3).map(x=>'<a class="mobile-link" href="./'+x+'.html">'+esc(byFile(x+'.html').nav)+'</a>').join('')+siteMap.map(g=>{const fs=g.files.filter(f=>!main.includes(f));return fs.length?'<span class="more-h">'+esc(g.label)+'</span>'+fs.map(f=>link(f)).join(''):''}).join('')+'</div></details></nav><button id="od-find" type="button" aria-label="Search OpenDrill, Control or Command K">Search <kbd>⌘ K</kbd></button></header><div class="app-content">';
+ const menu=siteMap.map(g=>{
+  if(g.files.length===1)return link(g.files[0],g.label);
+  const current=g.files.some(f=>p.file===f+'.html');
+  return '<details'+(current?' class="here"':'')+'><summary>'+esc(g.label)+'</summary><div>'+g.files.map(f=>link(f)).join('')+'</div></details>';
+ }).join('');
+ return '<a class="skip" href="#main">Skip to content</a><header class="mast"><a class="od-logo" href="./"><img src="./brand.svg" width="34" height="34" alt="">OpenDrill</a><button id="menu-toggle" aria-controls="od-nav" aria-expanded="false">Menu</button><nav id="od-nav" aria-label="Main navigation">'+menu+'</nav><button id="od-find" type="button" aria-label="Search OpenDrill, Control or Command K">Search</button><button id="mode" aria-label="Switch colour theme" type="button">☀</button></header><div class="app-content">';
 }
-// Reader-facing site map: the same groups drive the "More" menu and the footer on every page.
 export const siteMap=[
- {label:'Learn',files:['learn','lessons','glossary','case','troubleshooting','interview']},
- {label:'Calculate and analyse',files:['calculators','wellsite','subsurface','forecast','visual-lab','bha','construction','packages','ddr','survey']},
- {label:'Explore in 3D',files:['rig3d','wellbore3d']},
- {label:'Reference and project',files:['references','methodology','about']}
+ {label:'Home',files:['index']},
+ {label:'Academy',files:['academy','lessons','learn','case','construction']},
+ {label:'Engineering tools',files:['tools','calculators','wellsite','subsurface','bha','packages','ddr','survey']},
+ {label:'Simulation lab',files:['field','rig3d','wellbore3d','visual-lab','forecast']},
+ {label:'Career centre',files:['interview','troubleshooting']},
+ {label:'Library',files:['references','glossary']},
+ {label:'Industry',files:['industry']},
+ {label:'About',files:['about','methodology']}
 ];
 export function foot(){
  const col=g=>'<div><strong class="foot-h">'+esc(g.label)+'</strong>'+g.files.map(f=>{const x=byFile(f+'.html');return '<a href="'+x.href+'">'+esc(x.nav)+'</a>'}).join('')+'</div>';
- return '<footer class="od-foot"><nav class="foot-map" aria-label="Site map">'+siteMap.map(col).join('')+'</nav><div class="foot-base"><small>Educational use only</small><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></div></footer></div>';
+ return '<footer class="od-foot"><nav class="foot-map" aria-label="Site map">'+siteMap.filter(g=>g.files.length>1).map(col).join('')+'</nav><div class="foot-base"><small>Educational use only · Free and open source</small><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></div></footer></div>';
 }
-export const shell='<link rel="stylesheet" href="./control.css"><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
+export const shell='<link rel="stylesheet" href="./control.css"><link rel="stylesheet" href="./platform.css"><script src="./theme.js"></script><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
 export const regions={head:'chrome:head',links:'chrome:links',top:'chrome:top',foot:'chrome:foot'};
 export function sync(html,p){
  const put=(src,key,body)=>{const a='<!--'+regions[key]+'-->',b='<!--/'+regions[key]+'-->',i=src.indexOf(a),j=src.indexOf(b);
   if(i<0||j<i)throw Error(p.file+': missing '+a+' markers');return src.slice(0,i+a.length)+body+src.slice(j);};
+ if(p.custom)return put(put(put(html,'links',shell),'top',top(p)),'foot',foot());
  return put(put(put(put(html,'head',head(p)),'links',links(p)+shell),'top',top(p)),'foot',foot());
 }
 export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>p.file).map(p=>' <url><loc>'+SITE+(p.file==='index.html'?'':p.file)+'</loc></url>').join('\n')+'\n</urlset>\n';}

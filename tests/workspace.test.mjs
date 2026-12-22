@@ -11,7 +11,7 @@ test('all pages share navigation, branding, stylesheet and educational notices',
  assert.ok(read('brand.svg').includes('viewBox="0 0 80 80"'));
 });
 test('all existing calculator and explorer DOM hooks retained',()=>{
- const expected={index:['field-tour','field-3d-host','field-model','field-controls'],calculators:['filter','category','unit-system','count','calculators'],bha:['add','sample','clear','rows','result','diagram','report'],ddr:['sample','file','csv','analyze','report','result'],survey:['sample','file','csv','run','download','report','out']};
+ const expected={field:['field-tour','field-3d-host','field-model','field-controls'],calculators:['filter','category','unit-system','count','calculators'],bha:['add','sample','clear','rows','result','diagram','report'],ddr:['sample','file','csv','analyze','report','result'],survey:['sample','file','csv','run','download','report','out']};
  for(const [page,ids] of Object.entries(expected)){const s=read(page+'.html');for(const id of ids)assert.equal((s.match(new RegExp('id="'+id+'"','g'))||[]).length,1,page+': '+id);}
 });
 test('inline modules parse and relative imports exist',()=>{

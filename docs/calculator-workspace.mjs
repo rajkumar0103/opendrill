@@ -22,6 +22,17 @@ calculators.forEach((original,i)=>{
  const [problem,where,derive,checkText,mistake,prompt,answer]=guide[i];
  const intro=document.createElement('div');intro.className='lesson-intro';
  intro.innerHTML='<strong>'+problem+'</strong><p>'+where+'</p><details><summary>Derive the formula</summary><p>'+derive+'</p><code>'+original.formula+'</code></details>';card.append(intro);
+ const equation=document.createElement('div');
+ equation.setAttribute('aria-label','Field-unit equation');
+ if(window.katex){
+  const tex=i===0?'P_h = 0.052 \\times MW \\times TVD':'\\text{'+original.formula+'}';
+  window.katex.render(tex,equation,{output:'mathml',throwOnError:false,strict:false});
+ }else equation.textContent=original.formula;
+ intro.append(equation);
+ const diagram=document.createElement('a');
+ diagram.href=i===0?'./visual-lab.html#hydrostatic':i===2?'./visual-lab.html#annular':'./construction.html';
+ diagram.textContent=i===0||i===2?'Open interactive diagram ↗':'View well construction ↗';
+ intro.append(diagram);
  const working=document.createElement('details');working.open=true;working.className='working';
  working.innerHTML='<summary>Live solution</summary><ol></ol>';
  const list=working.querySelector('ol');
@@ -33,7 +44,7 @@ calculators.forEach((original,i)=>{
  });
  selectors.push(inputs);
  const button=document.createElement('button');button.type='submit';button.textContent='Calculate';form.append(button);
- const reportButton=document.createElement('button');reportButton.type='button';reportButton.textContent='Save as PDF (step by step)';form.append(reportButton);
+ const reportButton=document.createElement('button');reportButton.type='button';reportButton.textContent='Download worked example (HTML)';form.append(reportButton);
  const output=document.createElement('output');output.setAttribute('aria-live','polite');form.append(output);
  function render(){list.replaceChildren();try{if(inputs.some(x=>x.value.trim()===''))throw new Error('Complete all inputs.');const result=calculateDisplayed(i,inputs.map(x=>x.valueAsNumber),metric).result;output.textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(result)+' '+c.unit;output.className='';
  for(const [label,expr] of explanation(i,inputs.map(x=>x.valueAsNumber),metric,unitAwareReport)){

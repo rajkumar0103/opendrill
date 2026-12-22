@@ -1,6 +1,31 @@
 const $=s=>document.querySelector(s);
-const menu=$('.mast details'),button=$('#od-find');
-document.addEventListener('click',e=>{if(menu&&!menu.contains(e.target))menu.open=false});
+const button=$('#od-find'), nav=$('#od-nav'),toggle=$('#menu-toggle'),mode=$('#mode');
+const menus=[...nav.querySelectorAll('details')];
+function closeNav(){
+ menus.forEach(m=>m.open=false);
+ toggle.setAttribute('aria-expanded','false');
+}
+toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+nav.addEventListener('click',e=>{
+ const target=e.target.closest('details');
+ menus.forEach(m=>{if(m!==target)m.open=false});
+ if(e.target.closest('a'))closeNav();
+});
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))closeNav()});
+document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&e.target!==toggle)closeNav()});
+function updateMode(){
+ const light=document.documentElement.dataset.theme==='light';
+ mode.textContent=light?'☾':'☀';
+ mode.title='Switch to '+(light?'dark':'light')+' mode';
+ mode.setAttribute('aria-label',mode.title);
+}
+mode.onclick=()=>{
+ const value=document.documentElement.dataset.theme==='light'?'dark':'light';
+ document.documentElement.dataset.theme=value;
+ try{localStorage.setItem('od-theme',value)}catch{}
+ updateMode();
+};
+updateMode();
 const dialog=document.createElement('dialog');
 dialog.className='finder';dialog.setAttribute('aria-label','Search OpenDrill');
 dialog.innerHTML='<form method="dialog"><label for="query-od">Search chapters, calculators and references</label><button value="close">Close</button></form><input type="search" id="query-od" placeholder="Try directional surveys or offshore" autocomplete="off"><div role="status"></div><div class="matches"></div>';
@@ -21,7 +46,11 @@ async function open(){
 input.addEventListener('input',render);button.addEventListener('click',open);
 document.addEventListener('keydown',e=>{
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}
- if(e.key==='Escape'&&menu)menu.open=false;
+ if(e.key==='Escape'&&!dialog.open){
+  const active=menus.find(m=>m.open);
+  if(active){active.open=false;active.querySelector('summary').focus()}
+  else if(toggle.getAttribute('aria-expanded')==='true'){closeNav();toggle.focus()}
+ }
  if(!dialog.open)return;
  if(e.key==='Enter'&&document.activeElement===input){e.preventDefault();list.firstElementChild?.click()}
  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const active=document.activeElement;
@@ -41,18 +70,4 @@ function locate(){
  node.scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',locate);window.addEventListener('load',locate);
-function path(){
- if(!$('#path-links'))return;
- const steps=[[1,'Foundations'],[2,'Geology'],[6,'Safety'],[4,'Rig systems'],[8,'BHA'],[10,'Fluids'],[16,'Surveys'],[28,'Planning']];
- let studied=[];try{const s=JSON.parse(localStorage.getItem('opendrill-academy-v1')||'[]');if(Array.isArray(s))studied=s}catch{}
- let count=0,next='';const host=$('#path-links');host.replaceChildren();
- for(const [id,title] of steps){
-  const a=document.createElement('a');a.href='./learn.html#chapter-'+id;const done=studied.includes('chapter-'+id);
-  if(done)count++;else if(!next)next=a.href;
-  a.textContent=(done?'✓ ':'')+title;a.classList.toggle('studied',done);host.append(a);
- }
- $('#path-summary').textContent=count===8?'All 8 steps reviewed · self-study complete':count+' of 8 studied. Mark chapters studied in the academy to save your progress.';
- $('#resume').href=next||'./learn.html#chapter-1';$('#resume').textContent=count===8?'Review path':count?'Resume learning →':'Start learning →';
-}
-path();window.addEventListener('pageshow',path);window.addEventListener('storage',path);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});

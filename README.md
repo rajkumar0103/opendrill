@@ -1,5 +1,13 @@
 # OpenDrill — Open Petroleum Engineering Education
 
+## Learning and tools
+
+Start at the [Academy](https://rajkumar0103.github.io/opendrill/academy.html) or [choose an engineering workspace](https://rajkumar0103.github.io/opendrill/tools.html). The lifecycle route in `docs/sequence.mjs` links existing lesson and chapter IDs. Preserve those identifiers so saved progress and incoming links continue to work. Surface facilities currently points to further reading. The optional discipline reviews are separate from study completion.
+
+The shared navigation and footer come from `tools/site.mjs`. Run `node tools/sync-site.mjs` after editing them. The homepage keeps its original coastal illustration. The interactive model and synthetic telemetry are on the field page. News has moved to `industry.html`.
+
+Local dependencies include Inter Latin variable (Fontsource 5.3.2, OFL), KaTeX 0.16.22 (MathML output, MIT) and Three.js with RoomEnvironment and OrbitControls (r160, MIT). See the licenses in `docs/vendor`.
+
 [OpenDrill petroleum engineering website](https://rajkumar0103.github.io/opendrill/) · An open-source project by [Rajkumar Mandapalli](https://www.linkedin.com/in/raj-kumar-mandapalli7/).
 
 An open-source educational petroleum engineering platform for students, graduates and early-career engineers. The existing dependency-free Python toolkit and browser workspaces focus on drilling engineering, with transparent formulas, explicit oilfield units and reproducible examples. The project's long-term scope now spans the full petroleum engineering lifecycle. Other disciplines will be added incrementally; see [ROADMAP.md](ROADMAP.md) for the boundary between available and planned content. The existing OpenDrill name, package and repository URLs are retained during this transition.
@@ -8,9 +16,9 @@ An open-source educational petroleum engineering platform for students, graduate
 
 ## Field atlas and calculator workspace
 
-[Open the field atlas](https://rajkumar0103.github.io/opendrill/) or [open the calculator workspace](https://rajkumar0103.github.io/opendrill/calculators.html). The homepage uses local Three.js r160 and OrbitControls (MIT, see docs/vendor/LICENSE.txt). It includes a procedural cutaway, shoreline water, instanced structures, optional motion, desktop scroll descent, and projected well paths. A lower detail scene is used on narrow screens and lower core counts. Data saver defaults to the illustration. The animation is illustrative and is not a physical simulation.
+[Open the field atlas](https://rajkumar0103.github.io/opendrill/field.html) or [open the calculator workspace](https://rajkumar0103.github.io/opendrill/calculators.html). The field page uses local Three.js r160 and OrbitControls (MIT, see docs/vendor/LICENSE.txt). It includes a procedural cutaway, shoreline water, instanced structures, optional motion, desktop scroll descent, and projected well paths. A lower detail scene is used on narrow screens and lower core counts. Data saver defaults to the illustration. The animation is illustrative and is not a physical simulation.
 
-The calculator and visual lab pages can be revisited offline once the service worker has finished caching them on HTTPS. The rest of the site needs a connection. Ctrl or Command + K searches the local title and category index. Review [Methodology](https://rajkumar0103.github.io/opendrill/methodology.html) for the difference between conversion factor checks and regression checks. After changing shared navigation, run `node tools/sync-site.mjs` and update the two custom pages. Keep docs/find.json and the static calculator examples aligned with content changes.
+The calculator and visual lab pages can be revisited offline once the service worker has finished caching them on HTTPS. The rest of the site needs a connection. Ctrl or Command + K searches the local title and category index. Review [Methodology](https://rajkumar0103.github.io/opendrill/methodology.html) for the difference between conversion factor checks and regression checks. After changing shared navigation, run `node tools/sync-site.mjs`. Keep docs/find.json and the static calculator examples aligned with content changes.
 
 ## Get started
 
@@ -26,7 +34,7 @@ The homepage features an original AI-generated conceptual land-to-offshore cutaw
 
 ## Immersive field workspace
 
-The homepage now offers an original procedural **WebGL coastal field model** using a locally bundled Three.js build, with orbit, zoom, reset, full-screen, selectable hotspots, animated water and a six-stage illustrative well lifecycle. The 2D cutaway remains available for data saver and unavailable WebGL. Reduced motion stops camera drift and animated effects. Animation suspends in hidden tabs and offscreen. The interactive learning roadmap links existing material, identifies planned workspaces and records locally reviewed topics (not competence or accreditation). Shared controls and navigation connect the learning pages and tools. A small synthetic telemetry panel illustrates relative drilling and production trends with a scenario selector and pause control; it is not a live data feed. No operational digital twin, VR or AI services are implied.
+The field page offers an original procedural **WebGL coastal field model** using a locally bundled Three.js build, with orbit, zoom, reset, full-screen, selectable hotspots, animated water and a six-stage illustrative well lifecycle. The 2D cutaway remains available for data saver and unavailable WebGL. Reduced motion stops camera drift and animated effects. Animation suspends in hidden tabs and offscreen. The interactive learning roadmap links existing material, identifies planned workspaces and records locally reviewed topics (not competence or accreditation). Shared controls and navigation connect the learning pages and tools. A small synthetic telemetry panel illustrates relative drilling and production trends with a scenario selector and pause control; it is not a live data feed. No operational digital twin, VR or AI services are implied.
 
 ## Visual engineering laboratory
 
@@ -60,7 +68,7 @@ All examples are fictional. No physical flow simulation, well-control decision s
 
 ## Site structure
 
-The site is static HTML in `docs/`. Shared page chrome (head metadata, grouped navigation, top bar and footer) for every page except the hand-designed homepage is generated from `tools/site.mjs`: edit it, then run `node tools/sync-site.mjs` to update the pages (`--check` verifies; the tests run this check). To add a page, add it to the registry in `tools/site.mjs`, give it the four `chrome` marker regions and run the sync.
+The site is static HTML in `docs/`. Shared page chrome (head metadata, grouped navigation, top bar and footer) for every page (the homepage and visual lab keep their own head metadata) is generated from `tools/site.mjs`: edit it, then run `node tools/sync-site.mjs` to update the pages (`--check` verifies; the tests run this check). To add a page, add it to the registry in `tools/site.mjs`, give it the four `chrome` marker regions and run the sync.
 
 ## Learning workspace
 
@@ -97,7 +105,7 @@ Each calculator, BHA builder, DDR dashboard and survey explorer now includes a *
 
 ## Calculator unit switching (v0.9.0)
 
-The calculator homepage supports oilfield and metric (SI-derived practical units) input and output. The same original oilfield formulas are evaluated after conversion; the displayed result is then converted. The pressure and density conversion tools retain their original input and output units; nozzle size remains an integer designation in 32nds of an inch; angles, percentages and time units are unchanged. The BHA, DDR and directional survey modules still use oilfield units and their existing CSV schemas. Printable calculator reports include entered inputs, original formula units and the metric result when applicable. Python users can call `convert_unit(10000, 'ft')` to receive `(3048.0, 'm')`; pass `to_metric=False` with the same oilfield unit key for the inverse. Factors use international foot/inch, US gallon, pound-force and mechanical horsepower definitions. Unit conversion does not remove approximation in the original formulas.
+The calculator workspace supports oilfield and metric (SI-derived practical units) input and output. The same original oilfield formulas are evaluated after conversion; the displayed result is then converted. The pressure and density conversion tools retain their original input and output units; nozzle size remains an integer designation in 32nds of an inch; angles, percentages and time units are unchanged. The BHA, DDR and directional survey modules still use oilfield units and their existing CSV schemas. Printable calculator reports include entered inputs, original formula units and the metric result when applicable. Python users can call `convert_unit(10000, 'ft')` to receive `(3048.0, 'm')`; pass `to_metric=False` with the same oilfield unit key for the inverse. Factors use international foot/inch, US gallon, pound-force and mechanical horsepower definitions. Unit conversion does not remove approximation in the original formulas.
 
 ## Worked calculation reports
 

@@ -39,5 +39,5 @@ test('public PDF download actions and offshore sections are correctly classified
  assert.ok(offshorePDFs.every(r=>r.access==='Public PDF'));
  assert.ok(page.includes('id="offshore-books"')&&page.includes('id="offshore-pdfs"'));
  assert.ok(page.includes('?pdf=1#ref-count')&&page.includes('?view=offshore-books#offshore-books'));
- assert.ok(read('index.html').includes('?view=offshore-books#offshore-books'));
+ assert.ok(read('field.html').includes('?view=offshore-books#offshore-books'));
 });

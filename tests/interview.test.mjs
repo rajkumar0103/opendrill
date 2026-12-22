@@ -24,7 +24,7 @@ test('interview bank has six questions per topic and stable unique identifiers',
   for (const id of ['qa-search','qa-topic','qa-level','qa-status','qa-random','qa-progress','qa-meter','qa-reset','qa-collapse','qa-count']) {
     assert.ok(s.includes('id="'+id+'"'),id);
   }
-  assert.ok(read('index.html').includes('96 model interview questions'));
+  assert.ok(read('interview.html').includes('96 original practice questions'));
   assert.ok(read('learn.html').includes('./interview.html'));
   assert.match(s,/Educational use only/);
 });
