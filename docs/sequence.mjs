@@ -6,7 +6,7 @@ export const stages = [
  ['Drilling engineering','Rig systems, well design, hydraulics and the drillstring',[1,4,5,'07-drilling-engineering','07a-rig-site-deep-dive',7,8,9,'07b-drilling-calculations','07c-drilling-calculations-set-2','07d-drilling-calculations-set-3',10,11,12,13,14,15,'08-drilling-fluids-and-hydraulics','08x-drilling-fluids-workbook',16,'12-directional-drilling','12a-directional-drilling-expanded','12x-directional-drilling-workbook',17,18,'09-casing-cementing-wellhead','09x-casing-cementing-workbook',20,21,22,23,24,'13-drilling-problems','13x-drilling-problems-workbook',25,26],['rig3d','Explore the virtual rig']],
  ['Completions & well services','Completion equipment, testing and intervention',[30],['construction','Follow an example well']],
  ['Production engineering','Production methods, inflow and well performance',['11-completions-and-production'],['forecast','Compare production models']],
- ['Surface facilities','Introduction to surface equipment and processing through selected reading',[],['references','Browse technical references']],
+ ['Surface facilities','Introduction to surface equipment and processing through selected reading',[],['references#ref-046','Study oil and gas processing']],
  ['Well integrity & abandonment','Barriers and well control. See chapter 30 for abandonment.',[19,'10-well-control','10x-well-control-workbook'],['learn#chapter-30','Review the abandonment overview']],
  ['HSE','Safety and human factors',[6]],
  ['Petroleum economics','Well planning, reserves and economics',[28,'15-reserves-and-economics','15x-reserves-and-economics-workbook']],

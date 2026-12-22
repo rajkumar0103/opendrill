@@ -130,3 +130,22 @@ body p.kicker{font:650 12px/1.6 Inter;letter-spacing:.135em;color:var(--ice);tex
  .print-sheet,.print-sheet *{background:white!important;color:black!important;box-shadow:none!important}
  .print-sheet:after{content:"OpenDrill · Educational example · Check assumptions and units."}
 }
+[data-theme=light] body main :is(.lesson-toolbar,.lesson-reader-head,.lesson-hero,.lesson-meta,.lesson-content details,.lesson-content aside,.lesson-content blockquote,.lesson-list button,.lesson-list-group,.lesson-side-head,.lesson-nav button,.lesson-content section,.lesson-content li,.lesson-reader .panel,.lesson-content header,.lesson-content .calc-walkthrough,.lesson-content .formula,.lesson-content .worked-example,.lesson-content .callout,.lesson-content .lesson-math){background:var(--surface);color:var(--ink);border-color:var(--line)}
+[data-theme=light] body main .lesson-list button[aria-current]{background:#dcf6f4}
+[data-theme=light] body main .lesson-reader-head{background:#eef6fa}
+[data-theme=light] body main .lesson-nav button{border:1px solid var(--line)}
+[data-theme=light] body main .lesson-content :is(math,.katex,.katex *){color:var(--ink)}
+.lesson-reader>a[href="./academy.html"]{display:inline-block;margin:16px 20px 0}
+.lesson-reader .reader-nav{margin:16px 20px}
+@media(max-width:820px){.lesson-reader{scroll-margin-top:0}}
+/* Keep learning callouts and chart captions legible over the paper surfaces. */
+html[data-theme=light] body main :is(.academy-chapter .worked-example,.academy-chapter .knowledge,.academy-chapter .formula,.academy-chapter .visual-lesson figure,.calc-walkthrough-head,.scope,.fc-try,.fc-next,.reference-meta span,.reference-save,.term-explanation,.result-details,.lesson-toolbar,.lesson-list button,.lesson-search input,.lesson-filter select,.lesson-content .callout,.ws-card,.lesson,.math,.practice,.tool-entry,.tour-stop,.equipment,.geo-lesson,.question-card,.fc-panel .active,.fc-tabs .active,.badge,.rig-detail,.rig-list button){background:#edf4fa;color:#152338;border-color:var(--line)}
+html[data-theme=light] body main :is(.qa-kicker,.reference-kicker,.fc-sub,.fc-panel span,caption,.calc-step-name,.calc-walkthrough-title,.lesson-number,.reference-meta span,.lesson-meta span,.lesson-hero span,.metric strong,.card-index,.field-tag){color:#305779}
+html[data-theme=light] body main :is(.formula,.knowledge,.worked-example,.scope,.fc-try,.fc-next,.lesson-content,.math,.svc-card) :is(h3,p,b,code,li){color:var(--ink)}
+html[data-theme=light] body main :is(.lab-tabs a,.reference-card a,.field-lab a,.secondary,.field-action a){background:#e1f4f1;color:#075d60}
+html[data-theme=light] .landing-home .app-content main>a{color:#075d60}
+html[data-theme=light] body main .lesson-list button[aria-current=true]{background:#bde8e1}
+html[data-theme=light] body main .lesson-list button:hover{background:#d4ecea}
+body.landing-home{--ink:inherit;--muted:inherit;--line:inherit;--surface:inherit;--ice:inherit;--canvas:inherit}
+html[data-theme=light] body main :is(.page-toc a,.reference-quick a,.fc nav a.active,.picker button[aria-current=true],.picker button[aria-current=true] small,.reference-hero-info span){background:#e0f1f5;color:#0b435b}
+html[data-theme=light] body main .reference-card a.reference-download{background:#075d60;color:#fff}

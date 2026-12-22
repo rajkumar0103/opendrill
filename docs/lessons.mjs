@@ -900,6 +900,7 @@ list.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-lesson]');
   if (!button) return;
   showLesson(button.dataset.lesson);
+  document.querySelector('.lesson-reader').scrollIntoView({behavior:'instant'});
 });
 
 search.addEventListener('input', renderList);
@@ -909,7 +910,7 @@ next.addEventListener('click', () => move(1));
 window.addEventListener('hashchange', () => {
   const id = idFromHash();
   if (id && byId.has(id) && id !== activeId) showLesson(id, { updateHash: false });
-  document.querySelector('#course').scrollIntoView({behavior:'instant'});
+  document.querySelector('.lesson-reader').scrollIntoView({behavior:'instant'});
 });
 
 complete.addEventListener('change', () => {
@@ -963,7 +964,7 @@ content.addEventListener('click', (event) => {
 updateProgress();
 showLesson(idFromHash() || lessons[0].id, { updateHash: false });
 
-if(idFromHash())document.querySelector('#course').scrollIntoView({behavior:'instant'});
+if(idFromHash())document.querySelector('.lesson-reader').scrollIntoView({behavior:'instant'});
 const end=document.createElement('nav');
 end.className='reader-nav';
 end.innerHTML='<a href="./academy.html">Learning roadmap</a><button type="button"></button><button type="button">Continue →</button>';
