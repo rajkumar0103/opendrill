@@ -13,3 +13,14 @@ test('example strings are valid and pass the basic checks',async()=>{
  for(const p of presets){const r=build(p);assert.ok(summarizeBha(r).totalLength>0);assert.match(advice(r)[0],/basic items/,p.name);}
  assert.match(advice([{name:'Drill collar',length:1,od:6,id:2}])[0],/bit should be/);
 });
+test('well view draws casings and every component for each hole section',async()=>{
+ const {sections,presets,build,advice}=await import('../docs/bha-tools.mjs');
+ const {wellView}=await import('../docs/well-view.mjs');
+ for(const [hole,s] of Object.entries(sections))for(const p of presets){
+  const rows=build(p,hole),svg=wellView(rows,hole,0);
+  assert.equal((svg.match(/data-i=/g)||[]).length,rows.length);
+  for(const c of s.casings)assert.ok(svg.includes(c.replace(' liner','')+' in '),hole+' '+c);
+  assert.ok(!/NaN|undefined/.test(svg),hole+' '+p.name);
+  assert.match(advice(rows,hole)[0],/basic items/);
+ }
+});
