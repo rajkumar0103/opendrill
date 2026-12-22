@@ -35,6 +35,7 @@ export const pages=[
  {file:'methodology.html',href:'./methodology.html',group:'learn',nav:'Methodology',title:'OpenDrill | Methodology and validation',description:'Inspect the formula checks, sources, software version and limits of each OpenDrill calculator.'},
  {file:'about.html',href:'./about.html',group:'learn',nav:'About',title:'OpenDrill | About the project',description:'Meet the OpenDrill project, follow updates and find citation and contribution information.'},
  {file:'bha.html',href:'./bha.html',group:'calculate',nav:'BHA builder',icon:'bha',title:'OpenDrill | BHA geometry builder',description:'Build a bottomhole assembly sequence and inspect length, OD and ID summaries.'},
+ {file:'construction.html',href:'./construction.html',group:'calculate',nav:'Well construction',icon:'rig',title:'OpenDrill | Example well construction',description:'Follow one example land well from the 36 inch conductor to the completion: casing, BHA, BOP stack, wellhead and downhole tools for each hole section.'},
  {file:'packages.html',href:'./packages.html',group:'calculate',nav:'Equipment packages',icon:'bha',title:'OpenDrill | Drilling equipment packages by hole size',description:'Browse typical tool and equipment packages for 36, 26, 17-1/2, 12-1/4, 8-1/2 and 6 inch holes, tubular running, well control, fishing and P&A.'},
  {file:'ddr.html',href:'./ddr.html',group:'calculate',nav:'DDR & NPT',icon:'ddr',title:'OpenDrill | DDR and NPT dashboard',description:'Analyse daily drilling report activity, weighted ROP and non-productive time.'},
  {file:'survey.html',href:'./survey.html',group:'calculate',nav:'Directional surveys',icon:'survey',title:'OpenDrill | Directional survey explorer',description:'Minimum-curvature survey coordinates, dogleg severity and trajectory plots.'},
@@ -61,7 +62,7 @@ export function top(p){
 // Reader-facing site map: the same groups drive the "More" menu and the footer on every page.
 export const siteMap=[
  {label:'Learn',files:['learn','lessons','glossary','case','troubleshooting','interview']},
- {label:'Calculate and analyse',files:['calculators','wellsite','subsurface','forecast','visual-lab','bha','packages','ddr','survey']},
+ {label:'Calculate and analyse',files:['calculators','wellsite','subsurface','forecast','visual-lab','bha','construction','packages','ddr','survey']},
  {label:'Explore in 3D',files:['rig3d','wellbore3d']},
  {label:'Reference and project',files:['references','methodology','about']}
 ];
