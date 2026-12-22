@@ -1,0 +1,25 @@
+/* Homepage structure: labelled zones, sticky jump bar, calculator cards */
+.zone-nav{position:sticky;top:var(--zn-top,69px);z-index:80;display:flex;gap:6px;overflow-x:auto;margin:22px 0 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:#0b1b2bf2;backdrop-filter:blur(10px);scrollbar-width:none}
+.zone-nav::-webkit-scrollbar{display:none}
+.zone-nav a{flex:0 0 auto;padding:8px 14px;border-radius:8px;border:1px solid transparent;color:#c4d6e2;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.zone-nav a:hover{background:#19394a;color:var(--ice)}
+.zone-nav a[aria-current=true]{background:var(--ice);color:#06222a;border-color:var(--ice)}
+.zone{margin-top:64px;scroll-margin-top:max(0px,calc(var(--zn-top,69px) - 14px))}
+.zone-head{display:flex;align-items:flex-start;gap:18px;padding-bottom:18px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.zone-num{font:600 13px/1 var(--mono);letter-spacing:.1em;color:#06222a;background:var(--gold);padding:8px 10px;border-radius:8px;margin-top:5px}
+.zone-title{margin:0;font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--ink)}
+.zone-blurb{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.zone>section,.zone>.section-heading,.zone>.module-grid,.zone>.visual-lab-cta,.zone>.landing-metrics,.zone>.roadstrip{margin-top:26px}
+.zone>#goals,.zone>#industry-news{margin-top:22px}
+.calc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.calc-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.calc-card strong{color:var(--ice);font-size:1.05rem;line-height:1.35}
+.calc-card span{color:var(--muted);font-size:.93rem;line-height:1.5}
+.calc-card:hover,.calc-card:focus-visible{border-color:var(--ice);transform:translateY(-2px)}
+@media(max-width:850px){.zone{margin-top:48px}.zone-head{gap:12px}.calc-cards{grid-template-columns:1fr}.zone-nav{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.calc-card,.zone-nav a{transition:none}.calc-card:hover{transform:none}}
+/* Beat the generic header/nav rules inherited from the landing styles */
+body .zone-nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:6px;width:auto;max-width:none}
+body .zone-head{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:18px;width:auto;max-width:none;margin:0 0 6px;padding:0 0 18px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;text-align:left}
+body .zone-head>div{flex:1 1 auto;min-width:0;margin:0;padding:0;max-width:none;text-align:left}
+body .zone-head .zone-num{flex:0 0 auto}
