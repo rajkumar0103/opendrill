@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — Academy reading view
+
+- The Academy now opens in a compact reading view: chapter sections start folded and the chapter you jump to or link to opens automatically. A button switches to the full view; the choice is remembered in the browser.
+
 ## 2026-12-22 — Example well construction
 
 - Added a Well construction page: a 5,000 m vertical example well drawn to a depth-scaled schematic with 30, 20, 13-3/8 and 9-5/8 in casing, a 7 in liner, a 4-1/2 in reservoir liner and a tapered tubing completion.
