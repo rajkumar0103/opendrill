@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- Rebuilt the BHA builder with plain explanations, a picture of the string and four ready-made examples.
+
 - Added 13 fictional drilling problem scenarios with step-by-step solutions and Save as PDF.
 - Calculator reports now open the print view so each step-by-step calculation can be saved as PDF. Removed the fixed study-notes PDF.
 - Well-site toolkit: added instructions, step-by-step working with the entered values, and printing.
