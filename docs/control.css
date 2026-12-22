@@ -45,3 +45,13 @@ body .mast .od-logo{color:var(--ink)}
 .mast details div{max-height:70dvh;overflow:auto}
 .route h2,.route h3,.od-study p,.od-study summary,.lesson-intro p{color:var(--ink)}
 .od-study input[type=range]{padding:0;cursor:pointer}
+/* Grouped site map: footer on every page and headings inside the More menu */
+.od-foot{flex-direction:column;align-items:stretch;gap:22px;justify-content:flex-start;max-width:1240px}
+.foot-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px 28px;align-items:start}
+.foot-map>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.foot-h{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:0 10px 6px}
+.foot-map a{white-space:normal}
+.foot-base{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding-top:16px;border-top:1px solid var(--line)}
+.foot-base small{color:var(--muted);margin-right:8px}
+.mast details .more-h{display:block;padding:10px 12px 3px;font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.mast details .more-h:first-child{padding-top:3px}

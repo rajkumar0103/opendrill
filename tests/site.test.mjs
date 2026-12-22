@@ -51,3 +51,17 @@ test('homepage uses its own 1200x630 social card under 400 KB; other pages keep 
  assert.match(readFileSync(new URL('../docs/index.html',import.meta.url),'utf8'),/og:image" content="https:\/\/rajkumar0103\.github\.io\/opendrill\/og-home\.jpg"/);
  assert.match(readFileSync(new URL('../docs/calculators.html',import.meta.url),'utf8'),/og-image\.png/);
 });
+
+test('every page carries the grouped site map and the homepage is organised into labelled zones',()=>{
+ const pages=readdirSync(new URL('../docs/',import.meta.url)).filter(f=>f.endsWith('.html'));
+ for(const f of pages){
+  const h=readFileSync(new URL('../docs/'+f,import.meta.url),'utf8');
+  if(!h.includes('class="od-foot"'))continue;
+  assert.ok(h.includes('aria-label="Site map"'),f+' footer site map');
+  for(const g of ['Learn','Calculate and analyse','Explore in 3D','Reference and project'])assert.ok(h.includes('>'+g+'</strong>'),f+' '+g);
+ }
+ const home=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
+ for(const z of ['learn','practise','tools','reference','industry']){assert.ok(home.includes('id="zone-'+z+'"'),z);assert.ok(home.includes('href="#zone-'+z+'"'),'jump '+z)}
+ assert.ok(home.includes('id="zone-nav"')&&home.includes('./zones.mjs'));
+ assert.equal((home.match(/id="calculators"/g)||[]).length,1);
+});

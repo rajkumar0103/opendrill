@@ -53,9 +53,19 @@ export function top(p){
  const link=(file,label)=>{const x=byFile(file+'.html');return '<a href="'+x.href+'"'+(p.file===x.file?' aria-current="page"':'')+'>'+esc(label||x.nav)+'</a>'};
  const main=['index','calculators','visual-lab','learn','references','interview'];
  const extra=pages.filter(x=>!main.includes(x.file.split('.')[0]));
- return '<a class="skip" href="#main">Skip to content</a><header class="mast"><a class="od-logo" href="./"><img src="./brand.svg" width="36" height="36" alt="">OpenDrill</a><nav aria-label="Main navigation">'+main.map((x,i)=>link(x,['Field atlas','Calculators','Visual lab','Academy','Library','Interviews'][i])).join('')+'<details><summary>More</summary><div aria-label="Site sidebar">'+main.slice(3).map(x=>'<a class="mobile-link" href="./'+x+'.html">'+esc(byFile(x+'.html').nav)+'</a>').join('')+extra.map(x=>link(x.file.split('.')[0])).join('')+'</div></details></nav><button id="od-find" type="button" aria-label="Search OpenDrill, Control or Command K">Search <kbd>⌘ K</kbd></button></header><div class="app-content">';
+ return '<a class="skip" href="#main">Skip to content</a><header class="mast"><a class="od-logo" href="./"><img src="./brand.svg" width="36" height="36" alt="">OpenDrill</a><nav aria-label="Main navigation">'+main.map((x,i)=>link(x,['Field atlas','Calculators','Visual lab','Academy','Library','Interviews'][i])).join('')+'<details><summary>More</summary><div aria-label="Site sidebar">'+main.slice(3).map(x=>'<a class="mobile-link" href="./'+x+'.html">'+esc(byFile(x+'.html').nav)+'</a>').join('')+siteMap.map(g=>{const fs=g.files.filter(f=>!main.includes(f));return fs.length?'<span class="more-h">'+esc(g.label)+'</span>'+fs.map(f=>link(f)).join(''):''}).join('')+'</div></details></nav><button id="od-find" type="button" aria-label="Search OpenDrill, Control or Command K">Search <kbd>⌘ K</kbd></button></header><div class="app-content">';
 }
-export function foot(){return '<footer class="od-foot"><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></footer></div>';}
+// Reader-facing site map: the same groups drive the "More" menu and the footer on every page.
+export const siteMap=[
+ {label:'Learn',files:['learn','glossary','case','interview']},
+ {label:'Calculate and analyse',files:['calculators','subsurface','forecast','visual-lab','bha','packages','ddr','survey']},
+ {label:'Explore in 3D',files:['rig3d','wellbore3d']},
+ {label:'Reference and project',files:['references','methodology','about']}
+];
+export function foot(){
+ const col=g=>'<div><strong class="foot-h">'+esc(g.label)+'</strong>'+g.files.map(f=>{const x=byFile(f+'.html');return '<a href="'+x.href+'">'+esc(x.nav)+'</a>'}).join('')+'</div>';
+ return '<footer class="od-foot"><nav class="foot-map" aria-label="Site map">'+siteMap.map(col).join('')+'</nav><div class="foot-base"><small>Educational use only</small><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></div></footer></div>';
+}
 export const shell='<link rel="stylesheet" href="./control.css"><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
 export const regions={head:'chrome:head',links:'chrome:links',top:'chrome:top',foot:'chrome:foot'};
 export function sync(html,p){
