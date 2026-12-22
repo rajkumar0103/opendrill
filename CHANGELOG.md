@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- Rebuilt the 3D virtual rig: detailed rig equipment, a cutaway of the well with casing, cement and BHA, camera views, labels and a six-step construction sequence.
+
 - BHA builder now draws the BHA inside a well cross-section with rig, casing strings, cement and rock layers, for four hole sections.
 
 - Rebuilt the BHA builder with plain explanations, a picture of the string and four ready-made examples.

@@ -20,7 +20,7 @@ test('every equipment chapter link exists in the academy',()=>{
 });
 test('every equipment item has a scene node and the page pins Three.js',()=>{
  const scene=read('rig-scene.mjs'),page=read('rig3d.html');
- for(const e of equipment)assert.ok(new RegExp('nodes\\.'+e.id+'\\b').test(scene),'no scene node for '+e.id);
+ for(const e of equipment)assert.ok(new RegExp("(group|casing|bha)\\((\\d,)?'"+e.id+"'").test(scene),'no scene node for '+e.id);
  assert.match(page,/three@\d+\.\d+\.\d+/);
  assert.match(page,/id="rig-fallback"/);assert.match(page,/Educational only/);
 });
@@ -29,7 +29,8 @@ import {calculators} from '../docs/calculators.mjs';
 
 test('rig equipment points to relevant lessons and available calculations',()=>{
  const chapters={derrick:4,crown:4,travelling:4,topdrive:4,drawworks:4,rotary:4,
-  pipe:7,pumps:13,tanks:10,bop:19,generators:4};
+  pipe:7,pumps:13,tanks:10,bop:19,generators:4,racks:7,standpipe:10,shakers:10,degasser:10,wellhead:17,choke:19,
+  conductor:17,surfacecsg:17,intermediate:17,production:17,cement:18,openhole:11,drillstring:7,jar:23,collars:8,stabilizer:8,bit:9};
  const names=new Set(calculators.map(c=>c.name));
  for(const e of equipment){
   assert.equal(e.chapter,'chapter-'+chapters[e.id],e.id);
