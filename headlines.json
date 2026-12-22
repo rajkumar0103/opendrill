@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T07:19:54+00:00",
+  "checked": "2026-12-22T08:58:21+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -8,10 +8,28 @@
   ],
   "items": [
     {
+      "title": "RBC Challenges 2027 Oil Glut Forecasts and Warns of $120 Crude",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/RBC-Challenges-2027-Oil-Glut-Forecasts-and-Warns-of-120-Crude.html",
+      "published": "2026-12-22T07:30:00+00:00"
+    },
+    {
+      "title": "QatarEnergy pens three-year LNG supply deal with Kogas",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/qatarenergy-pens-three-year-lng-supply-deal-with-kogas/201980/",
+      "published": "2026-12-22T07:21:29+00:00"
+    },
+    {
       "title": "NextDecade’s Rio Grande LNG gets first gas",
       "source": "LNG Prime",
       "url": "https://lngprime.com/americas/nextdecades-rio-grande-lng-gets-first-gas/201974/",
       "published": "2026-12-22T07:12:08+00:00"
+    },
+    {
+      "title": "Greece’s DESFA says 98 percent of Revithoussa LNG slots booked until 2041",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/europe/greeces-desfa-says-98-percent-of-revithoussa-lng-slots-booked-until-2041/201987/",
+      "published": "2026-12-22T07:05:41+00:00"
     },
     {
       "title": "Oil Prices Slip as Saudi Crude Exports Hit an Eight-Month High",
