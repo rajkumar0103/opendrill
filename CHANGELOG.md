@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- BHA builder now draws the BHA inside a well cross-section with rig, casing strings, cement and rock layers, for four hole sections.
+
 - Rebuilt the BHA builder with plain explanations, a picture of the string and four ready-made examples.
 
 - Added 13 fictional drilling problem scenarios with step-by-step solutions and Save as PDF.
