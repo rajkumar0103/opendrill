@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T05:33:45+00:00",
+  "checked": "2026-12-22T06:10:11+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,12 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Oil Prices Slip as Saudi Crude Exports Hit an Eight-Month High",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html",
+      "published": "2026-12-22T05:50:00+00:00"
+    },
     {
       "title": "Saudi Arabia Overtakes Russia as China’s Top Oil Supplier in November",
       "source": "OilPrice.com",
