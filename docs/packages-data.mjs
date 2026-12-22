@@ -28,7 +28,7 @@ const item=(name,size,spec,qty,note='',optional=false)=>({item:name,size,spec,qt
 // ---- Hole sections --------------------------------------------------------------------------
 // One parameter row per section; the builder below turns it into a complete package so the five
 // sections stay consistent (bit pin, collar connection, crossover and handling sizes all derive from it).
-const sections=[
+export const sections=[
  {id:'36',hole:'36"',holeNum:36,stage:'Conductor / spud',casing:'30" conductor casing',casingOD:'30"',casingWeights:'wall thickness per conductor design',pilot:'26" or 17-1/2" pilot hole',
   bitType:'Milled-tooth tricone, or a hole opener over a smaller pilot bit',bitConn:null,stab:'35-7/8"',
   motor:'Not normally run (vertical spud)',rss:'Not normally run',mwd:'Single-shot or basic MWD for verticality',dc:'9-1/2"',dcConn:'7-5/8" Reg',dcAlt:'11", 8-5/8" Reg (heavier weight on bit)',
