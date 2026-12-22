@@ -32,3 +32,16 @@ body:not(.landing-home) .page-intro h1{font-family:Georgia,"Times New Roman",ser
 .visual-lesson figcaption,.rig-journey figcaption,.drilling-intro figcaption,.geo-lesson figcaption,.atlas-model figcaption,.atlas-grid figcaption{color:#34505f}
 .visual-lesson figcaption a,.rig-journey figcaption a,.drilling-intro figcaption a,.geo-lesson figcaption a,.atlas-model figcaption a,.atlas-grid figcaption a{color:#0b5c66}
 .rig-fallback{color:#203b36}.rig-cycle .learn-note{color:#34505f}
+
+/* OpenDrill 2.0: restrained engineering workspace */
+:root{--canvas:#f5f7fa;--surface:#fff;--ink:#142338;--muted:#536579;--line:#dce4ed;--accent:#087e83;--nav:#0b1422;--shadow:0 2px 8px #1423380a}
+.app-content main{max-width:1320px}
+.page-intro{margin-bottom:32px}
+.page-intro p{max-width:72ch}
+.card,.panel,.module-link,.metric{border-radius:10px;box-shadow:var(--shadow)}
+.academy-chapter{max-width:900px;line-height:1.75}
+.academy-chapter p{max-width:76ch}
+.mast nav details>div{max-height:70vh;overflow-y:auto}
+.mast nav summary{cursor:pointer}
+.mast nav a:focus-visible,.mast nav summary:focus-visible{outline:2px solid #14b8a6;outline-offset:3px}
+@media(max-width:760px){.mast nav{flex-wrap:wrap;gap:6px}.mast nav details{position:relative}.mast nav details>div{max-width:calc(100vw - 32px)}.academy-chapter{padding:16px}}
