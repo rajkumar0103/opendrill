@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T02:25:18+00:00",
+  "checked": "2026-12-23T09:09:40+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,36 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Venture Global, PTT seal 20-year LNG SPA",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/americas/venture-global-ptt-seal-20-year-lng-spa/202059/",
+      "published": "2026-12-23T08:29:17+00:00"
+    },
+    {
+      "title": "Nakilat’s LNG carrier damaged in Arabian Gulf",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/middle-east/nakilats-lng-carrier-damaged-in-arabian-gulf/202065/",
+      "published": "2026-12-23T08:28:22+00:00"
+    },
+    {
+      "title": "Woodside ships first Scarborough LNG cargo",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/australia-and-oceania/woodside-ships-first-scarborough-lng-cargo/202052/",
+      "published": "2026-12-23T07:46:00+00:00"
+    },
+    {
+      "title": "Woodside Ships First LNG From $12.5 Billion Scarborough Project",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Woodside-Ships-First-LNG-From-125-Billion-Scarborough-Project.html",
+      "published": "2026-12-23T07:35:00+00:00"
+    },
+    {
+      "title": "Oil Prices Fall as Trump Signals No Immediate Strikes on Iran",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Fall-as-Trump-Signals-No-Immediate-Strikes-on-Iran.html",
+      "published": "2026-12-23T05:38:00+00:00"
+    },
     {
       "title": "Industry Surveys Point To Higher Oil for Longer",
       "source": "OilPrice.com",
