@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T09:09:40+00:00",
+  "checked": "2026-12-23T16:40:15+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,108 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Shell Joins BP in the Push to Develop Venezuela’s Offshore Gas Wealth",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Natural-Gas/Shell-Joins-BP-in-the-Push-to-Develop-Venezuelas-Offshore-Gas-Wealth.html",
+      "published": "2026-12-23T16:00:00+00:00"
+    },
+    {
+      "title": "Vaalco Energy Beats Expectations with New Baobab Offshore Oil Well",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545322-vaalco-energy-beats-expectations-with-new-baobab-offshore-oil-well",
+      "published": "2026-12-23T14:02:22+00:00"
+    },
+    {
+      "title": "Iran's Oil Blockade Could Reignite the War, DBS Warns",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Oil-Blockade-Could-Reignite-the-War-DBS-Warns.html",
+      "published": "2026-12-23T14:00:00+00:00"
+    },
+    {
+      "title": "Petrobras Taps Yinson for New FPSO to Revive Albacora Field",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545315-petrobras-taps-yinson-for-new-fpso-to-revive-albacora-field",
+      "published": "2026-12-23T13:23:05+00:00"
+    },
+    {
+      "title": "Goldman: Middle East Oil Exports Hold Up Despite Hormuz Slowdown",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Middle-East-Oil-Exports-Hold-Up-Despite-Hormuz-Slowdown.html",
+      "published": "2026-12-23T13:00:00+00:00"
+    },
+    {
+      "title": "McDermott Wraps Up Major Subsea Campaign Offshore Brazil",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545313-mcdermott-wraps-up-major-subsea-campaign-offshore-brazil",
+      "published": "2026-12-23T12:14:09+00:00"
+    },
+    {
+      "title": "European Gas Prices Jump as Two LNG Tankers Are Hit Near Hormuz",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Energy-General/European-Gas-Prices-Jump-as-Two-LNG-Tankers-Are-Hit-Near-Hormuz.html",
+      "published": "2026-12-23T12:00:00+00:00"
+    },
+    {
+      "title": "BP, Gabon Advance Talks on Deepwater Oil and Gas Exploration",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545312-bp-gabon-advance-talks-on-deepwater-oil-and-gas-exploration",
+      "published": "2026-12-23T11:58:37+00:00"
+    },
+    {
+      "title": "BW LNG’s FSU on way to Jordan",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/bw-lngs-fsu-on-way-to-jordan/202098/",
+      "published": "2026-12-23T11:41:39+00:00"
+    },
+    {
+      "title": "China’s Cosco Shipping to order nine LNG-powered car carriers",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/chinas-cosco-shipping-to-order-nine-lng-powered-car-carriers/202105/",
+      "published": "2026-12-23T11:40:03+00:00"
+    },
+    {
+      "title": "Normand Subsea CSV Staying with Subsea7 Through 2028",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545306-normand-subsea-csv-staying-with-subsea7-through-2028",
+      "published": "2026-12-23T11:24:58+00:00"
+    },
+    {
+      "title": "Woodside Ships First LNG Cargo from $12.5B Scarborough Project",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545302-woodside-ships-first-lng-cargo-from-12-5b-scarborough-project",
+      "published": "2026-12-23T10:38:41+00:00"
+    },
+    {
+      "title": "GECF: LNG imports down in November",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/gecf-lng-imports-down-in-november/202072/",
+      "published": "2026-12-23T10:00:31+00:00"
+    },
+    {
+      "title": "Iran Reports Another Oil Tanker Ablaze Near the Strait of Hormuz",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Reports-Another-Oil-Tanker-Ablaze-Near-the-Strait-of-Hormuz.html",
+      "published": "2026-12-23T10:00:00+00:00"
+    },
+    {
+      "title": "Nigeria's First Floating LNG Project Gets $2.5B Green Light",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545300-nigeria-s-first-floating-lng-project-gets-2-5b-green-light",
+      "published": "2026-12-23T09:28:03+00:00"
+    },
+    {
+      "title": "Eni Nears Investment Decision on Nigerian Offshore Oil Project",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545299-eni-nears-investment-decision-on-nigerian-offshore-oil-project",
+      "published": "2026-12-23T09:19:59+00:00"
+    },
+    {
+      "title": "Oil Prices Slide as Trump Signals No Immediate Action Against Iran",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545298-oil-prices-slide-as-trump-signals-no-immediate-action-against-iran",
+      "published": "2026-12-23T09:14:53+00:00"
+    },
     {
       "title": "Venture Global, PTT seal 20-year LNG SPA",
       "source": "LNG Prime",
@@ -30,6 +132,12 @@
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Latest-Energy-News/World-News/Woodside-Ships-First-LNG-From-125-Billion-Scarborough-Project.html",
       "published": "2026-12-23T07:35:00+00:00"
+    },
+    {
+      "title": "Ibaizabal, TotalEnergies take delivery of LNG bunkering vessel in China",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/ibaizabal-totalenergies-take-delivery-of-lng-bunkering-vessel-in-china/202117/",
+      "published": "2026-12-23T07:22:40+00:00"
     },
     {
       "title": "Oil Prices Fall as Trump Signals No Immediate Strikes on Iran",
@@ -498,66 +606,6 @@
       "source": "LNG Prime",
       "url": "https://lngprime.com/americas/nextdecade-totalenergies-join-forces-on-three-rio-grande-lng-trains/201811/",
       "published": "2026-12-18T07:21:51+00:00"
-    },
-    {
-      "title": "Uruguay Pushes Back Against Court Suspension of Offshore Oil Exploitation",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545185-uruguay-pushes-back-against-court-suspension-of-offshore-oil-exploitation",
-      "published": "2026-12-17T19:09:06+00:00"
-    },
-    {
-      "title": "Global seaborne diesel exports recovered in October",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
-      "published": "2026-12-17T14:00:00+00:00"
-    },
-    {
-      "title": "NextDecade’s Rio Grande LNG seeks approval for cooldown cargoes",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/americas/nextdecades-rio-grande-lng-seeks-approval-for-cooldown-cargoes/201799/",
-      "published": "2026-12-17T11:26:13+00:00"
-    },
-    {
-      "title": "Japan’s LNG imports up 4.7 percent in November",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/japans-lng-imports-up-4-7-percent-in-november/201774/",
-      "published": "2026-12-17T11:00:46+00:00"
-    },
-    {
-      "title": "Centalion triples Texas LNG offtake",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/americas/centalion-triples-texas-lng-offtake/201754/",
-      "published": "2026-12-17T08:14:03+00:00"
-    },
-    {
-      "title": "In-state refineries supply most of the transportation fuels consumed in Alaska",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-      "published": "2026-12-09T14:00:00+00:00"
-    },
-    {
-      "title": "Without any operating refineries, Arizona's fuel market depends on interstate deliveries",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68604",
-      "published": "2026-12-08T14:00:00+00:00"
-    },
-    {
-      "title": "Pacific Northwest refineries supply transportation fuel across the West Coast",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
-      "published": "2026-12-07T14:00:00+00:00"
-    },
-    {
-      "title": "Natural gas generation set summer record as renewables gained market share",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564",
-      "published": "2026-12-03T14:00:00+00:00"
-    },
-    {
-      "title": "Hawaii imports fuel to supplement its lone oil refinery",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
-      "published": "2026-12-01T14:00:00+00:00"
     }
   ]
 }
