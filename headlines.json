@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T22:00:14+00:00",
+  "checked": "2026-12-23T02:25:18+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,24 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Industry Surveys Point To Higher Oil for Longer",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Industry-Surveys-Point-To-Higher-Oil-for-Longer.html",
+      "published": "2026-12-23T01:00:00+00:00"
+    },
+    {
+      "title": "Iranian Oil Still Moved Through Iraq in November Despite U.S. Blockade, FGE Says",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Iranian-Oil-Still-Moved-Through-Iraq-in-November-Despite-US-Blockade-FGE-Says.html",
+      "published": "2026-12-23T00:00:00+00:00"
+    },
+    {
+      "title": "US Petroleum Inventories See Big Gains",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Petroleum-Inventories-See-Big-Gains.html",
+      "published": "2026-12-22T22:00:00+00:00"
+    },
     {
       "title": "OPEC Loses Its Grip on Oil Markets After Iran War",
       "source": "OilPrice.com",
