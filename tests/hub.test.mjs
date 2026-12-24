@@ -107,7 +107,7 @@ test('search index and offline cache know about the hub and the worksheets',()=>
  for(const [prefix,n] of [['./calculators.html#calc-',22],['./calculators.html#fc-',24],['./calculators.html#hub-',hubModels.length]])assert.equal(find.filter(r=>r[1].startsWith(prefix)).length,n,prefix);
  const sw=read('sw.js');
  for(const f of ['hub.css','hub-catalogue.mjs','extra-models.mjs','drilling-worksheets.html'])assert.ok(sw.includes("'"+f),f);
- assert.ok(sw.includes("'hub-calculators.mjs?v=4'")&&read('calculators.html').includes('./hub-calculators.mjs?v=4'),'script version matches cache');
+ assert.ok(sw.includes("'hub-calculators.mjs?v=5'")&&read('calculators.html').includes('./hub-calculators.mjs?v=5'),'script version matches cache');
  for(const f of ['hub-calculators.mjs','hub.css','extra-models.mjs','hub-catalogue.mjs','drilling-worksheets.html'])assert.ok(existsSync(new URL('../docs/'+f,import.meta.url)),f);
  // links elsewhere follow the moved worksheet
  assert.ok(read('bha.html').includes('./drilling-worksheets.html#wob-package'));

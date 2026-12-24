@@ -1,4 +1,5 @@
 import {models,fmt} from './subsurface.mjs';
+import {pdfButton} from './steps-pdf.mjs';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 const nav=$('.sb-nav'),pick=$('#pick-model'),progress=$('#pair-progress');
 const pairs=all('[data-done]'),storage='opendrill-rounds-1';
@@ -13,8 +14,10 @@ pairs.forEach(el=>{el.checked=saved.includes(el.dataset.done);el.onchange=update
 update();
 for(const m of models){
  const root=document.getElementById(m.id),form=root.querySelector('form'),out=root.querySelector('output'),list=root.querySelector('ol');
+ let report=null;
+ const pdf=pdfButton(()=>report,m.id+'-steps');list.after(pdf);
  function render(){
-  list.replaceChildren();
+  list.replaceChildren();report=null;pdf.disabled=true;
   try{
    const result=m.run([...form.querySelectorAll('input')].map(e=>e.valueAsNumber));
    out.classList.remove('bad');out.textContent=fmt(result.value)+' '+m.unit;
@@ -22,9 +25,15 @@ for(const m of models){
     const li=document.createElement('li'),code=document.createElement('code');
     code.textContent=expr+' ≈ '+fmt(value);li.append(label,code);list.append(li);
    }
+   report={title:root.querySelector('h2,h1')?.textContent.trim()||m.title,
+    inputs:[...form.querySelectorAll('input')].map((e,i)=>[m.fields[i][0],e.value]),
+    steps:result.steps.map(([label,expr,value])=>[label,expr+' ≈ '+fmt(value)]),
+    answers:[[m.title,fmt(result.value)+' '+m.unit]],notes:[m.why,m.derive,m.limit]};
+   pdf.disabled=false;
   }catch(e){out.textContent=e.message;out.classList.add('bad')}
  }
  form.hidden=false;form.oninput=render;form.onreset=()=>requestAnimationFrame(render);form.onsubmit=e=>{e.preventDefault();render()};
+ render();
 }
 function select(){
  const target=document.getElementById(location.hash.slice(1));

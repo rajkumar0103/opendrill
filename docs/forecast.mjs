@@ -1,11 +1,15 @@
 import {lessons,solve,n} from './forecast-models.mjs';
 import {plot} from './forecast-plot.mjs';
+import {pdfButton} from './steps-pdf.mjs';
 const main=document.querySelector('.fc'),bar=main.querySelector('.fc-bar'),nav=main.querySelector('nav');
 for(const m of lessons){
  const node=document.getElementById(m.id),el=s=>node.querySelector(s);
  const controls=el('.fc-controls'),inputs=[...controls.querySelectorAll('input')];
  const baseline=solve(m,m.fields.map(f=>f[1])).value;
+ let report=null;
+ const pdf=pdfButton(()=>report,m.id+'-steps');el('ol').after(pdf);
  function refresh(){
+  report=null;pdf.disabled=true;
  const vals=inputs.map(input=>{input.parentNode.querySelector('strong').textContent=input.value;return input.valueAsNumber});
  const out=el('output'),fig=el('figure'),ol=el('ol'),sub=el('.fc-sub');
  ol.replaceChildren();fig.replaceChildren();sub.textContent='';
@@ -15,6 +19,10 @@ for(const m of lessons){
  sub.textContent=r.secondary+' · '+(r.value>baseline?'+':'')+n(r.value-baseline)+' '+r.unit+' vs starting value';
  fig.innerHTML=plot(r);
  for(const s of r.steps){const li=document.createElement('li');li.textContent=s;ol.append(li)}
+ report={title:m.name,inputs:m.fields.map((f,i)=>[f[0],String(vals[i])]),
+  steps:r.steps.map((s,i)=>['Step '+(i+1),s]),
+  answers:[[r.caption,n(r.value)+' '+r.unit],['Also',r.secondary]],notes:[m.theory,m.caution]};
+ pdf.disabled=false;
  }catch(e){out.classList.add('invalid');out.textContent=e.message}
  }
  controls.hidden=false;controls.oninput=refresh;
