@@ -1,6 +1,6 @@
 import {readFileSync as read,writeFileSync as write} from 'node:fs';
 import {lessons,solve,n} from '../docs/forecast-models.mjs';
-import {newsPanel} from './news-panel.mjs';
+
 import {plot} from '../docs/forecast-plot.mjs';
 import {pages,sync} from './site.mjs';
 const bank=Object.fromEntries(read('content/forecast.txt','utf8').trim().split(/^# /m).filter(Boolean).map(s=>{const [key,...lines]=s.trim().split('\n');return [key,lines.map(l=>l.split('|'))]}));
@@ -24,7 +24,7 @@ function build(m,i){
  <a class="fc-next" href="#${lessons[(i+1)%4].id}">Next · ${lessons[(i+1)%4].name} →</a></article>`;
 }
 const body=`<main id="main" class="fc"><small>ACADEMY / RESERVOIR &amp; PRODUCTION</small><h1>What controls a well’s output?</h1><p>Four independent field examples with fictional data. Choose a model to compare assumptions, study the math and practise interview questions.</p>
-${newsPanel}
+<a href="./industry.html">Oil and gas news →</a>
 <nav aria-label="Choose a model">${lessons.map((m,i)=>'<a href="#'+m.id+'">'+label[i]+' '+m.name+'</a>').join('')}</nav>
 <div class="fc-bar" hidden><a href="#round-decline">Interview practice ↓</a><span role="status"></span></div>
 ${lessons.map(build).join('')}<p>Use these models for study. <a href="./methodology.html#forecast-checks">Read the assumptions and test scope</a> · <a href="./subsurface.html">Open the subsurface tools</a></p><script type="module" src="./forecast.mjs"></script></main>`;

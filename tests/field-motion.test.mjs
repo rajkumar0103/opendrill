@@ -23,8 +23,8 @@ test('signals interpolate by path distance and clamp endpoints',()=>{
  assert.deepEqual(pointOnPath(points,2),[3,4]);
  assert.deepEqual(pointOnPath([[1,2],[1,2]],.5),[1,2]);
 });
-test('homepage has static art fallback, motion canvas and opt-in control',()=>{
- const s=read('index.html'),css=read('landing.css'),js=read('field-motion.mjs');
+test('field page has static art fallback, motion canvas and opt-in control',()=>{
+ const s=read('field.html'),css=read('landing.css'),js=read('field-motion.mjs');
  assert.match(s,/<img class="field-atlas-art"/);
  assert.match(s,/<canvas id="field-animation"[^>]+aria-hidden="true"/);
  assert.match(s,/id="field-motion-toggle"[^>]+hidden/);

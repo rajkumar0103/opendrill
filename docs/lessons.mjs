@@ -1,3 +1,4 @@
+import { adjacent,order } from './sequence.mjs';
 import { lessons } from './lessons-data.mjs';
 import { createDrillingVisual } from './drilling-visual.mjs';
 
@@ -6,6 +7,7 @@ const list = document.querySelector('#lesson-list');
 const count = document.querySelector('#lesson-count');
 const search = document.querySelector('#lesson-search');
 const moduleFilter = document.querySelector('#lesson-module-filter');
+document.querySelector('#lesson-total').textContent=lessons.length;
 const progressText = document.querySelector('#course-progress');
 const position = document.querySelector('#lesson-position');
 const kicker = document.querySelector('#lesson-kicker');
@@ -860,10 +862,11 @@ function renderList() {
 }
 
 function updateNavigation(index) {
-  previous.disabled = index <= 0;
-  next.disabled = index >= lessons.length - 1;
-  previous.dataset.lesson = lessons[index - 1]?.id ?? '';
-  next.dataset.lesson = lessons[index + 1]?.id ?? '';
+  previous.disabled=false;next.disabled=false;
+  const id=lessons[index].id;
+  position.textContent='Study item '+(order.indexOf(id)+1)+' of '+order.length+' · '+lessons[index].groupLabel;
+  previous.textContent=adjacent(id,-1)==='./academy.html'?'← Roadmap':'← Previous';
+  next.textContent=adjacent(id,1)==='./academy.html'?'Roadmap →':'Continue →';
 }
 
 function showLesson(id, { updateHash = true } = {}) {
@@ -890,17 +893,14 @@ function showLesson(id, { updateHash = true } = {}) {
 }
 
 function move(direction) {
-  const index = lessons.findIndex((lesson) => lesson.id === activeId);
-  const target = lessons[index + direction];
-  if (!target) return;
-  showLesson(target.id);
-  document.querySelector('#course').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  location.href=adjacent(activeId,direction);
 }
 
 list.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-lesson]');
   if (!button) return;
   showLesson(button.dataset.lesson);
+  document.querySelector('.lesson-reader').scrollIntoView({behavior:'instant'});
 });
 
 search.addEventListener('input', renderList);
@@ -910,6 +910,7 @@ next.addEventListener('click', () => move(1));
 window.addEventListener('hashchange', () => {
   const id = idFromHash();
   if (id && byId.has(id) && id !== activeId) showLesson(id, { updateHash: false });
+  document.querySelector('.lesson-reader').scrollIntoView({behavior:'instant'});
 });
 
 complete.addEventListener('change', () => {
@@ -962,3 +963,16 @@ content.addEventListener('click', (event) => {
 
 updateProgress();
 showLesson(idFromHash() || lessons[0].id, { updateHash: false });
+
+if(idFromHash())document.querySelector('.lesson-reader').scrollIntoView({behavior:'instant'});
+const end=document.createElement('nav');
+end.className='reader-nav';
+end.innerHTML='<a href="./academy.html">Learning roadmap</a><button type="button"></button><button type="button">Continue →</button>';
+content.after(end);
+const [mark,advance]=end.querySelectorAll('button');
+function refresh(){mark.textContent=complete.checked?'Completed ✓':'Mark complete'}
+mark.onclick=()=>complete.click();
+advance.onclick=()=>move(1);
+complete.addEventListener('change',refresh);
+new MutationObserver(refresh).observe(content,{childList:true});
+refresh();

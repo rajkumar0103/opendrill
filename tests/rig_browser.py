@@ -15,11 +15,8 @@ with sync_playwright() as pw:
   p.on('console',lambda m: print(m.text[:160]) if 'unavailable' in m.text else None)
   def route(r):
    u=r.request.url
+   if w==800 and u.endswith('/vendor/three.mjs'):return r.abort()
    if '127.0.0.1' in u:return r.continue_()
-   if w==800:return r.abort()
-   prefix='https://cdn.jsdelivr.net/npm/three@0.160.1/'
-   if u.startswith(prefix) and '..' not in u:
-    return r.fulfill(content_type='text/javascript',path='../node_modules/three/'+u[len(prefix):])
    return r.abort()
   p.route('**/*',route)
   p.goto('http://127.0.0.1:%d/rig3d.html'%server.server_port)

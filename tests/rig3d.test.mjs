@@ -21,7 +21,7 @@ test('every equipment chapter link exists in the academy',()=>{
 test('every equipment item has a scene node and the page pins Three.js',()=>{
  const scene=read('rig-scene.mjs'),page=read('rig3d.html');
  for(const e of equipment)assert.ok(new RegExp("(group|casing|bha)\\((\\d,)?'"+e.id+"'").test(scene),'no scene node for '+e.id);
- assert.match(page,/three@\d+\.\d+\.\d+/);
+ assert.ok(page.includes('./vendor/three.mjs'));
  assert.match(page,/id="rig-fallback"/);assert.match(page,/Educational only/);
 });
 

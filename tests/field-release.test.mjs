@@ -22,7 +22,7 @@ test('search covers academy, directory and all calculator names',()=>{
  const items=JSON.parse(read('find.json'));for(const [prefix,n] of [['./learn.html#chapter-',31],['./references.html#ref-',100],['./calculators.html#calc-',22]])assert.equal(items.filter(([,url])=>url.startsWith(prefix)).length,n);
  assert.equal(telemetryScenarios.drilling.series.length,5);
 });
-test('home has field controls, no legacy topbar or placeholder cards',()=>{
- const s=read('index.html');for(const word of ['Release candidate 4','Educational prototype','app-topbar','Not yet implemented','AI-assisted'])assert.ok(!s.includes(word),word);
+test('field page has field controls, no legacy topbar or placeholder cards',()=>{
+ const s=read('field.html');for(const word of ['Release candidate 4','Educational prototype','app-topbar','Not yet implemented','AI-assisted'])assert.ok(!s.includes(word),word);
  assert.ok(s.includes('id="field-tour"'));assert.ok(read('field-experience.mjs').includes('world?.dive'));assert.ok(read('field-world.mjs').includes('InstancedMesh'));
 });

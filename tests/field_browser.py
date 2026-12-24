@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto(url)
         status = page.locator('#field-view-status')
-        page.wait_for_function("document.querySelector('#field-view-status').textContent.includes('3D active')")
+        page.wait_for_function("document.querySelector('#field-view-status')?.textContent.includes('3D active')")
         print(width, status.inner_text())
         assert ('Lightweight' if software else 'WebGL') in status.inner_text()
         canvas = page.locator('#field-3d-host canvas')
