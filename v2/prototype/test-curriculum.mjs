@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildCatalogue,filterCatalogue} from './curriculum.mjs';
+const a={id:'C-D1-001',title:'Algebra',domain:'D1',level:0,hours:5,prerequisites:[]};
+const b={id:'C-D1-002',title:'Calculus',domain:'D1',level:0,hours:8,prerequisites:[a.id]};
+const manifest={chapters:[{id:a.id,published:false,independently_reviewed:false}]};
+test('draft and planned status, search and filters',()=>{const r=buildCatalogue({chapters:[a,b]},manifest);assert.deepEqual(r.map(c=>c.status),['draft','planned']);assert.equal(filterCatalogue(r,{query:'calculus',level:'0',domain:'D1'}).length,1);assert.equal(filterCatalogue(r,{level:'1'}).length,0)});
+test('duplicate IDs rejected',()=>assert.throws(()=>buildCatalogue({chapters:[a,a]},manifest)));
+test('missing prerequisite rejected',()=>assert.throws(()=>buildCatalogue({chapters:[b]},manifest)));
+test('cycle rejected',()=>assert.throws(()=>buildCatalogue({chapters:[{...a,prerequisites:[b.id]},b]},manifest)));
+test('publication flags rejected',()=>assert.throws(()=>buildCatalogue({chapters:[a,b]},{chapters:[{...manifest.chapters[0],published:true}]})));
