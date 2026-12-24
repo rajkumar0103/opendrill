@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24T06:56:54+00:00",
+  "checked": "2026-12-24T08:54:33+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,30 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Eldorado Drilling Set to Take Over SFL's Hercules Semi-Sub Rig",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545332-eldorado-drilling-set-to-take-over-sfl-s-hercules-semi-sub-rig",
+      "published": "2026-12-24T08:39:13+00:00"
+    },
+    {
+      "title": "Woodside to Sell Browse Gas Stake to Abu Dhabi's XRG for Up to $400M",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545331-woodside-to-sell-browse-gas-stake-to-abu-dhabi-s-xrg-for-up-to-400m",
+      "published": "2026-12-24T08:01:28+00:00"
+    },
+    {
+      "title": "Woodside to sell Browse LNG stake to XRG",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/australia-and-oceania/woodside-to-sell-browse-lng-stake-to-xrg/202135/",
+      "published": "2026-12-24T07:59:59+00:00"
+    },
+    {
+      "title": "US Eyes $45B LNG Sales to Europe as Russian Supply Ban Looms",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545330-us-eyes-45b-lng-sales-to-europe-as-russian-supply-ban-looms",
+      "published": "2026-12-24T07:54:57+00:00"
+    },
     {
       "title": "Venture Global inks 20-year LNG SPA with Marubeni",
       "source": "LNG Prime",
@@ -582,30 +606,6 @@
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Bound-Tankers-Carrying-13-Million-Barrels-of-Venezuelan-Oil-Make-U-Turn.html",
       "published": "2026-12-18T11:30:00+00:00"
-    },
-    {
-      "title": "Atlantic LNG rates down, Pacific rates up this week",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/americas/atlantic-lng-rates-down-pacific-rates-up-this-week/201836/",
-      "published": "2026-12-18T11:12:58+00:00"
-    },
-    {
-      "title": "Daewoo E&C, JGC-Hyundai score Papua LNG contracts",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/australia-and-oceania/daewoo-ec-jgc-hyundai-score-papua-lng-contracts/201871/",
-      "published": "2026-12-18T11:11:06+00:00"
-    },
-    {
-      "title": "Oil Prices Ease After Sharp Gains on Middle East Supply Fears",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545202-oil-prices-ease-after-sharp-gains-on-middle-east-supply-fears",
-      "published": "2026-12-18T10:17:29+00:00"
-    },
-    {
-      "title": "Avenir orders LNG bunkering duo in China",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/avenir-orders-lng-bunkering-duo-in-china/201864/",
-      "published": "2026-12-18T10:14:02+00:00"
     }
   ]
 }
