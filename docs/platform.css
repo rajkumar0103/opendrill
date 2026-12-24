@@ -149,3 +149,18 @@ html[data-theme=light] body main .lesson-list button:hover{background:#d4ecea}
 body.landing-home{--ink:inherit;--muted:inherit;--line:inherit;--surface:inherit;--ice:inherit;--canvas:inherit}
 html[data-theme=light] body main :is(.page-toc a,.reference-quick a,.fc nav a.active,.picker button[aria-current=true],.picker button[aria-current=true] small,.reference-hero-info span){background:#e0f1f5;color:#0b435b}
 html[data-theme=light] body main .reference-card a.reference-download{background:#075d60;color:#fff}
+/* Light theme: panels that set their own dark colours */
+[data-theme=light] body :is(.hub-subnav a,#svc-filter button:not([aria-pressed=true]),.hub-toggle,.svc-pdf:hover:not(:disabled)){background:#daf5f2;color:#074b50}
+[data-theme=light] body :is(#wob-package summary,.svc-steps summary,.svc-pdf){color:#056b68}
+[data-theme=light] body #field-view-status{color:var(--ink)}
+[data-theme=light] body main.hub :is(.lead,.hub-head p,.hub-card .why){color:var(--muted)}
+.hub main>h1{margin-bottom:14px}
+[data-theme=light] body #wob-summary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+[data-theme=light] body #wob-summary dd:first-of-type{color:var(--ice)}
+[data-theme=light] body #svc-filter button[aria-pressed=true]{color:#fff}
+[data-theme=light] body .lifecycle-ticks{color:var(--muted)}
+[data-theme=light] body #wob-comparison th,[data-theme=light] body #wob-compare :is(th,td){background:var(--surface);color:var(--ink);border-color:var(--line)}
+[data-theme=light] body #wob-compare [aria-current] :is(th,td),[data-theme=light] body #wob-compare [aria-current]:is(th,td){background:#daf5f2;color:#074b50}
+/* Instrument panel stays dark so its trace colours remain readable */
+[data-theme=light] body main .telemetry-panel :is(h2,p,label,span,strong){color:#e3f4fa}
+[data-theme=light] body #wob-table th{color:#edf6fc}

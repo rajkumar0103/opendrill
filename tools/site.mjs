@@ -32,7 +32,8 @@ export const pages=[
  {file:'index.html',href:'./',group:'start',nav:'Home',icon:'home',custom:true,title:'OpenDrill | Petroleum Engineering & Drilling Calculators',description:'OpenDrill is a free, open-source petroleum engineering learning platform with drilling calculators, worked examples, a 3D rig and interview practice.'},
  {file:'lessons.html',href:'./lessons.html',group:'learn',nav:'Foundation lessons',icon:'learn',css:['./lessons.css'],title:'Foundation lessons | OpenDrill',description:'A structured petroleum engineering course from units and geology through drilling, completions, well testing and economics.'},
  {file:'learn.html',href:'./learn.html',group:'learn',nav:'Drilling chapters',icon:'learn',title:'OpenDrill Academy | Drilling engineering',description:'Introductory drilling and petroleum engineering chapters with worked examples, self-checks and interactive visuals.'},
- {file:'calculators.html',href:'./calculators.html',group:'calculate',nav:'Calculators',title:'OpenDrill | Engineering calculators',description:'Use 22 petroleum engineering calculators with field and metric units, worked examples and local reports.'},
+ {file:'drilling-worksheets.html',href:'./drilling-worksheets.html',group:'calculate',nav:'Drilling worksheets',title:'Drilling worksheets | OpenDrill',description:'Tally a drill string, find weight on bit from a BHA package, draw hole sections and casing as a well cross-section, and review tool packages by hole section.'},
+ {file:'calculators.html',href:'./calculators.html',group:'calculate',nav:'Calculators',css:['./hub.css'],title:'OpenDrill | Engineering calculators',description:'Use 89 petroleum engineering calculators across drilling, reservoir, geology, production, subsea and economics, with worked steps, units and limits.'},
  {file:'wellsite.html',href:'./wellsite.html',group:'calculate',nav:'Well-site toolkit',title:'OpenDrill | Well-site toolkit',description:'Work through kill mud weight, ICP, FCP, pump strokes, ROP, standpipe pressure and cement slurry volume with worked formulas.'},
  {file:'troubleshooting.html',href:'./troubleshooting.html',group:'learn',nav:'Problem scenarios',title:'OpenDrill | Drilling problem scenarios',description:'Solve fictional drilling problems: kicks, losses, stuck pipe, washouts, cementing and coring, with step-by-step solutions.'},
  {file:'visual-lab.html',href:'./visual-lab.html',group:'calculate',nav:'Visual lab',custom:true,title:'Visual Engineering Lab | OpenDrill',description:'Explore five interactive visual labs in reservoir, production and drilling engineering.'},
@@ -69,7 +70,7 @@ export function top(p){
 export const siteMap=[
  {label:'Home',files:['index']},
  {label:'Academy',files:['academy','lessons','learn','case','construction']},
- {label:'Engineering tools',files:['tools','calculators','wellsite','subsurface','bha','packages','ddr','survey']},
+ {label:'Engineering tools',files:['tools','calculators','drilling-worksheets','wellsite','subsurface','bha','packages','ddr','survey']},
  {label:'Simulation lab',files:['field','rig3d','wellbore3d','visual-lab','forecast']},
  {label:'Career centre',files:['interview','troubleshooting']},
  {label:'Library',files:['references','glossary']},

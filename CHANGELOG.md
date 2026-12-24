@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24 — Simpler homepage and grouped menu
+
+- The homepage now has two main actions and four destinations. The menu is grouped into Home, Academy, Engineering tools, Simulation lab, Career centre, Library, Industry and About, with no overflow list, and a light or dark theme switch.
+- The Academy follows the petroleum lifecycle. The 3D views load their libraries from the site itself.
+- New homepage picture, discipline links on the Engineering tools page and readable panels in the light theme.
+
+## 2026-12-24 — Calculators by discipline
+
+- The Calculators page is now organised into Drilling, Reservoir engineering, Geology and petrophysics, Production engineering, Subsea engineering and Petroleum economics, with one search box for all 89 calculators. Calculators start as short tiles and open in place.
+- Added reservoir, geology, production, subsea and economics calculators, each with worked steps, a source and stated limits. They are educational estimates and need engineering review.
+- The drill-string tally, weight on bit, well cross-section and hole-section packages moved to a new Drilling worksheets page.
+
 ## 2026-12-22 — Academy reading view
 
 - The Academy now opens in a compact reading view: chapter sections start folded and the chapter you jump to or link to opens automatically. A button switches to the full view; the choice is remembered in the browser.

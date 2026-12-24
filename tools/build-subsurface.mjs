@@ -29,7 +29,7 @@ function lesson(m,i){
  <section class="practice" id="practice-${id}"><h3>Interview round</h3><p>Answer aloud before opening each question. Then try the follow-up.</p>${rounds}</section></article>`;
 }
 const main=`<main id="main" class="sb">
-<p><a href="./calculators.html">22 drilling calculators</a> &nbsp; / &nbsp; 13 subsurface and production tools</p>
+<p><a href="./calculators.html">All calculators by discipline</a> &nbsp; / &nbsp; 13 worked subsurface and production lessons</p>
 <h1>From rock to production</h1><p>Explore one calculation at a time or <a href="./case.html">follow Sable 01</a> through five disciplines. Use the units shown and fictional data. Displayed values use up to nine significant digits.</p>
 <div class="sb-nav" hidden><label>Choose a calculator<select id="pick-model">${nav}</select></label><button id="next-model">Next tool →</button><button id="draw-round">Random interview</button><a href="#practice-density" id="jump-round">Practise this topic ↓</a><span role="status" id="pair-progress"></span></div>
 <noscript>Worked examples and all answers are available below. Enable JavaScript to edit the inputs.</noscript>

@@ -76,6 +76,8 @@ The responsive interface includes shared navigation, a local SVG brand mark, cat
 
 ## Browser calculators
 
+The [Calculators page](https://rajkumar0103.github.io/opendrill/calculators.html) groups 89 educational calculators by discipline: drilling (46), reservoir engineering (14), geology and petrophysics (9), production (10), subsea (6) and petroleum economics (4). Row-by-row planners are on the [Drilling worksheets](https://rajkumar0103.github.io/opendrill/drilling-worksheets.html) page. Regenerate the page with `node tools/build-hub.mjs` after changing a model.
+
 A static interactive interface is available in [docs/](docs/). Run locally using `python -m http.server 8000 --directory docs` and open `http://localhost:8000`. GitHub Pages can publish the `main` branch's `/docs` folder. The browser formulas mirror the Python prototype; both need independent engineering review.
 
 ## BHA geometry builder (v0.3.0)
