@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T21:37:03+00:00",
+  "checked": "2026-12-24T01:57:28+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,12 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "$320 Billion LNG Investment Boom Revives Oversupply Fears",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Natural-Gas/320-Billion-LNG-Investment-Boom-Revives-Oversupply-Fears.html",
+      "published": "2026-12-23T23:00:00+00:00"
+    },
     {
       "title": "LNG Glut Pushed Back as Qatar’s Export Disruptions Drag Into 2027",
       "source": "OilPrice.com",
@@ -600,12 +606,6 @@
       "source": "Offshore Engineer",
       "url": "https://www.oedigital.com/news/545201-energy-drilling-lines-up-130m-in-new-offshore-rig-work",
       "published": "2026-12-18T10:11:57+00:00"
-    },
-    {
-      "title": "NextDecade, TotalEnergies Strike Deal for Three More Rio Grande LNG Trains",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545200-nextdecade-totalenergies-strike-deal-for-three-more-rio-grande-lng-trains",
-      "published": "2026-12-18T09:48:56+00:00"
     }
   ]
 }
