@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24T01:57:28+00:00",
+  "checked": "2026-12-24T06:56:54+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,12 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Venture Global inks 20-year LNG SPA with Marubeni",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/venture-global-inks-20-year-lng-spa-with-marubeni/202126/",
+      "published": "2026-12-24T05:51:13+00:00"
+    },
     {
       "title": "$320 Billion LNG Investment Boom Revives Oversupply Fears",
       "source": "OilPrice.com",
@@ -600,12 +606,6 @@
       "source": "LNG Prime",
       "url": "https://lngprime.com/asia/avenir-orders-lng-bunkering-duo-in-china/201864/",
       "published": "2026-12-18T10:14:02+00:00"
-    },
-    {
-      "title": "Energy Drilling Lines Up $130M in New Offshore Rig Work",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545201-energy-drilling-lines-up-130m-in-new-offshore-rig-work",
-      "published": "2026-12-18T10:11:57+00:00"
     }
   ]
 }
