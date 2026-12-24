@@ -94,3 +94,24 @@ test('page, search and offline cache include the calculators, and no company nam
   }
  }
 });
+
+test('every calculator explains each step with the entered numbers and ends on the answer',()=>{
+ for(const [i,c] of serviceCalcs.entries()){
+  const values=c.fields.map(f=>f[1]);
+  const {result,steps}=runService(i,values);
+  assert.ok(steps.length>=2,c.id);
+  for(const r of steps){assert.equal(r.length,2,c.id);assert.ok(r[0].length>8&&r[1].length>3,c.id);assert.doesNotMatch(r.join(' '),/NaN|undefined|Infinity/,c.id)}
+  assert.match(steps.at(-1)[0],/^Answer/,c.id);
+  const shown=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(result);
+  const last=steps.at(-1)[1].replace(/,/g,'');
+  assert.ok(last.includes(shown.replace(/,/g,''))||Math.abs(parseFloat(last)-result)<=Math.max(0.5,Math.abs(result)*0.005),c.id+' last step '+last+' vs '+result);
+  // a changed input changes the working
+  const v2=[...values];v2[0]=values[0]*1.1;
+  try{const b=runService(i,v2);assert.notDeepEqual(b.steps,steps,c.id+' steps ignore the first input')}catch(e){if(!(e instanceof Error&&!/assert/i.test(e.name)))throw e}
+ }
+});
+test('page offers a PDF button that uses the shared report module',()=>{
+ const ui=read('service-calcs-ui.mjs');
+ for(const s of ["import('./report.mjs')",'downloadReport','Step by step','Save steps as PDF','details'])assert.ok(ui.includes(s),s);
+ assert.ok(read('calculators.html').includes('.svc-pdf'));
+});
