@@ -53,6 +53,7 @@ main.hub{max-width:1180px;line-height:1.6}
 .tiles .hub-card .why{margin-bottom:.2rem}
 .tiles #calculators>.card:not(.open)>:not(.card-index):not(h2):not(.lesson-intro:first-of-type):not(.hub-toggle){display:none}
 .tiles #calculators>.card:not(.open)>.lesson-intro:first-of-type>:not(strong){display:none}
-.tiles .svc-card:not(.open) :is(.svc-fields,.svc-work,.svc-note){display:none}
+.tiles .svc-card:not(.open) :is(.svc-fields,.svc-err,.svc-steps,.svc-pdf,.svc-note){display:none}
 .tiles .hub-card.open,.tiles #calculators>.card.open{grid-column:1/-1}
 .hub-head .to-top{margin-left:auto;font:.85rem var(--mono,monospace)}
+.svc-steps{margin:4px 0;border-top:1px solid var(--line,#304c61);padding-top:8px}.svc-steps summary{cursor:pointer;font-weight:700;color:var(--ice,#8ee8e1)}.svc-steps ol{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px}.svc-steps li{padding-left:2px}.svc-steps li strong{display:block;font-size:.88rem}.svc-steps li span{display:block;font:.85rem/1.5 var(--mono,monospace);color:var(--muted,#b0c6d5);overflow-wrap:anywhere}.svc-pdf{align-self:flex-start;padding:8px 14px;border-radius:8px;border:1px solid var(--ice,#8ee8e1);background:transparent;color:var(--ice,#8ee8e1);font-weight:600;cursor:pointer}.svc-pdf:hover:not(:disabled){background:#1a3749}.svc-pdf:disabled{opacity:.45;cursor:not-allowed}
