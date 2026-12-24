@@ -84,7 +84,7 @@ function render(){
   el('div',{},el('label',{for:'q',text:'Find an item'}),search,el('small',{id:'qhelp',text:'Filters tables and CSV download'})),
   el('label',{class:'check',for:'opt'},opt,'Include optional items'),csv,print);
  update();
- const wob=p.id.startsWith('hole-')?[el('p',{},el('a',{href:'./calculators.html?bha='+p.id.slice(5)+'#wob-package',text:'Calculate weight on bit for this hole section →'}))]:[];
+ const wob=p.id.startsWith('hole-')?[el('p',{},el('a',{href:'./drilling-worksheets.html?bha='+p.id.slice(5)+'#wob-package',text:'Calculate weight on bit for this hole section →'}))]:[];
  host.replaceChildren(el('h2',{text:p.title}),el('p',{text:p.summary}),glance,...wob,controls,status,results,...related(p));
 }
 

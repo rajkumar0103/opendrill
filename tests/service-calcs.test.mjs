@@ -113,5 +113,5 @@ test('every calculator explains each step with the entered numbers and ends on t
 test('page offers a PDF button that uses the shared report module',()=>{
  const ui=read('service-calcs-ui.mjs');
  for(const s of ["import('./report.mjs')",'downloadReport','Step by step','Save steps as PDF','details'])assert.ok(ui.includes(s),s);
- assert.ok(read('calculators.html').includes('.svc-pdf'));
+ assert.ok(read('hub.css').includes('.svc-pdf'));
 });

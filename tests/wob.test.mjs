@@ -57,8 +57,8 @@ test('every teaching package matches the equipment packages page and passes its 
   if(a.jar)assert.ok(a.jar.ok,p.id+' jar');
  }
 });
-test('calculators page wires the WOB section and it works offline',()=>{
- const h=read('calculators.html');
+test('worksheets page wires the WOB section and it works offline',()=>{
+ const h=read('drilling-worksheets.html');
  for(const v of ['id="wob-package"','id="wob-form"','id="wob-table"','./wob-package.mjs','./packages.html','Educational only'])assert.ok(h.includes(v),v);
  const sw=read('sw.js');for(const f of ['wob.mjs','wob-package.mjs'])assert.ok(sw.includes("'"+f+"'"),f);
  assert.doesNotMatch(read('wob-package.mjs'),/innerHTML|insertAdjacentHTML|document\.write/);
@@ -86,7 +86,7 @@ test('zero-count tools are ignored and no collar is required for a tool-only tal
 });
 test('all six package links load matching tallies and totals stay consistent',()=>{
  assert.equal(bhaPackages.length,6);
- assert.match(read('packages.mjs'),/calculators\.html\?bha=/);
+ assert.match(read('packages.mjs'),/drilling-worksheets\.html\?bha=/);
  assert.match(read('wob-package.mjs'),/get\('bha'\)/);
  for(const p of bhaPackages){
   const a=analyse({sections:p.rows,mud:p.mud,target:p.target});
