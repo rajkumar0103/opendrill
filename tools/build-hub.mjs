@@ -37,7 +37,7 @@ const main=`<main id="main" class="hub"><h1>Petroleum engineering calculators</h
 <div class="hub-search"><label for="hub-filter">Search all ${n} calculators</label><input id="hub-filter" type="search" placeholder="e.g. Vogel, MAASP, porosity, riser, NPV"><p id="hub-count" role="status" aria-live="polite"></p></div>
 <p class="hub-links">Looking for something longer? <a href="./drilling-worksheets.html">Drilling worksheets</a> build a drill string or a well section row by row. <a href="./subsurface.html">Subsurface lessons</a> and the <a href="./forecast.html">Reservoir lab</a> add interview practice and plots. <a href="./methodology.html">See how results are checked</a>.</p>
 ${sections}<noscript>Worked examples and steps are shown for every calculator. Enable JavaScript to edit the inputs.</noscript></main>`;
-const tail='<!--chrome:foot--><!--/chrome:foot--><script type="module" src="./calculator-workspace.mjs?v=steps1"></script><script type="module" src="./service-calcs-ui.mjs"></script><script type="module" src="./hub-calculators.mjs?v=4"></script></body></html>';
+const tail='<!--chrome:foot--><!--/chrome:foot--><script type="module" src="./calculator-workspace.mjs?v=steps1"></script><script type="module" src="./service-calcs-ui.mjs"></script><script type="module" src="./hub-calculators.mjs?v=5"></script></body></html>';
 const skeleton='<!doctype html><html lang="en"><head><!--chrome:head--><!--/chrome:head--><!--chrome:links--><!--/chrome:links--></head><body><!--chrome:top--><!--/chrome:top-->'+main+tail;
 write('docs/calculators.html',sync(skeleton,pages.find(p=>p.file==='calculators.html')));
 // Search index: one row per hub calculator, and the moved worksheets point at their new page.

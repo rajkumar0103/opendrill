@@ -1,13 +1,18 @@
 import {analyse,bhaPackages,kinds,carriesCompression,steelWeight,STEEL_PPG} from './wob.mjs';
 
+import {pdfButton,stepPanel,num} from './steps-pdf.mjs';
+import {holeSteps} from './worksheet-steps.mjs';
+
 const $=s=>document.querySelector(s);
 const form=$('#wob-form'),rowsEl=$('#wob-rows'),status=$('#wob-status'),summary=$('#wob-summary'),tbody=$('#wob-table tbody'),working=$('#wob-working'),pick=$('#wob-package-select');
 const fmt=(x,d=0)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(x);
 const editor=$('#wob-editor'),compare=$('#wob-compare');
+const comparePanel=stepPanel($('#wob-comparison'),'hole-section-comparison-steps');
 const casing=['30″ conductor','20″','13⅜″','9⅝″','7″','4½″ liner'];
 const signed=x=>(x<0?'−':'+')+fmt(Math.abs(x),1);
 function compareHoles(active){
  compare.replaceChildren();
+ const results=[];
  bhaPackages.forEach((p,i)=>{
   const selected=pick.value===p.id;
   const a=selected?active:analyse({mud:p.mud,sections:p.rows,target:p.target});
@@ -15,10 +20,16 @@ function compareHoles(active){
   btn.onclick=()=>{if(!selected){pick.value=p.id;choose()}$('#wob-package').scrollIntoView();pick.focus({preventScroll:true})};
   const tr=el('tr',{},el('th',{scope:'row'},btn),el('td',{},casing[i]));
   if(selected)tr.setAttribute('aria-current','true');
+  if(a)results.push([p.hole,a]);
   if(a)for(const v of [fmt(a.mud,2),fmt(a.governing),fmt(a.factor,3),fmt(a.maxWob),fmt(a.target),signed(a.headroom),a.np?fmt(a.np.at,1):'Outside tally'])tr.append(el('td',{},v));
   else tr.append(el('td',{colSpan:7},'Check the selected inputs'));
   compare.append(tr);
  });
+ comparePanel.show(results.length?{title:'Weight on bit comparison by hole section',
+  inputs:results.map(([hole,a])=>[hole+' hole','mud '+num(a.mud)+' ppg, target '+num(a.target)+' lbf, factor '+num(a.factor)+', inclination '+num(a.inclination)+'°']),
+  steps:results.flatMap(([hole,a])=>holeSteps(hole,a)),
+  answers:results.map(([hole,a])=>[hole+' hole','factored WOB '+num(a.maxWob)+' lbf ('+(a.headroom<0?'short of':'meets')+' target)']),
+  notes:['The selected hole uses your edits; the others are teaching examples.']}:null);
 }
 function edit(f){editor.open=true;f.scrollIntoView({block:'center'});f.querySelector('input').focus({preventScroll:true})}
 $('#wob-edit-link').onclick=()=>{editor.open=true};

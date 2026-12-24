@@ -1,18 +1,27 @@
 import {hubModels,fmt} from './hub-catalogue.mjs';
+import {pdfButton} from './steps-pdf.mjs';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)];
 // Live inputs for every hub card. Each card runs the same model that built its worked example.
 for(const m of hubModels){
  const root=document.getElementById('hub-'+m.id);if(!root)continue;
  const form=root.querySelector('form'),out=root.querySelector('output'),list=root.querySelector('ol');
+ let report=null;
+ const pdf=pdfButton(()=>report,m.id+'-steps');list.after(pdf);
  const render=()=>{
-  list.replaceChildren();
+  list.replaceChildren();report=null;pdf.disabled=true;
   try{
    const r=m.run([...form.querySelectorAll('input')].map(e=>e.valueAsNumber));
    out.classList.remove('bad');out.textContent=fmt(r.value)+' '+m.unit;
    for(const [label,expr,value] of r.steps){const li=document.createElement('li'),code=document.createElement('code');code.textContent=expr+' ≈ '+fmt(value);li.append(label,code);list.append(li)}
+   report={title:m.title,
+    inputs:[...form.querySelectorAll('input')].map((e,i)=>[m.fields[i][0],e.value]),
+    steps:r.steps.map(([label,expr,value])=>[label,expr+' ≈ '+fmt(value)]),
+    answers:[[m.title,fmt(r.value)+' '+m.unit]],notes:[m.why,m.derive,m.limit]};
+   pdf.disabled=false;
   }catch(e){out.textContent=e.message;out.classList.add('bad')}
  };
  form.hidden=false;form.oninput=render;form.onreset=()=>requestAnimationFrame(render);form.onsubmit=e=>{e.preventDefault();render()};
+ render();
 }
 // One search box for every calculator on the page: the 22 drilling tools use their own filter,
 // the 24 service calculators and the hub cards are matched on their text.

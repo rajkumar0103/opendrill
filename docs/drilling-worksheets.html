@@ -226,7 +226,7 @@ function render(){
 wb.addEventListener('input',render);wb.addEventListener('submit',e=>{e.preventDefault();render();});
 document.querySelector('#wb-add').addEventListener('click',()=>{const e=add();render();e.querySelector('input').focus();});
 document.querySelector('#wb-example').addEventListener('click',()=>{rows.replaceChildren();sample.forEach(add);for(const [k,v] of Object.entries({collars:270,heavy:300,pipe:8230}))wb.querySelector('[data-string='+k+']').value=v;render();});
-document.querySelector('#wb-example').click();</script><script type="module" src="./wob-package.mjs"></script><script type="module">
+document.querySelector('#wb-example').click();</script><script type="module" src="./wob-package.mjs"></script><script type="module" src="./worksheet-steps-ui.mjs"></script><script type="module">
 import {downloadReport} from './report.mjs';
 const clean=n=>n.textContent.trim();
 document.getElementById('wob-pdf').addEventListener('click',()=>{
