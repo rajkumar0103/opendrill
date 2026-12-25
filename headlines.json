@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T01:53:51+00:00",
+  "checked": "2026-12-25T09:03:42+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,12 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Atlantic LNG rates flat, Pacific rates down this week",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/americas/atlantic-lng-rates-flat-pacific-rates-down-this-week/202183/",
+      "published": "2026-12-25T08:49:59+00:00"
+    },
     {
       "title": "Oil Gives Back War Premium After Tanker Attacks Spark Rally",
       "source": "OilPrice.com",
@@ -600,12 +606,6 @@
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Factories-Lose-Power-as-Gas-Shortages-Worsen.html",
       "published": "2026-12-18T17:30:00+00:00"
-    },
-    {
-      "title": "Iran’s Escalation Threatens to Send Oil Prices Even Higher",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Irans-Escalation-Threatens-to-Send-Oil-Prices-Even-Higher.html",
-      "published": "2026-12-18T16:00:00+00:00"
     }
   ]
 }
