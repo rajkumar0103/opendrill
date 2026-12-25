@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T16:37:46+00:00",
+  "checked": "2026-12-25T21:38:39+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,12 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Can Nigeria Become an Oil Powerhouse and a Clean Energy Leader?",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Energy-General/Can-Nigeria-Become-an-Oil-Powerhouse-and-a-Clean-Energy-Leader.html",
+      "published": "2026-12-25T20:00:00+00:00"
+    },
     {
       "title": "Petrobras’s Next Rig Round: What the Numbers Say About 2027",
       "source": "Offshore Engineer",
@@ -600,12 +606,6 @@
       "source": "LNG Prime",
       "url": "https://lngprime.com/contracts-and-tenders/equinor-to-supply-two-lng-cargoes-to-bulgargaz/201890/",
       "published": "2026-12-21T05:18:00+00:00"
-    },
-    {
-      "title": "Nord Gas Solutions to supply regas module for Energos FSRU",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/nord-gas-solutions-to-supply-regas-module-for-energos-fsru/201934/",
-      "published": "2026-12-21T05:17:19+00:00"
     }
   ]
 }
