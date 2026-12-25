@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T09:03:42+00:00",
+  "checked": "2026-12-25T16:37:46+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -8,10 +8,46 @@
   ],
   "items": [
     {
+      "title": "Petrobras’s Next Rig Round: What the Numbers Say About 2027",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545355-petrobras-s-next-rig-round-what-the-numbers-say-about-2027",
+      "published": "2026-12-25T13:16:17+00:00"
+    },
+    {
+      "title": "EIG’s MidOcean Takes Bigger Slice of Australia's Gorgon LNG Project",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545353-eig-s-midocean-takes-bigger-slice-of-australia-s-gorgon-lng-project",
+      "published": "2026-12-25T13:02:13+00:00"
+    },
+    {
+      "title": "Energean, INA Move Closer to First Gas Offshore Croatia",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545354-energean-ina-move-closer-to-first-gas-offshore-croatia",
+      "published": "2026-12-25T12:47:07+00:00"
+    },
+    {
+      "title": "ExxonMobil to Exit South West Crete Block in Helleniq Deal",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545352-exxonmobil-to-exit-south-west-crete-block-in-helleniq-deal",
+      "published": "2026-12-25T12:20:23+00:00"
+    },
+    {
+      "title": "LNG Prime announces collective breaks",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/corporate/lng-prime-announces-collective-breaks/201611/",
+      "published": "2026-12-25T11:24:21+00:00"
+    },
+    {
       "title": "Atlantic LNG rates flat, Pacific rates down this week",
       "source": "LNG Prime",
       "url": "https://lngprime.com/americas/atlantic-lng-rates-flat-pacific-rates-down-this-week/202183/",
-      "published": "2026-12-25T08:49:59+00:00"
+      "published": "2026-12-25T11:19:59+00:00"
+    },
+    {
+      "title": "Pakistan seeks spot LNG cargo for next week",
+      "source": "LNG Prime",
+      "url": "https://lngprime.com/asia/pakistan-seeks-spot-lng-cargo-for-next-week/202221/",
+      "published": "2026-12-25T11:18:25+00:00"
     },
     {
       "title": "Oil Gives Back War Premium After Tanker Attacks Spark Rally",
@@ -570,42 +606,6 @@
       "source": "LNG Prime",
       "url": "https://lngprime.com/asia/nord-gas-solutions-to-supply-regas-module-for-energos-fsru/201934/",
       "published": "2026-12-21T05:17:19+00:00"
-    },
-    {
-      "title": "PV Gas seeks fresh spot LNG cargo",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/pv-gas-seeks-fresh-spot-lng-cargo/201911/",
-      "published": "2026-12-21T05:16:56+00:00"
-    },
-    {
-      "title": "Oil Exports through Hormuz Have Rebounded, At A Cost",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Oil-Exports-through-Hormuz-Have-Rebounded-At-A-Cost.html",
-      "published": "2026-12-21T00:00:00+00:00"
-    },
-    {
-      "title": "Australia’s Largest Untapped Gas Resource Faces a Funding Crunch",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Energy-General/Australias-Largest-Untapped-Gas-Resource-Faces-a-Funding-Crunch.html",
-      "published": "2026-12-19T16:00:00+00:00"
-    },
-    {
-      "title": "Houthis Claim Attacks on Two Saudi Oil Refineries",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html",
-      "published": "2026-12-18T21:30:00+00:00"
-    },
-    {
-      "title": "U.S. Oil Drilling Continues to Increase",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/US-Oil-Drilling-Continues-to-Increase.html",
-      "published": "2026-12-18T19:00:00+00:00"
-    },
-    {
-      "title": "Iran's Factories Lose Power as Gas Shortages Worsen",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Irans-Factories-Lose-Power-as-Gas-Shortages-Worsen.html",
-      "published": "2026-12-18T17:30:00+00:00"
     }
   ]
 }
