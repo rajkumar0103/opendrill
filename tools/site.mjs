@@ -89,7 +89,7 @@ export function sync(html,p){
  if(p.custom)return put(put(put(html,'links',shell),'top',top(p)),'foot',foot());
  return put(put(put(put(html,'head',head(p)),'links',links(p)+shell),'top',top(p)),'foot',foot());
 }
-export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.filter(p=>p.file).map(p=>' <url><loc>'+SITE+(p.file==='index.html'?'':p.file)+'</loc></url>').join('\n')+'\n</urlset>\n';}
+export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pages.filter(p=>p.file).map(p=>p.file==='index.html'?'':p.file),'curriculum/'].map(path=>' <url><loc>'+SITE+path+'</loc></url>').join('\n')+'\n</urlset>\n';}
 export const robots=()=>'User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n';
 
 function structured(p){
