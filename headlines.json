@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T01:10:53+00:00",
+  "checked": "2026-12-28T08:11:55+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,18 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "India’s LPG Imports Could Surge 30% by 2030",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Indias-LPG-Imports-Could-Surge-30-by-2030.html",
+      "published": "2026-12-28T07:30:00+00:00"
+    },
+    {
+      "title": "Oil Prices Hold Steady as US Pushes for Direct Talks With Iran",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Hold-Steady-as-US-Pushes-for-Direct-Talks-With-Iran.html",
+      "published": "2026-12-28T05:55:00+00:00"
+    },
     {
       "title": "Inside The U.S. Oil Play Unlocking Iraq’s 12 Million Bpd Megafield Reset",
       "source": "OilPrice.com",
@@ -594,18 +606,6 @@
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html",
       "published": "2026-12-21T07:30:00+00:00"
-    },
-    {
-      "title": "Oil Prices Rise as Houthis Target Saudi Refineries Again",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Houthis-Target-Saudi-Refineries-Again.html",
-      "published": "2026-12-21T05:45:00+00:00"
-    },
-    {
-      "title": "Langh Ship orders more LNG-powered vessels backed by Outokumpu charters",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/langh-ship-orders-more-lng-powered-vessels-backed-by-outokumpu-charters/201942/",
-      "published": "2026-12-21T05:28:25+00:00"
     }
   ]
 }
