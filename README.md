@@ -48,7 +48,7 @@ All examples are fictional. No physical flow simulation, well-control decision s
 
 ## Foundation course notes
 
-[Foundation lessons](https://rajkumar0103.github.io/opendrill/lessons.html) present the course on the website, with the source notes in [content/lessons](content/lessons/README.md). The series covers units, fluids and geology through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle., from units, fluids and geology through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle. These are educational notes, not a certified course or operating guidance.
+[Foundation lessons](https://rajkumar0103.github.io/opendrill/lessons.html) present the course on the website, with the source notes in [content/lessons](content/lessons/README.md). The series covers units, fluids and geology through drilling, completions, well testing and petroleum economics, plus the end-to-end drilling lifecycle. These are educational notes, not a certified course or operating guidance.
 
 ## Drilling equipment and standards notes
 
@@ -60,7 +60,7 @@ All examples are fictional. No physical flow simulation, well-control decision s
 
 ## 3D virtual rig
 
-[Open the 3D rig](https://rajkumar0103.github.io/opendrill/rig3d.html): orbit a generic, simplified land rig and select equipment to see its role, the matching academy chapter and related calculator. Requires WebGL and loads Three.js from a CDN; it is not to scale and not an equipment or rig-layout reference.
+[Open the 3D rig](https://rajkumar0103.github.io/opendrill/rig3d.html): orbit a generic, simplified land rig and select equipment to see its role, the matching academy chapter and related calculator. Requires WebGL and uses a locally bundled Three.js build; it is not to scale and not an equipment or rig-layout reference.
 
 ## 3D wellbore explorer
 
