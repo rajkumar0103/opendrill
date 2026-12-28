@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T08:11:55+00:00",
+  "checked": "2026-12-28T12:08:14+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,54 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Seagems’ Jade MPSV Up for $30M Subsea Campaign Offshore Brazil",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545364-seagems-jade-mpsv-up-for-30m-subsea-campaign-offshore-brazil",
+      "published": "2026-12-28T10:38:06+00:00"
+    },
+    {
+      "title": "Trump Attacks Cuba After Nearly a Year of Oil Blockade",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Trump-Attacks-Cuba-After-Nearly-a-Year-of-Oil-Blockade.html",
+      "published": "2026-12-28T10:31:00+00:00"
+    },
+    {
+      "title": "Aker Solutions Secures Equinor Contract for Åsgard B Gas Tie-Back",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545363-aker-solutions-secures-equinor-contract-for-sgard-b-gas-tie-back",
+      "published": "2026-12-28T10:27:48+00:00"
+    },
+    {
+      "title": "Dolphin Drilling's Semi-Sub Rig Starts Drilling for Repsol off Spain",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545362-dolphin-drilling-s-semi-sub-rig-starts-drilling-for-repsol-off-spain",
+      "published": "2026-12-28T10:22:16+00:00"
+    },
+    {
+      "title": "$80 Oil Could Be the New Normal in 2027",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/80-Oil-Could-Be-the-New-Normal-in-2027.html",
+      "published": "2026-12-28T10:00:00+00:00"
+    },
+    {
+      "title": "Russia Shifts LNG Focus to New Markets as Europe Closes Door",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545359-russia-shifts-lng-focus-to-new-markets-as-europe-closes-door",
+      "published": "2026-12-28T09:44:02+00:00"
+    },
+    {
+      "title": "Petrovietnam Gas Breaks Ground on $1.16B LNG Terminal",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545358-petrovietnam-gas-breaks-ground-on-1-16b-lng-terminal",
+      "published": "2026-12-28T09:39:43+00:00"
+    },
+    {
+      "title": "Iraq Shifts the Risks of Hormuz Oil Shipments to Buyers",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Shifts-the-Risks-of-Hormuz-Oil-Shipments-to-Buyers.html",
+      "published": "2026-12-28T08:50:25+00:00"
+    },
     {
       "title": "India’s LPG Imports Could Surge 30% by 2030",
       "source": "OilPrice.com",
@@ -558,54 +606,6 @@
       "source": "LNG Prime",
       "url": "https://lngprime.com/americas/baker-hughes-scores-rio-grande-lng-work/201956/",
       "published": "2026-12-21T12:08:16+00:00"
-    },
-    {
-      "title": "Amplitude Energy Confirms Gas Potential at Well off Australia",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545243-amplitude-energy-confirms-gas-potential-at-well-off-australia",
-      "published": "2026-12-21T12:01:54+00:00"
-    },
-    {
-      "title": "Goldman Sachs Sees Upside Risk for Oil After $30 Price Crash",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Sees-Upside-Risk-for-Oil-After-30-Price-Crash.html",
-      "published": "2026-12-21T10:45:00+00:00"
-    },
-    {
-      "title": "Mubadala Energy Takes FID on Indonesia’s Gas Development, Eyes 2029 Start",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545235-mubadala-energy-takes-fid-on-indonesia-s-gas-development-eyes-2029-start",
-      "published": "2026-12-21T10:17:34+00:00"
-    },
-    {
-      "title": "Hanwha Power Taps Nord Gas Solutions for FSRU Regasification Plant",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545234-hanwha-power-taps-nord-gas-solutions-for-fsru-regasification-plant",
-      "published": "2026-12-21T10:00:44+00:00"
-    },
-    {
-      "title": "Canada Says New Oil Pipeline Is Critical to National Security",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Canada-Says-New-Oil-Pipeline-Is-Critical-to-National-Security.html",
-      "published": "2026-12-21T09:30:00+00:00"
-    },
-    {
-      "title": "China’s LNG imports down 4.2 percent in November",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/chinas-lng-imports-down-4-2-percent-in-november/201918/",
-      "published": "2026-12-21T09:15:22+00:00"
-    },
-    {
-      "title": "Edison says QatarEnergy extends force majeure until early May 2027",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/middle-east/edison-says-qatarenergy-extends-force-majeure-until-early-may-2027/201903/",
-      "published": "2026-12-21T07:32:09+00:00"
-    },
-    {
-      "title": "Drones Hit Two Oil Tankers Off Iraq as Gulf Attacks Intensify",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Drones-Hit-Two-Oil-Tankers-Off-Iraq-as-Gulf-Attacks-Intensify.html",
-      "published": "2026-12-21T07:30:00+00:00"
     }
   ]
 }
