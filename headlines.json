@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T12:08:14+00:00",
+  "checked": "2026-12-28T19:06:23+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,36 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Trump’s LNG Play to Pull Iraq Out of Iran’s Orbit",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Natural-Gas/Trumps-LNG-Play-to-Pull-Iraq-Out-of-Irans-Orbit.html",
+      "published": "2026-12-28T18:00:00+00:00"
+    },
+    {
+      "title": "Nigeria and Algeria Advance $13 Billion Trans-Saharan Gas Pipeline",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-and-Algeria-Advance-13-Billion-Trans-Saharan-Gas-Pipeline.html",
+      "published": "2026-12-28T16:30:00+00:00"
+    },
+    {
+      "title": "U.S. Oil Reserve Sinks to 255.7 Million Barrels, Lowest Since 1982",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Oil-Reserve-Sinks-to-2557-Million-Barrels-Lowest-Since-1982.html",
+      "published": "2026-12-28T15:30:00+00:00"
+    },
+    {
+      "title": "Asia Bargains for Better Term Oil Supply Deals for 2027",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Asia-Bargains-for-Better-Term-Oil-Supply-Deals-for-2027.html",
+      "published": "2026-12-28T14:00:00+00:00"
+    },
+    {
+      "title": "European Gas Prices Near Four-Month Low as Stock Draws Slow",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Near-Four-Month-Low-as-Stock-Draws-Slow.html",
+      "published": "2026-12-28T12:30:00+00:00"
+    },
     {
       "title": "Seagems’ Jade MPSV Up for $30M Subsea Campaign Offshore Brazil",
       "source": "Offshore Engineer",
@@ -576,36 +606,6 @@
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Latest-Energy-News/World-News/Australias-Gas-Earnings-to-Top-Gold-Exports-as-LNG-Prices-Soar.html",
       "published": "2026-12-21T15:30:00+00:00"
-    },
-    {
-      "title": "EU natural gas storage levels are the lowest since 2012",
-      "source": "U.S. EIA",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68645",
-      "published": "2026-12-21T14:00:00+00:00"
-    },
-    {
-      "title": "Libyan Firm Boasts More Oil and Gas at Al-Khair Field",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Libyan-Firm-Boasts-More-Oil-and-Gas-at-Al-Khair-Field.html",
-      "published": "2026-12-21T14:00:00+00:00"
-    },
-    {
-      "title": "KOIL Energy Bags Five-Year Subsea Equipment Supply Deal",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545247-koil-energy-bags-five-year-subsea-equipment-supply-deal",
-      "published": "2026-12-21T13:27:26+00:00"
-    },
-    {
-      "title": "European Gas Prices Crash 5% On Record LNG Influx",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Prices-Crash-5-On-Record-LNG-Influx.html",
-      "published": "2026-12-21T13:00:00+00:00"
-    },
-    {
-      "title": "Baker Hughes scores Rio Grande LNG work",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/americas/baker-hughes-scores-rio-grande-lng-work/201956/",
-      "published": "2026-12-21T12:08:16+00:00"
     }
   ]
 }
