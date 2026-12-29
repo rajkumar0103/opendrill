@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T19:06:23+00:00",
+  "checked": "2026-12-29T02:26:44+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,36 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Is Greece Europe’s Last Great Gas Exploration Frontier?",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Natural-Gas/Is-Greece-Europes-Last-Great-Gas-Exploration-Frontier.html",
+      "published": "2026-12-29T00:00:00+00:00"
+    },
+    {
+      "title": "Why Iraq Won't Leave OPEC in 2027",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Why-Iraq-Wont-Leave-OPEC-in-2027.html",
+      "published": "2026-12-28T23:00:00+00:00"
+    },
+    {
+      "title": "Europe’s Russian LNG Ban Arrives With Gas Storage at Five-Year Low",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Europes-Russian-LNG-Ban-Arrives-With-Gas-Storage-at-Five-Year-Low.html",
+      "published": "2026-12-28T22:00:00+00:00"
+    },
+    {
+      "title": "Patagonia Wants a Share of Argentina’s $51 Billion LNG Boom",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Natural-Gas/Patagonia-Wants-a-Share-of-Argentinas-51-Billion-LNG-Boom.html",
+      "published": "2026-12-28T20:00:00+00:00"
+    },
+    {
+      "title": "U.S. Goods Trade Deficit Hits Record as Gulf Coast Crude Exports Slump",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Goods-Trade-Deficit-Hits-Record-as-Gulf-Coast-Crude-Exports-Slump.html",
+      "published": "2026-12-28T19:30:00+00:00"
+    },
     {
       "title": "Trump’s LNG Play to Pull Iraq Out of Iran’s Orbit",
       "source": "OilPrice.com",
@@ -576,36 +606,6 @@
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Energy/Crude-Oil/Big-Oil-Resists-Spending-Spree-Despite-Record-2026-Windfall.html",
       "published": "2026-12-21T21:00:00+00:00"
-    },
-    {
-      "title": "Can NABEP’s Oil Expansion Help Revive Venezuela?",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Venezuelas-Oil-Revival-Raises-Questions-Over-Who-Really-Benefits.html",
-      "published": "2026-12-21T20:00:00+00:00"
-    },
-    {
-      "title": "Saudi Arabia Pumps More Crude Than in January but Exports Less",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Saudi-Arabia-Pumps-More-Crude-Than-in-January-but-Exports-Less.html",
-      "published": "2026-12-21T19:30:00+00:00"
-    },
-    {
-      "title": "ExxonMobil Wins Brazil's First Bacalhau Cargo Since Shutdown",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/ExxonMobil-Wins-Brazils-First-Bacalhau-Cargo-Since-Shutdown.html",
-      "published": "2026-12-21T18:30:00+00:00"
-    },
-    {
-      "title": "Russia’s LNG Output Remains Flat at 32.9 Million Tons as EU Ban Looms",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Russias-LNG-Output-Remains-Flat-at-329-Million-Tons-as-EU-Ban-Looms.html",
-      "published": "2026-12-21T16:30:00+00:00"
-    },
-    {
-      "title": "Australia’s Gas Earnings to Top Gold Exports as LNG Prices Soar",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Australias-Gas-Earnings-to-Top-Gold-Exports-as-LNG-Prices-Soar.html",
-      "published": "2026-12-21T15:30:00+00:00"
     }
   ]
 }
