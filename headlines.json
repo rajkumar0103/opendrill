@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T10:03:27+00:00",
+  "checked": "2026-12-29T18:04:27+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,66 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Brent Near $90, Russian Oil Below $50 as Discounts Hit Records",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Near-90-Russian-Oil-Below-50-as-Discounts-Hit-Records.html",
+      "published": "2026-12-29T17:30:00+00:00"
+    },
+    {
+      "title": "Dangote Refinery Increasingly Relies on Domestic Nigerian Crude",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Refinery-Increasingly-Relies-on-Domestic-Nigerian-Crude.html",
+      "published": "2026-12-29T16:30:00+00:00"
+    },
+    {
+      "title": "Hormuz Tensions Keep Brent Above $90 Into Year-End",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html",
+      "published": "2026-12-29T16:15:00+00:00"
+    },
+    {
+      "title": "UAE’s Economy to Surge 9.4% in 2027 as Oil Output Jumps",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/UAEs-Economy-to-Surge-94-in-2027-as-Oil-Output-Jumps.html",
+      "published": "2026-12-29T15:30:00+00:00"
+    },
+    {
+      "title": "U.S. natural gas pipeline exports to Mexico hit record high in 3rd quarter 2026",
+      "source": "U.S. EIA",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68664",
+      "published": "2026-12-29T14:00:00+00:00"
+    },
+    {
+      "title": "Iraq Trucks Crude to Syria as Hormuz Attacks Mount",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iraq-Trucks-Crude-to-Syria-as-Hormuz-Attacks-Mount.html",
+      "published": "2026-12-29T12:30:00+00:00"
+    },
+    {
+      "title": "UAE Subsea Firm Adds Multi-Vessel Offshore Project to Work Backlog",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545386-uae-subsea-firm-adds-multi-vessel-offshore-project-to-work-backlog",
+      "published": "2026-12-29T11:39:45+00:00"
+    },
+    {
+      "title": "Bacalhau FPSO Resumes Oil Production off Brazil After Shutdown",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545383-bacalhau-fpso-resumes-oil-production-off-brazil-after-shutdown",
+      "published": "2026-12-29T11:05:28+00:00"
+    },
+    {
+      "title": "Tanker Giants Rake In $27 Billion as Hormuz Crisis Sends Rates Soaring",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Giants-Rake-In-27-Billion-as-Hormuz-Crisis-Sends-Rates-Soaring.html",
+      "published": "2026-12-29T11:00:00+00:00"
+    },
+    {
+      "title": "Seatrium Secures $2.3B Contract for Mexico's Amigo LNG Project",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545382-seatrium-secures-2-3b-contract-for-mexico-s-amigo-lng-project",
+      "published": "2026-12-29T10:36:46+00:00"
+    },
     {
       "title": "Experts Question Trump’s Claim That Cuba Threatened U.S. Oil Refineries",
       "source": "OilPrice.com",
@@ -546,66 +606,6 @@
       "source": "LNG Prime",
       "url": "https://lngprime.com/middle-east/ukmto-reports-lng-carrier-incident-off-uae/202018/",
       "published": "2026-12-22T10:07:26+00:00"
-    },
-    {
-      "title": "India’s LNG imports climb in November",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/indias-lng-imports-climb-in-november/202008/",
-      "published": "2026-12-22T09:52:28+00:00"
-    },
-    {
-      "title": "MSC Cruises orders four LNG-powered ships at Meyer Werft",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/europe/msc-cruises-orders-four-lng-powered-ships-at-meyer-werft/202027/",
-      "published": "2026-12-22T09:50:51+00:00"
-    },
-    {
-      "title": "Iran Claims Two More Oil Tankers Hit Naval Mines in Hormuz",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Claims-Two-More-Oil-Tankers-Hit-Naval-Mines-in-Hormuz.html",
-      "published": "2026-12-22T09:45:00+00:00"
-    },
-    {
-      "title": "Baker Hughes Extends Rio Grande LNG Role with New Services Contract",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545265-baker-hughes-extends-rio-grande-lng-role-with-new-services-contract",
-      "published": "2026-12-22T09:41:43+00:00"
-    },
-    {
-      "title": "DeepOcean Lands US Gulf Subsea Installation Deal for Edda Freya Vessel",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545264-deepocean-lands-us-gulf-subsea-installation-deal-for-edda-freya-vessel",
-      "published": "2026-12-22T09:36:56+00:00"
-    },
-    {
-      "title": "QatarEnergy Seals Three-Year LNG Supply Deal with South Korea's KOGAS",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545263-qatarenergy-seals-three-year-lng-supply-deal-with-south-korea-s-kogas",
-      "published": "2026-12-22T09:33:34+00:00"
-    },
-    {
-      "title": "BW Offshore Takes Larger Share in Barossa Field FPSO",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545262-bw-offshore-takes-larger-share-in-barossa-field-fpso",
-      "published": "2026-12-22T09:26:18+00:00"
-    },
-    {
-      "title": "EIG’s MidOcean boosts Gorgon LNG stake",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/americas/eigs-midocean-boosts-gorgon-lng-stake/201996/",
-      "published": "2026-12-22T09:17:20+00:00"
-    },
-    {
-      "title": "Norwegian Oil and Gas Production Falls Below Expectations",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545261-norwegian-oil-and-gas-production-falls-below-expectations",
-      "published": "2026-12-22T09:11:43+00:00"
-    },
-    {
-      "title": "RBC Challenges 2027 Oil Glut Forecasts and Warns of $120 Crude",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/RBC-Challenges-2027-Oil-Glut-Forecasts-and-Warns-of-120-Crude.html",
-      "published": "2026-12-22T07:30:00+00:00"
     }
   ]
 }
