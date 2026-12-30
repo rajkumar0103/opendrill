@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T03:45:48+00:00",
+  "checked": "2026-12-30T11:21:24+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,48 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Houthis Claim Attacks on Saudi Energy Facilities as Tanker Is Hit",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Saudi-Energy-Facilities-as-Tanker-Is-Hit.html",
+      "published": "2026-12-30T10:45:00+00:00"
+    },
+    {
+      "title": "Geoquip's Converted Geotech Drilling Vessel Bound for Australia",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545405-geoquip-s-converted-geotech-drilling-vessel-bound-for-australia",
+      "published": "2026-12-30T10:27:44+00:00"
+    },
+    {
+      "title": "Frontera, Excelerate Finalize FSRU Deal for Colombia LNG Project",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545401-frontera-excelerate-finalize-fsru-deal-for-colombia-lng-project",
+      "published": "2026-12-30T10:02:07+00:00"
+    },
+    {
+      "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html",
+      "published": "2026-12-30T09:30:00+00:00"
+    },
+    {
+      "title": "LNG Tankers Change Course After Trump’s Strikes on Cuba",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/LNG-Tankers-Change-Course-After-Trumps-Strikes-on-Cuba.html",
+      "published": "2026-12-30T08:15:00+00:00"
+    },
+    {
+      "title": "India’s Oil Refiners Could Derail the Rupee’s Recovery",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Indias-Oil-Refiners-Could-Derail-the-Rupees-Recovery.html",
+      "published": "2026-12-30T07:15:00+00:00"
+    },
+    {
+      "title": "Oil Prices Slip as Massive U.S. Crude Build Overshadows Houthi Attacks",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Massive-US-Crude-Build-Overshadows-Houthi-Attacks.html",
+      "published": "2026-12-30T06:00:00+00:00"
+    },
     {
       "title": "Why India Just Joined Trump’s Secretive 100-Year Venezuela Oil Power Play",
       "source": "OilPrice.com",
@@ -564,48 +606,6 @@
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Energy/Crude-Oil/Industry-Surveys-Point-To-Higher-Oil-for-Longer.html",
       "published": "2026-12-23T01:00:00+00:00"
-    },
-    {
-      "title": "Iranian Oil Still Moved Through Iraq in November Despite U.S. Blockade, FGE Says",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Iranian-Oil-Still-Moved-Through-Iraq-in-November-Despite-US-Blockade-FGE-Says.html",
-      "published": "2026-12-23T00:00:00+00:00"
-    },
-    {
-      "title": "US Petroleum Inventories See Big Gains",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Petroleum-Inventories-See-Big-Gains.html",
-      "published": "2026-12-22T22:00:00+00:00"
-    },
-    {
-      "title": "OPEC Loses Its Grip on Oil Markets After Iran War",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/OPEC-Loses-Its-Grip-on-Oil-Markets-After-Iran-War.html",
-      "published": "2026-12-22T21:00:00+00:00"
-    },
-    {
-      "title": "Iraq’s Oil Smuggling Crackdown Could Make or Break Its Prime Minister",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Geopolitics/Middle-East/Iraqs-Oil-Smuggling-Crackdown-Could-Make-or-Break-Its-Prime-Minister.html",
-      "published": "2026-12-22T20:00:00+00:00"
-    },
-    {
-      "title": "Nigeria Bets $2.5 Billion on Turning Wasted Gas Into Exports",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-Bets-25-Billion-on-Turning-Wasted-Gas-Into-Exports.html",
-      "published": "2026-12-22T18:30:00+00:00"
-    },
-    {
-      "title": "Rubio Suggests the Iran War Is Becoming the New Normal for Global Oil Markets",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Energy-General/Rubio-Suggests-the-Iran-War-Is-Becoming-the-New-Normal-for-Global-Oil-Markets.html",
-      "published": "2026-12-22T18:00:00+00:00"
-    },
-    {
-      "title": "Brent Surges to $94 in Pre-Christmas Rally",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Brent-Surges-to-94-in-Pre-Christmas-Rally.html",
-      "published": "2026-12-22T16:39:00+00:00"
     }
   ]
 }
