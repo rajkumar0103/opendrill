@@ -21,6 +21,7 @@ const I={
  well:'<path d="M8 2v8c0 6 4 6 8 12M11 2v8c0 4 2 5 5 9"/>'
 };
 export const pages=[
+ {file:'clear-path.html',href:'./clear-path.html',group:'learn',nav:'Petroleum clear path',icon:'learn',title:'Petroleum Engineering Clear Path | OpenDrill',description:'All 25 petroleum engineering subjects in a clear beginner to field-ready path: detailed topics, formulas, worked examples, common mistakes and interview questions.'},
  {file:'academy.html',href:'./academy.html',nav:'Learning roadmap',title:'Petroleum engineering learning roadmap | OpenDrill',description:'Follow eight stages of the petroleum lifecycle with foundation lessons, drilling chapters, visual labs and applied exercises.'},
  {file:'field.html',href:'./field.html',nav:'Interactive petroleum field',css:['./landing.css'],title:'Interactive petroleum field | OpenDrill',description:'Explore onshore and offshore wells in a conceptual coastal field and inspect simulated field measurements.'},
  {file:'industry.html',href:'./industry.html',nav:'Oil and gas news',css:['./news.css'],title:'Oil and gas industry news | OpenDrill',description:'Browse oil and gas headlines by publisher and subject, with links to the original reports.'},
@@ -69,7 +70,7 @@ export function top(p){
 }
 export const siteMap=[
  {label:'Home',files:['index']},
- {label:'Academy',files:['academy','lessons','learn','case','construction']},
+ {label:'Academy',files:['clear-path','academy','lessons','learn','case','construction']},
  {label:'Engineering tools',files:['tools','calculators','drilling-worksheets','wellsite','subsurface','bha','packages','ddr','survey']},
  {label:'Simulation lab',files:['field','rig3d','wellbore3d','visual-lab','forecast']},
  {label:'Career centre',files:['interview','troubleshooting']},
@@ -79,9 +80,9 @@ export const siteMap=[
 ];
 export function foot(){
  const col=g=>'<div><strong class="foot-h">'+esc(g.label)+'</strong>'+g.files.map(f=>{const x=byFile(f+'.html');return '<a href="'+x.href+'">'+esc(x.nav)+'</a>'}).join('')+'</div>';
- return '<footer class="od-foot"><nav class="foot-map" aria-label="Site map">'+siteMap.filter(g=>g.files.length>1).map(col).join('')+'</nav><div class="foot-base"><small>Educational use only · Free and open source</small><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></div></footer></div>';
+ return '<footer class="od-foot"><nav class="foot-map" aria-label="Site map">'+siteMap.filter(g=>g.files.length>1).map(col).join('')+'</nav><div class="foot-base"><small class="built-by">Built by Raj Kumar Mandapalli · Educational use only · Free and open source</small><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></div></footer></div>';
 }
-export const shell='<link rel="stylesheet" href="./control.css"><link rel="stylesheet" href="./platform.css"><script src="./theme.js"></script><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
+export const shell='<link rel="stylesheet" href="./opendrill-theme.css"><link rel="stylesheet" href="./control.css"><link rel="stylesheet" href="./platform.css"><script src="./theme.js"></script><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
 export const regions={head:'chrome:head',links:'chrome:links',top:'chrome:top',foot:'chrome:foot'};
 export function sync(html,p){
  const put=(src,key,body)=>{const a='<!--'+regions[key]+'-->',b='<!--/'+regions[key]+'-->',i=src.indexOf(a),j=src.indexOf(b);
@@ -93,7 +94,7 @@ export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlse
 export const robots=()=>'User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n';
 
 function structured(p){
- const org={'@type':'Organization',name:'OpenDrill',url:SITE};
+ const org={'@type':'Organization',name:'OpenDrill',url:SITE,founder:{'@type':'Person',name:'Raj Kumar Mandapalli'}};
  const obj=p.file==='learn.html'?{'@type':'Course',provider:org}:p.file==='calculators.html'?{'@type':'SoftwareApplication',applicationCategory:'EducationalApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{'@type':'WebPage'};
- return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...obj,name:p.title,description:p.description})+'</script>';
+ return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...obj,name:p.title,description:p.description,author:{'@type':'Person',name:'Raj Kumar Mandapalli'}})+'</script>';
 }
