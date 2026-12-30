@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T11:21:24+00:00",
+  "checked": "2026-12-30T18:44:00+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,48 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Russia's Biggest Arctic LNG Plant Slows Before EU Ban",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
+      "published": "2026-12-30T18:00:00+00:00"
+    },
+    {
+      "title": "Brazil's Pre-Salt Mero Oilfield Tops 800,000 Barrels a Day",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Brazils-Pre-Salt-Mero-Oilfield-Tops-800000-Barrels-a-Day.html",
+      "published": "2026-12-30T17:30:00+00:00"
+    },
+    {
+      "title": "US Petroleum Inventories See Major Growth As Year Ends",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html",
+      "published": "2026-12-30T15:56:00+00:00"
+    },
+    {
+      "title": "Nigeria Boosts Oil Production as It Targets 2 Million Bpd Next Year",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Nigeria-Boosts-Oil-Production-as-It-Targets-2-Million-Bpd-Next-Year.html",
+      "published": "2026-12-30T15:30:00+00:00"
+    },
+    {
+      "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
+      "source": "U.S. EIA",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+      "published": "2026-12-30T14:00:00+00:00"
+    },
+    {
+      "title": "Europe's Gas Prices Sink to Their Lowest Level Since August",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Europes-Gas-Prices-Sink-to-Their-Lowest-Level-Since-August.html",
+      "published": "2026-12-30T13:30:00+00:00"
+    },
+    {
+      "title": "Power Beneath the Surface: The Evolution of Subsea Energy Storage",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545409-power-beneath-the-surface-the-evolution-of-subsea-energy-storage",
+      "published": "2026-12-30T12:02:06+00:00"
+    },
     {
       "title": "Houthis Claim Attacks on Saudi Energy Facilities as Tanker Is Hit",
       "source": "OilPrice.com",
@@ -564,48 +606,6 @@
       "source": "Offshore Engineer",
       "url": "https://www.oedigital.com/news/545298-oil-prices-slide-as-trump-signals-no-immediate-action-against-iran",
       "published": "2026-12-23T09:14:53+00:00"
-    },
-    {
-      "title": "Venture Global, PTT seal 20-year LNG SPA",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/americas/venture-global-ptt-seal-20-year-lng-spa/202059/",
-      "published": "2026-12-23T08:29:17+00:00"
-    },
-    {
-      "title": "Nakilat’s LNG carrier damaged in Arabian Gulf",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/middle-east/nakilats-lng-carrier-damaged-in-arabian-gulf/202065/",
-      "published": "2026-12-23T08:28:22+00:00"
-    },
-    {
-      "title": "Woodside ships first Scarborough LNG cargo",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/australia-and-oceania/woodside-ships-first-scarborough-lng-cargo/202052/",
-      "published": "2026-12-23T07:46:00+00:00"
-    },
-    {
-      "title": "Woodside Ships First LNG From $12.5 Billion Scarborough Project",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Woodside-Ships-First-LNG-From-125-Billion-Scarborough-Project.html",
-      "published": "2026-12-23T07:35:00+00:00"
-    },
-    {
-      "title": "Ibaizabal, TotalEnergies take delivery of LNG bunkering vessel in China",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/ibaizabal-totalenergies-take-delivery-of-lng-bunkering-vessel-in-china/202117/",
-      "published": "2026-12-23T07:22:40+00:00"
-    },
-    {
-      "title": "Oil Prices Fall as Trump Signals No Immediate Strikes on Iran",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Fall-as-Trump-Signals-No-Immediate-Strikes-on-Iran.html",
-      "published": "2026-12-23T05:38:00+00:00"
-    },
-    {
-      "title": "Industry Surveys Point To Higher Oil for Longer",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/Industry-Surveys-Point-To-Higher-Oil-for-Longer.html",
-      "published": "2026-12-23T01:00:00+00:00"
     }
   ]
 }
