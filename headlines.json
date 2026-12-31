@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T18:44:00+00:00",
+  "checked": "2026-12-31T00:08:35+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,18 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "How Exxon and Chevron Could Rewrite Iraq’s Oil Future",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/How-Exxon-and-Chevron-Could-Rewrite-Iraqs-Oil-Future.html",
+      "published": "2026-12-31T00:00:00+00:00"
+    },
+    {
+      "title": "China’s Diesel Exports Set for 40% Jump in January",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
+      "published": "2026-12-30T20:00:00+00:00"
+    },
     {
       "title": "Russia's Biggest Arctic LNG Plant Slows Before EU Ban",
       "source": "OilPrice.com",
@@ -594,18 +606,6 @@
       "source": "Offshore Engineer",
       "url": "https://www.oedigital.com/news/545300-nigeria-s-first-floating-lng-project-gets-2-5b-green-light",
       "published": "2026-12-23T09:28:03+00:00"
-    },
-    {
-      "title": "Eni Nears Investment Decision on Nigerian Offshore Oil Project",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545299-eni-nears-investment-decision-on-nigerian-offshore-oil-project",
-      "published": "2026-12-23T09:19:59+00:00"
-    },
-    {
-      "title": "Oil Prices Slide as Trump Signals No Immediate Action Against Iran",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545298-oil-prices-slide-as-trump-signals-no-immediate-action-against-iran",
-      "published": "2026-12-23T09:14:53+00:00"
     }
   ]
 }
