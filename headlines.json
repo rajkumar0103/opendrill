@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T06:28:45+00:00",
+  "checked": "2026-12-31T14:55:38+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,42 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Oil’s War Premium Returns With a Vengeance",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
+      "published": "2026-12-31T11:12:00+00:00"
+    },
+    {
+      "title": "Subsea Christmas Trees Light Up OE’s 2026 Festive Video Pops",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545410-subsea-christmas-trees-light-up-oe-s-2026-festive-video-pops",
+      "published": "2026-12-31T11:00:57+00:00"
+    },
+    {
+      "title": "Subsea7 Secures Another Year of Offshore Work at Black Sea Gas Field",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545426-subsea7-secures-another-year-of-offshore-work-at-black-sea-gas-field",
+      "published": "2026-12-31T10:34:18+00:00"
+    },
+    {
+      "title": "Petrobras Expands Jubarte Interest off Brazil as Argonauta Transaction Closes",
+      "source": "Offshore Engineer",
+      "url": "https://www.oedigital.com/news/545425-petrobras-expands-jubarte-interest-off-brazil-as-argonauta-transaction-closes",
+      "published": "2026-12-31T10:26:46+00:00"
+    },
+    {
+      "title": "U.S. Rig Count Posts First Annual Gain Since 2022",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
+      "published": "2026-12-31T09:30:00+00:00"
+    },
+    {
+      "title": "Oil Prices Jump 5.7% as Trump Weighs New Iran Strikes",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
+      "published": "2026-12-31T09:28:00+00:00"
+    },
     {
       "title": "How Exxon and Chevron Could Rewrite Iraq’s Oil Future",
       "source": "OilPrice.com",
@@ -570,42 +606,6 @@
       "source": "LNG Prime",
       "url": "https://lngprime.com/asia/bw-lngs-fsu-on-way-to-jordan/202098/",
       "published": "2026-12-23T11:41:39+00:00"
-    },
-    {
-      "title": "China’s Cosco Shipping to order nine LNG-powered car carriers",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/chinas-cosco-shipping-to-order-nine-lng-powered-car-carriers/202105/",
-      "published": "2026-12-23T11:40:03+00:00"
-    },
-    {
-      "title": "Normand Subsea CSV Staying with Subsea7 Through 2028",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545306-normand-subsea-csv-staying-with-subsea7-through-2028",
-      "published": "2026-12-23T11:24:58+00:00"
-    },
-    {
-      "title": "Woodside Ships First LNG Cargo from $12.5B Scarborough Project",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545302-woodside-ships-first-lng-cargo-from-12-5b-scarborough-project",
-      "published": "2026-12-23T10:38:41+00:00"
-    },
-    {
-      "title": "GECF: LNG imports down in November",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/gecf-lng-imports-down-in-november/202072/",
-      "published": "2026-12-23T10:00:31+00:00"
-    },
-    {
-      "title": "Iran Reports Another Oil Tanker Ablaze Near the Strait of Hormuz",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Reports-Another-Oil-Tanker-Ablaze-Near-the-Strait-of-Hormuz.html",
-      "published": "2026-12-23T10:00:00+00:00"
-    },
-    {
-      "title": "Nigeria's First Floating LNG Project Gets $2.5B Green Light",
-      "source": "Offshore Engineer",
-      "url": "https://www.oedigital.com/news/545300-nigeria-s-first-floating-lng-project-gets-2-5b-green-light",
-      "published": "2026-12-23T09:28:03+00:00"
     }
   ]
 }
