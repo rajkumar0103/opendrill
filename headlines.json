@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T21:25:25+00:00",
+  "checked": "2027-01-01T02:12:09+00:00",
   "active": [
     "LNG Prime",
     "Offshore Engineer",
@@ -7,6 +7,12 @@
     "U.S. EIA"
   ],
   "items": [
+    {
+      "title": "Libya’s Oil Revival Faces a Crisis of Confidence",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Libyas-Oil-Revival-Faces-a-Crisis-of-Confidence.html",
+      "published": "2027-01-01T00:00:00+00:00"
+    },
     {
       "title": "Oil’s War Premium Returns With a Vengeance",
       "source": "OilPrice.com",
@@ -600,12 +606,6 @@
       "source": "Offshore Engineer",
       "url": "https://www.oedigital.com/news/545312-bp-gabon-advance-talks-on-deepwater-oil-and-gas-exploration",
       "published": "2026-12-23T11:58:37+00:00"
-    },
-    {
-      "title": "BW LNG’s FSU on way to Jordan",
-      "source": "LNG Prime",
-      "url": "https://lngprime.com/asia/bw-lngs-fsu-on-way-to-jordan/202098/",
-      "published": "2026-12-23T11:41:39+00:00"
     }
   ]
 }
