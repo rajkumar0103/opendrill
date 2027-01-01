@@ -21,6 +21,7 @@ const I={
  well:'<path d="M8 2v8c0 6 4 6 8 12M11 2v8c0 4 2 5 5 9"/>'
 };
 export const pages=[
+ {file:'clear-path.html',href:'./clear-path.html',group:'learn',nav:'Petroleum clear path',icon:'learn',title:'Petroleum Engineering Clear Path | OpenDrill',description:'A 25-subject educational study outline from engineering foundations to career preparation, with existing lessons, practice tools and clear limits.'},
  {file:'academy.html',href:'./academy.html',nav:'Learning roadmap',title:'Petroleum engineering learning roadmap | OpenDrill',description:'Follow eight stages of the petroleum lifecycle with foundation lessons, drilling chapters, visual labs and applied exercises.'},
  {file:'field.html',href:'./field.html',nav:'Interactive petroleum field',css:['./landing.css'],title:'Interactive petroleum field | OpenDrill',description:'Explore onshore and offshore wells in a conceptual coastal field and inspect simulated field measurements.'},
  {file:'industry.html',href:'./industry.html',nav:'Oil and gas news',css:['./news.css'],title:'Oil and gas industry news | OpenDrill',description:'Browse oil and gas headlines by publisher and subject, with links to the original reports.'},
@@ -60,16 +61,17 @@ export function head(p){
 export function links(p){return '<link rel="icon" type="image/svg+xml" href="./brand.svg"><link rel="stylesheet" href="./workspace.css">'+(p.css||[]).map(h=>'<link rel="stylesheet" href="'+h+'">').join('');}
 export function top(p){
  const link=(file,label)=>{const x=byFile(file+'.html');return '<a href="'+x.href+'"'+(p.file===x.file?' aria-current="page"':'')+'>'+esc(label||x.nav)+'</a>'};
+ const curriculum='<a href="./curriculum/">Curriculum beta</a>';
  const menu=siteMap.map(g=>{
   if(g.files.length===1)return link(g.files[0],g.label);
   const current=g.files.some(f=>p.file===f+'.html');
-  return '<details'+(current?' class="here"':'')+'><summary>'+esc(g.label)+'</summary><div>'+g.files.map(f=>link(f)).join('')+'</div></details>';
+  return '<details'+(current?' class="here"':'')+'><summary>'+esc(g.label)+'</summary><div>'+g.files.map(f=>link(f)).join('')+(g.label==='Academy'?curriculum:'')+'</div></details>';
  }).join('');
  return '<a class="skip" href="#main">Skip to content</a><header class="mast"><a class="od-logo" href="./"><img src="./brand.svg" width="34" height="34" alt="">OpenDrill</a><button id="menu-toggle" aria-controls="od-nav" aria-expanded="false">Menu</button><nav id="od-nav" aria-label="Main navigation">'+menu+'</nav><button id="od-find" type="button" aria-label="Search OpenDrill, Control or Command K">Search</button><button id="mode" aria-label="Switch colour theme" type="button">☀</button></header><div class="app-content">';
 }
 export const siteMap=[
  {label:'Home',files:['index']},
- {label:'Academy',files:['academy','lessons','learn','case','construction']},
+ {label:'Academy',files:['clear-path','academy','lessons','learn','case','construction']},
  {label:'Engineering tools',files:['tools','calculators','drilling-worksheets','wellsite','subsurface','bha','packages','ddr','survey']},
  {label:'Simulation lab',files:['field','rig3d','wellbore3d','visual-lab','forecast']},
  {label:'Career centre',files:['interview','troubleshooting']},
@@ -78,10 +80,10 @@ export const siteMap=[
  {label:'About',files:['about','methodology']}
 ];
 export function foot(){
- const col=g=>'<div><strong class="foot-h">'+esc(g.label)+'</strong>'+g.files.map(f=>{const x=byFile(f+'.html');return '<a href="'+x.href+'">'+esc(x.nav)+'</a>'}).join('')+'</div>';
- return '<footer class="od-foot"><nav class="foot-map" aria-label="Site map">'+siteMap.filter(g=>g.files.length>1).map(col).join('')+'</nav><div class="foot-base"><small>Educational use only · Free and open source</small><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></div></footer></div>';
+ const col=g=>'<div><strong class="foot-h">'+esc(g.label)+'</strong>'+g.files.map(f=>{const x=byFile(f+'.html');return '<a href="'+x.href+'">'+esc(x.nav)+'</a>'}).join('')+(g.label==='Academy'?'<a href="./curriculum/">Curriculum beta</a>':'')+'</div>';
+ return '<footer class="od-foot"><nav class="foot-map" aria-label="Site map">'+siteMap.filter(g=>g.files.length>1).map(col).join('')+'</nav><div class="foot-base"><small class="built-by">Built by Raj Kumar Mandapalli · Educational use only · Free and open source</small><a href="./about.html">About OpenDrill</a><a href="./methodology.html">Methodology &amp; validation</a><a href="'+REPO+'/blob/main/CHANGELOG.md">Changelog</a><a href="'+REPO+'">GitHub</a></div></footer></div>';
 }
-export const shell='<link rel="stylesheet" href="./control.css"><link rel="stylesheet" href="./platform.css"><script src="./theme.js"></script><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
+export const shell='<link rel="stylesheet" href="./opendrill-theme.css"><link rel="stylesheet" href="./control.css"><link rel="stylesheet" href="./platform.css"><script src="./theme.js"></script><link rel="manifest" href="./manifest.webmanifest"><script type="module" src="./control.mjs"></script>';
 export const regions={head:'chrome:head',links:'chrome:links',top:'chrome:top',foot:'chrome:foot'};
 export function sync(html,p){
  const put=(src,key,body)=>{const a='<!--'+regions[key]+'-->',b='<!--/'+regions[key]+'-->',i=src.indexOf(a),j=src.indexOf(b);
@@ -93,7 +95,7 @@ export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlse
 export const robots=()=>'User-agent: *\nAllow: /\nSitemap: '+SITE+'sitemap.xml\n';
 
 function structured(p){
- const org={'@type':'Organization',name:'OpenDrill',url:SITE};
+ const org={'@type':'Organization',name:'OpenDrill',url:SITE,founder:{'@type':'Person',name:'Raj Kumar Mandapalli'}};
  const obj=p.file==='learn.html'?{'@type':'Course',provider:org}:p.file==='calculators.html'?{'@type':'SoftwareApplication',applicationCategory:'EducationalApplication',operatingSystem:'Web',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{'@type':'WebPage'};
- return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...obj,name:p.title,description:p.description})+'</script>';
+ return '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org',...obj,name:p.title,description:p.description,author:{'@type':'Person',name:'Raj Kumar Mandapalli'}})+'</script>';
 }

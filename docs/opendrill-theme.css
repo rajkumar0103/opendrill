@@ -1,0 +1,6 @@
+/* Navy offshore theme matching Raj portfolio: navy/teal/amber, mobile-first */
+:root{--od-navy:#07182e;--od-navy2:#0b2547;--od-teal:#14b8a6;--od-cyan:#22d3ee;--od-amber:#f59e0b;--od-text:#eaf4ff;--od-muted:#a9c2d8}
+.od-foot .built-by{font-weight:700;color:var(--od-text)}
+a,button,summary{min-height:44px}
+:focus-visible{outline:3px solid var(--od-amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

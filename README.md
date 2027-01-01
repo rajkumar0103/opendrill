@@ -8,7 +8,9 @@ The shared navigation and footer come from `tools/site.mjs`. Run `node tools/syn
 
 Local dependencies include Inter Latin variable (Fontsource 5.3.2, OFL), KaTeX 0.16.22 (MathML output, MIT) and Three.js with RoomEnvironment and OrbitControls (r160, MIT). See the licenses in `docs/vendor`.
 
-[OpenDrill petroleum engineering website](https://rajkumar0103.github.io/opendrill/) · An open-source project by [Rajkumar Mandapalli](https://www.linkedin.com/in/raj-kumar-mandapalli7/).
+[OpenDrill petroleum engineering website](https://rajkumar0103.github.io/opendrill/) · Built by **Raj Kumar Mandapalli**, petroleum engineer — [LinkedIn](https://www.linkedin.com/in/raj-kumar-mandapalli7/). Free and open source, educational use only.
+
+**Start here:** [Petroleum Engineering Clear Path](content/petroleum-engineering-clear-path.md) — a 25-subject study outline, from foundations to career preparation, with detailed topics, formulas, worked examples, common mistakes and interview questions. See also the [stronger content pack](content/stronger-content-pack.md) (hydraulics, BHA, casing, fishing, well-control concepts, directional).
 
 An open-source educational petroleum engineering platform for students, graduates and early-career engineers. The existing dependency-free Python toolkit and browser workspaces focus on drilling engineering, with transparent formulas, explicit oilfield units and reproducible examples. The project's long-term scope now spans the full petroleum engineering lifecycle. Other disciplines will be added incrementally; see [ROADMAP.md](ROADMAP.md) for the boundary between available and planned content. The existing OpenDrill name, package and repository URLs are retained during this transition.
 
