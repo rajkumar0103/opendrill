@@ -13,3 +13,26 @@ test('pathway closure includes transitive preparation, without duplicate or sele
 test('route parsing and html escaping',()=>{assert.deepEqual(route('#/chapter/C-D1-006'),{view:'chapter',id:'C-D1-006'});assert.equal(route('#/pathways').view,'pathways');assert.equal(route('#/saved').view,'saved');assert.equal(route('#/chapter/<script>').view,'missing');assert.equal(esc('<script>'),'&lt;script&gt;')});
 test('saved topics persist and tolerate corrupt or unavailable storage',()=>{const map=new Map(),s={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};assert.ok(writeSaved(s,new Set(['C-D1-006'])));assert.deepEqual([...readSaved(s)],['C-D1-006']);assert.equal(readSaved({getItem:()=>'{bad'}).size,0);assert.equal(writeSaved({setItem(){throw Error()}},new Set()),false)});
 test('existing homepage and Academy link to beta without replacing existing routes',()=>{for(const f of ['index.html','academy.html']){const h=readFileSync(new URL('../docs/'+f,import.meta.url),'utf8');if(f==='academy.html')assert.match(h,/href="\.\/curriculum\/"/);else assert.match(h,/href="\.\/academy.html"/);assert.match(h,/href="\.\/lessons.html"/);assert.match(h,/href="\.\/learn.html"/)}});
+test('curriculum and study outline link to existing educational resources without implying publication',()=>{
+ const beta=readFileSync(new URL('index.html',root),'utf8');
+ const app=readFileSync(new URL('app.mjs',root),'utf8');
+ const clear=readFileSync(new URL('../docs/clear-path.html',import.meta.url),'utf8');
+ const home=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
+ for(const dest of ['../lessons.html','../learn.html','../academy.html','../tools.html'])assert.ok(app.includes('href="'+dest+'"'),dest);
+ assert.match(app,/Curriculum preview, not a completed course/);
+ assert.match(app,/\[0,'New chapters published'\]/);
+ assert.match(beta,/src="\.\.\/theme\.js"/);
+ assert.match(app,/getItem\('od-theme'\)/);
+ assert.match(app,/setItem\('od-theme'/);
+ assert.match(clear,/id="study-now"/);
+ assert.match(clear,/href="\.\/curriculum\/"/);
+ assert.match(home,/Built by <strong>Raj Kumar Mandapalli<\/strong>|<strong>Built by Raj Kumar Mandapalli\.<\/strong>/);
+ assert.match(home,/not operational guidance or independent technical validation/);
+});
+test('curriculum roadmap has indexable static fallback and social metadata without exposing drafts',()=>{
+ const html=readFileSync(new URL('index.html',root),'utf8');
+ assert.match(html,/<h1>OpenDrill petroleum engineering curriculum beta<\/h1>/);
+ assert.match(html,/No new curriculum chapters have been published/);
+ assert.match(html,/og:url" content="https:\/\/rajkumar0103\.github\.io\/opendrill\/curriculum\//);
+ assert.match(html,/<a href="\.\.\/lessons.html">existing foundation lessons/);
+});

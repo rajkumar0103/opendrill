@@ -4,7 +4,7 @@
 
 Built by **Raj Kumar Mandapalli**, petroleum engineer. Free and open source.
 
-## Learning path: beginner → field engineer
+## Learning path: foundations → field engineering concepts
 1. Foundations: units, pressure, geology, well anatomy, rig equipment.
 2. Drilling core: mud, hydraulics, BHA, bits, casing, cementing concepts.
 3. Directional + wellbore quality: survey, DLS, torque/drag concepts.

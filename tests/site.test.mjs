@@ -63,3 +63,12 @@ test('every page uses the same destinations and no overflow menu',()=>{
   for(const other of pages)assert.ok(html.includes('href="'+other.href+'"'),p.file+' '+other.href);
  }
 });
+
+test('homepage describes the site and creator in visible text and structured metadata',()=>{
+ const html=read('index.html');
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+ assert.equal(data.find(x=>x['@type']==='WebSite').alternateName,'OpenDrill Petroleum Engineering');
+ assert.equal(data.find(x=>x['@type']==='WebPage').author.name,'Raj Kumar Mandapalli');
+ assert.match(html,/OpenDrill Petroleum Engineering · Open-source learning/);
+ assert.doesNotMatch(html,/<meta name="robots" content="noindex/);
+});

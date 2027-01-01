@@ -1,6 +1,6 @@
 # Petroleum Engineering — The Clear Path
 
-### All subjects, detailed topics, in the right order: beginner → intermediate → field-ready
+### 25 subjects in a proposed order: foundations → intermediate concepts → career preparation
 
 > **Built by Raj Kumar Mandapalli** for **OpenDrill** — free, open-source petroleum engineering education.
 >
